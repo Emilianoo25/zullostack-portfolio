@@ -26,9 +26,15 @@ export interface Opcion {
   precio: number;
   /** Marca esta opción como la más conveniente / recomendada */
   destacado?: boolean;
+  /**
+   * Formato propio (ej: palito de 3 donas): en el carrito NO se combina con las otras
+   * presentaciones. Sin esto, el carrito arma solo la combinación más barata
+   * (2 medias docenas → 1 docena, 6 sueltas → bandeja).
+   */
+  aparte?: boolean;
 }
 
-/** Tip: hasta 3–4 opciones por producto para que entren bien en la página. */
+/** Tip: hasta 4 opciones por producto para que entren bien en la página. */
 export interface Categoria {
   /** Se usa en el link: dulceruby.../#donas */
   id: string;
@@ -93,6 +99,7 @@ export const categorias: Categoria[] = [
     ilustracion: 'dona',
     opciones: [
       { nombre: 'Por unidad', cantidad: 1, precio: 800 },
+      { nombre: 'Palito de 3', cantidad: 3, precio: 2000, aparte: true },
       { nombre: 'Bandeja de 6', cantidad: 6, precio: 3500 },
       { nombre: 'Caja de 15', cantidad: 15, precio: 7500, destacado: true },
     ],

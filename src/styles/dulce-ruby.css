@@ -2650,3 +2650,49 @@ html.cart-open {
 .dr-cart__ahorro[hidden] {
   display: none;
 }
+
+/* ── Lista de precios con 4 opciones (ej: donas con palito) ── */
+.dr-prices--compacta {
+  gap: 2cqw;
+}
+.dr-prices--compacta .dr-price {
+  padding: 1.2cqw 3cqw;
+}
+.dr-prices--compacta .dr-price__name {
+  font-size: 4.2cqw;
+}
+.dr-prices--compacta .dr-price__amount {
+  font-size: 5.4cqw;
+}
+.dr-prices--compacta .dr-price__meta {
+  margin-top: 0.4cqw;
+}
+.dr-prices--compacta .dr-price__order {
+  padding: 0.6cqw 3cqw;
+  font-size: 3cqw;
+}
+.dr-prices--compacta .dr-add__step button {
+  width: 5.6cqw;
+  height: 5.6cqw;
+}
+.dr-prices--compacta .dr-price__flag {
+  top: -2.2cqw;
+}
+
+.dr-h2--compacto {
+  margin-bottom: 2cqw;
+}
+/* En la página compacta los contadores de cada fila ya muestran los packs:
+   el cuadro sólo resume unidades, precio y ahorro */
+.dr-prices--compacta ~ .dr-llevas .dr-llevas__que {
+  display: none;
+}
+.dr-prices--compacta ~ .dr-llevas.has-items .dr-llevas__box {
+  margin-top: 1.6cqw;
+}
+.dr-llevas__u {
+  display: none;
+}
+.dr-prices--compacta ~ .dr-llevas .dr-llevas__u {
+  display: inline;
+}

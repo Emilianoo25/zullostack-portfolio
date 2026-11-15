@@ -62,6 +62,10 @@ Catálogo-recetario tipo libro (flipbook) para compartir por link: `https://zull
 - **Packs automáticos**: el carrito junta las unidades de cada producto y arma siempre la combinación más barata
   (2 medias docenas → 1 docena a $4.000; 6 donas sueltas → bandeja). En la página de precios se ve en vivo
   "Llevás… = … · Pagás $X · ahorrás $Y" y, si conviene, "Sumá 1 más y pagás menos".
+  Una opción con `aparte: true` (ej: **Palito de 3**) es un formato propio: no se combina con los packs.
+- **Cambiar un precio**: se edita el número en `src/data/dulce-ruby.ts` y todo se recalcula solo (precio por unidad,
+  "ahorrás", mejor precio, packs del carrito). En el panel, cada forma de venta muestra en vivo cuánto sale cada unidad,
+  cuánto ganás por venta y por unidad, y avisa si el catálogo tiene otro precio.
 - **"¿Dónde nos encontrás?"** aparece sólo cuando hay lugares cargados (sin `pendiente`) en `lugares`;
   junto con ella vuelve "Próximamente" (el libro necesita cantidad par de páginas).
 - Estilos: `src/styles/dulce-ruby.css` · Lógica del libro: `src/scripts/dulce-ruby-book.ts`

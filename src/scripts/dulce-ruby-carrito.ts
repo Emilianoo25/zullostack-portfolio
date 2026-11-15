@@ -16,6 +16,8 @@ interface ItemCatalogo {
   opcion: string;
   unidades: number;
   precio: number;
+  /** Formato propio (palito): no se combina con las otras presentaciones */
+  aparte?: boolean;
 }
 interface Catalogo {
   whatsapp: string;
@@ -177,28 +179,45 @@ export function initCarrito(): void {
     if (porClave.has(k) && n > 0) carrito[k] = Math.min(MAX_POR_ITEM, Math.floor(n));
   });
 
-  /* ── packs por producto ─────────────────────────────── */
+  /* ── packs ───────────────────────────────────────────────
+   * Grupo = conjunto de presentaciones que se combinan entre sí.
+   * Normalmente es el producto entero (id de categoría); una presentación
+   * "aparte" (palito) es su propio grupo y nunca se mezcla con las demás.
+   */
   const cats = [...new Set(catalogo.items.map((i) => i.cat))];
+  const grupoDe = (it: ItemCatalogo) => (it.aparte ? it.key : it.cat);
+  const grupos = [...new Set(catalogo.items.map(grupoDe))];
   const opcionesDe = (cat: string) => catalogo.items.filter((i) => i.cat === cat);
-  const unidadesDe = (cat: string) => opcionesDe(cat).reduce((s, o) => s + (carrito[o.key] ?? 0) * o.unidades, 0);
-  const totalDe = (cat: string) => opcionesDe(cat).reduce((s, o) => s + (carrito[o.key] ?? 0) * o.precio, 0);
-  /** Precio "suelto" de referencia: el de la presentación más chica */
+  const opcionesGrupo = (g: string) => catalogo.items.filter((i) => grupoDe(i) === g);
+  const catDeGrupo = (g: string) => opcionesGrupo(g)[0]?.cat ?? g;
+  const sumarUnid = (ops: ItemCatalogo[]) => ops.reduce((s, o) => s + (carrito[o.key] ?? 0) * o.unidades, 0);
+  const sumarPrecio = (ops: ItemCatalogo[]) => ops.reduce((s, o) => s + (carrito[o.key] ?? 0) * o.precio, 0);
+  const unidadesDe = (cat: string) => sumarUnid(opcionesDe(cat));
+  const totalDe = (cat: string) => sumarPrecio(opcionesDe(cat));
+  const unidadesGrupo = (g: string) => sumarUnid(opcionesGrupo(g));
+  const totalGrupo = (g: string) => sumarPrecio(opcionesGrupo(g));
+  /** Precio "suelto" de referencia: el de la presentación más chica del producto */
   const precioBase = (cat: string) => {
     const chica = [...opcionesDe(cat)].sort((a, b) => a.unidades - b.unidades)[0];
     return chica ? chica.precio / chica.unidades : 0;
   };
-  const ahorroDe = (cat: string) => Math.max(0, Math.round(unidadesDe(cat) * precioBase(cat) - totalDe(cat)));
+  /** Ahorro vs. comprar todo suelto (por grupo, nunca negativo: un palito caro no "resta") */
+  const ahorroDe = (cat: string) =>
+    grupos
+      .filter((g) => catDeGrupo(g) === cat)
+      .reduce((s, g) => s + Math.max(0, Math.round(unidadesGrupo(g) * precioBase(cat) - totalGrupo(g))), 0);
 
-  /** Deja el producto en la combinación más barata para esas unidades */
-  function fijarUnidades(cat: string, unidades: number): boolean {
-    const ops = opcionesDe(cat);
+  /** Deja el grupo en la combinación más barata para esas unidades */
+  function fijarUnidades(g: string, unidades: number): boolean {
+    const ops = opcionesGrupo(g);
+    if (!ops.length) return unidades === 0;
     const combo = mejorCombo(ops, Math.max(0, Math.min(MAX_UNIDADES, unidades)));
     if (!combo) return false;
     ops.forEach((o) => delete carrito[o.key]);
     Object.assign(carrito, combo.counts);
     return true;
   }
-  cats.forEach((c) => fijarUnidades(c, unidadesDe(c)));
+  grupos.forEach((g) => fijarUnidades(g, unidadesGrupo(g)));
 
   const $ = <T extends Element = HTMLElement>(sel: string) => raiz.querySelector<T>(sel)!;
   const $$ = <T extends Element = HTMLElement>(sel: string, el: ParentNode = document) => Array.from(el.querySelectorAll<T>(sel));
@@ -239,10 +258,11 @@ export function initCarrito(): void {
       const ops = opcionesDe(cat);
       const counts = Object.fromEntries(ops.map((o) => [o.key, carrito[o.key] ?? 0]));
       const ah = ahorroDe(cat);
-      const sug = sugerencia(ops, u);
+      // La sugerencia "sumá N más" es sólo para las presentaciones que se combinan
+      const sug = opcionesGrupo(cat).length ? sugerencia(opcionesGrupo(cat), unidadesGrupo(cat)) : null;
       box.innerHTML = `
         <p class="dr-llevas__que">Llevás <strong>${u} u.</strong> = ${esc(textoCombo(ops, counts))}</p>
-        <p class="dr-llevas__precio"><span>Pagás</span> <strong>${pesos(totalDe(cat))}</strong>${ah > 0 ? ` <em>ahorrás ${pesos(ah)}</em>` : ''}
+        <p class="dr-llevas__precio"><span><span class="dr-llevas__u">${u} u. · </span>Pagás</span> <strong>${pesos(totalDe(cat))}</strong>${ah > 0 ? ` <em>ahorrás ${pesos(ah)}</em>` : ''}
           <button type="button" class="dr-llevas__ver" data-cart-open>Ver pedido</button></p>
         ${sug ? `<p class="dr-llevas__tip"><span>💡 Sumá ${sug.k} más y pagás ${pesos(sug.total)}</span> <button type="button" data-sumar="${esc(cat)}:${sug.k}">Sumar</button></p>` : ''}`;
     });
@@ -294,15 +314,15 @@ export function initCarrito(): void {
     const it = porClave.get(key);
     if (!it) return;
     if (delta < 0 && !(carrito[key] > 0)) return;
-    sumarUnidades(it.cat, delta * it.unidades, key);
+    sumarUnidades(grupoDe(it), delta * it.unidades, key);
     origen?.blur?.();
   }
 
-  function sumarUnidades(cat: string, delta: number, keyTocada?: string, desdeSugerencia = false) {
+  function sumarUnidades(g: string, delta: number, keyTocada?: string, desdeSugerencia = false) {
+    const cat = catDeGrupo(g);
     const antesClave = keyTocada ? carrito[keyTocada] ?? 0 : 0;
-    const antesTotal = totalDe(cat);
-    const antesUnid = unidadesDe(cat);
-    if (!fijarUnidades(cat, antesUnid + delta)) return;
+    const antesTotalGrupo = totalGrupo(g);
+    if (!fijarUnidades(g, unidadesGrupo(g) + delta)) return;
     persistir();
     pintar();
     if (delta > 0 && !raiz.classList.contains('is-open')) {
@@ -311,10 +331,10 @@ export function initCarrito(): void {
       const it = ops[0];
       // Si la presentación tocada no creció es porque se armó un pack más grande
       const armo = desdeSugerencia || (keyTocada !== undefined && (carrito[keyTocada] ?? 0) <= antesClave);
-      const sinPack = antesTotal + delta * precioBase(cat);
+      const sinPack = antesTotalGrupo + delta * precioBase(cat);
       avisar(
         armo
-          ? `¡Se armó ${textoCombo(ops, counts)}! Pagás ${pesos(totalDe(cat))}${sinPack > totalDe(cat) ? ` en vez de ${pesos(sinPack)}` : ''}`
+          ? `¡Se armó ${textoCombo(opcionesGrupo(g), counts)}! Pagás ${pesos(totalGrupo(g))}${sinPack > totalGrupo(g) ? ` en vez de ${pesos(sinPack)}` : ''}`
           : `${it?.producto ?? ''}: ${textoCombo(ops, counts)} · ${pesos(totalDe(cat))}`,
       );
       rebote();
@@ -496,7 +516,7 @@ export function initCarrito(): void {
     if (e.key !== CLAVE_CARRITO) return;
     Object.keys(carrito).forEach((k) => delete carrito[k]);
     Object.assign(carrito, leer<Carrito>(CLAVE_CARRITO) ?? {});
-    cats.forEach((c) => fijarUnidades(c, unidadesDe(c)));
+    grupos.forEach((g) => fijarUnidades(g, unidadesGrupo(g)));
     pintar();
   });
 

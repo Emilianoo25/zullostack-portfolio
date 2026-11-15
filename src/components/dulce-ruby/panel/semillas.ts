@@ -91,6 +91,7 @@ export function datosDemo(): Datos {
     ['Bandejas', 20, 3000, 5],
     ['Cajas', 10, 4500, 3],
     ['Bolsitas', 50, 1500, 10],
+    ['Palitos', 100, 2500, 20],
   ];
   compras.forEach(([n, , , min]) => (by(n).minimo = min));
 
@@ -126,6 +127,8 @@ export function datosDemo(): Datos {
   if (caja) caja.extras = [{ insumoId: by('Cajas').id, cantidad: 1 }];
   if (media) media.extras = [{ insumoId: by('Bolsitas').id, cantidad: 1 }];
   if (docena) docena.extras = [{ insumoId: by('Bolsitas').id, cantidad: 1 }];
+  const palito = p(donas, 'Palito de 3');
+  if (palito) palito.extras = [{ insumoId: by('Palitos').id, cantidad: 1 }];
 
   let d: Datos = { insumos, ...productos, movimientos: [] };
   const dia = (menos: number) => {
@@ -155,5 +158,52 @@ export function datosDemo(): Datos {
   vend(caja, 1, 1);
   vend(media, 3, 1);
   vend(docena, 1, 0);
+  vend(palito, 4, 0);
   return d;
+}
+
+/* ─────────────────────── catálogo ↔ panel ─────────────────────── */
+
+const igual = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+export interface FaltanteCatalogo {
+  producto: Producto;
+  nombre: string;
+  unidades: number;
+  precio: number;
+}
+
+/** Formas de venta del catálogo que todavía no están en el panel (por nombre de producto + presentación) */
+export function faltantesDelCatalogo(d: Datos): FaltanteCatalogo[] {
+  const out: FaltanteCatalogo[] = [];
+  categorias.forEach((c) => {
+    const producto = d.productos.find((p) => igual(p.nombre, c.titulo));
+    if (!producto) return;
+    c.opciones.forEach((o) => {
+      const existe = d.presentaciones.some((x) => x.productoId === producto.id && igual(x.nombre, o.nombre));
+      if (!existe) out.push({ producto, nombre: o.nombre, unidades: o.cantidad, precio: o.precio });
+    });
+  });
+  return out;
+}
+
+/** Arma la presentación a agregar. Si se llama "palito" y existe el insumo "Palitos", lo usa como envase. */
+export function presentacionDesdeCatalogo(f: FaltanteCatalogo, d: Datos): Presentacion {
+  const palitos = /palito/i.test(f.nombre) ? d.insumos.find((i) => /^palitos?$/i.test(i.nombre.trim())) : undefined;
+  return {
+    id: nuevoId(),
+    productoId: f.producto.id,
+    nombre: f.nombre,
+    unidades: f.unidades,
+    precio: f.precio,
+    extras: palitos ? [{ insumoId: palitos.id, cantidad: 1 }] : [],
+    orden: d.presentaciones.filter((x) => x.productoId === f.producto.id).length,
+  };
+}
+
+/** Precio con el que figura esta presentación en el catálogo público (null si no está) */
+export function precioEnCatalogo(productoNombre: string, presentacionNombre: string): number | null {
+  const c = categorias.find((x) => igual(x.titulo, productoNombre));
+  const o = c?.opciones.find((x) => igual(x.nombre, presentacionNombre));
+  return o ? o.precio : null;
 }

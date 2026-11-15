@@ -27,6 +27,7 @@ import {
 } from './modelo';
 import { cantidad, costoUnitario, NOMBRE_UNIDAD, pesos, pesosFinos, porcentaje, UNIDADES_ENTRADA } from './formato';
 import { Aviso, Boton, Campo, Fecha, Fichas, Hoja, Icono, Numero, Segmentos, Stepper, Texto } from './ui';
+import { precioEnCatalogo } from './semillas';
 
 export type HojaAbierta =
   | { h: 'produccion'; productoId?: string }
@@ -682,6 +683,14 @@ export function HojaPresentacion({ ctx, id, productoId }: { ctx: Ctx; id?: strin
   };
   const cp = costoPresentacion(borrador, datos);
 
+  // Análisis por unidad: lo que paga el cliente por cada una y lo que te queda
+  const u = borrador.unidades;
+  const suelta = datos.presentaciones.find((p) => p.productoId === borrador.productoId && p.unidades === 1 && p.id !== borrador.id);
+  const cpSuelta = suelta ? costoPresentacion(suelta, datos) : null;
+  const precioCU = borrador.precio / u;
+  const gananciaCU = cp.ganancia / u;
+  const enCatalogo = producto && borrador.nombre ? precioEnCatalogo(producto.nombre, borrador.nombre) : null;
+
   async function guardar() {
     if (!borrador.nombre) return setError('Ponele un nombre (ej: Caja de 15).');
     if (precio === null) return setError('Falta el precio de venta.');
@@ -746,6 +755,34 @@ export function HojaPresentacion({ ctx, id, productoId }: { ctx: Ctx; id?: strin
           <strong>{pesos(cp.ganancia)}</strong>
         </div>
       </div>
+      {u > 1 && borrador.precio > 0 && (
+        <div class="pn-preview pn-por-unidad">
+          <h4>Por unidad</h4>
+          <p>
+            Cada una le sale al cliente <strong>{pesosFinos(precioCU)}</strong>
+            {suelta && <span class="pn-muted"> · suelta: {pesos(suelta.precio)}</span>}
+          </p>
+          <p>
+            Ganás <strong>{pesos(cp.ganancia)}</strong> por venta y <strong>{pesosFinos(gananciaCU)}</strong> por unidad
+          </p>
+          {suelta && cpSuelta && gananciaCU < cpSuelta.ganancia - 0.5 && cp.ganancia > 0 && (
+            <p class="pn-muted">
+              Por unidad ganás {pesos(cpSuelta.ganancia - gananciaCU)} menos que vendiéndola suelta, pero vendés {u} juntas.
+            </p>
+          )}
+          {suelta && precioCU > suelta.precio + 0.5 && (
+            <Aviso>
+              Así cada una sale {pesos(precioCU - suelta.precio)} más cara que suelta ({pesos(suelta.precio)}). Si querés que le
+              convenga al cliente, tiene que costar menos de {pesos(suelta.precio * u)}.
+            </Aviso>
+          )}
+        </div>
+      )}
+      {enCatalogo !== null && precio !== null && Math.abs(enCatalogo - precio) > 0.5 && (
+        <Aviso>
+          El catálogo público todavía muestra <strong>{pesos(enCatalogo)}</strong>: los precios del catálogo se actualizan aparte.
+        </Aviso>
+      )}
       {cp.incompleto && <Aviso tipo="alerta">Cálculo incompleto: falta la receta o algún precio.</Aviso>}
       {error && <Aviso tipo="error">{error}</Aviso>}
     </Hoja>

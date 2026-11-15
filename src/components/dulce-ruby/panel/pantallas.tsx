@@ -20,7 +20,7 @@ import {
   type TipoMovimiento,
 } from './modelo';
 import { cantidad, costoUnitario, fechaCorta, nombreMes, pesos, pesosFinos, porcentaje } from './formato';
-import { insumosTipicos } from './semillas';
+import { faltantesDelCatalogo, insumosTipicos, precioEnCatalogo, presentacionDesdeCatalogo } from './semillas';
 import type { Ctx } from './formularios';
 import { Aviso, Boton, Campo, Fichas, Icono, Numero, Segmentos, Stepper, Tarjeta, Vacio } from './ui';
 import type { NombreIcono } from './iconos';
@@ -340,6 +340,16 @@ export function PantallaStock({ ctx }: { ctx: Ctx }) {
 export function PantallaRecetas({ ctx }: { ctx: Ctx }) {
   const { datos } = ctx;
   const mapa = mapaInsumos(datos);
+  const faltantes = faltantesDelCatalogo(datos);
+
+  async function agregarDelCatalogo(f: ReturnType<typeof faltantesDelCatalogo>[number]) {
+    const nueva = presentacionDesdeCatalogo(f, datos);
+    await ctx.hacer(
+      { t: 'presentaciones', items: [nueva] },
+      { ...datos, presentaciones: [...datos.presentaciones, nueva] },
+      `Agregado: ${f.nombre}${nueva.extras.length ? ' (con palito como envase)' : ''}`,
+    );
+  }
   return (
     <>
       <div class="pn-titulo">
@@ -415,8 +425,14 @@ export function PantallaRecetas({ ctx }: { ctx: Ctx }) {
                       <span class="pn-pres__n">
                         <strong>{x.nombre}</strong>
                         <em>
-                          {x.unidades} u. · costo {pesos(c.total)}
+                          {x.unidades} u.{x.unidades > 1 && ` · ${pesosFinos(x.precio / x.unidades)} c/u`} · costo {pesos(c.total)}
                           {c.envases > 0 && ` (envase ${pesos(c.envases)})`}
+                          {(() => {
+                            const cat = precioEnCatalogo(p.nombre, x.nombre);
+                            return cat !== null && Math.abs(cat - x.precio) > 0.5 ? (
+                              <span class="pn-difiere"> · en el catálogo: {pesos(cat)}</span>
+                            ) : null;
+                          })()}
                         </em>
                       </span>
                       <span class="pn-pres__p">{pesos(x.precio)}</span>
@@ -430,6 +446,18 @@ export function PantallaRecetas({ ctx }: { ctx: Ctx }) {
                 );
               })}
             </ul>
+            {faltantes
+              .filter((f) => f.producto.id === p.id)
+              .map((f) => (
+                <div class="pn-sugerida">
+                  <span>
+                    <Icono n="brillo" /> En el catálogo: <strong>{f.nombre}</strong> · {pesos(f.precio)}
+                  </span>
+                  <Boton tipo="secundario" icono="mas" onClick={() => agregarDelCatalogo(f)}>
+                    Agregar
+                  </Boton>
+                </div>
+              ))}
             <button type="button" class="pn-agregar" onClick={() => ctx.abrir({ h: 'presentacion', productoId: p.id })}>
               <Icono n="mas" /> Agregar forma de venta
             </button>
@@ -460,6 +488,7 @@ export function PantallaGanancias({ ctx }: { ctx: Ctx }) {
     .map((p) => ({ p, c: costoPresentacion(p, datos, mapa), prod: prodDe(p.productoId) }))
     .sort((a, b) => b.c.ganancia - a.c.ganancia);
   const mejor = ranking[0];
+  const mejorCU = [...ranking].sort((a, b) => b.c.ganancia / b.p.unidades - a.c.ganancia / a.p.unidades)[0];
   const incompleto = ranking.some((r) => r.c.incompleto);
 
   if (!datos.presentaciones.length)
@@ -541,7 +570,15 @@ export function PantallaGanancias({ ctx }: { ctx: Ctx }) {
       <Tarjeta titulo={<><Icono n="sube" /> Ganancia por cada venta</>}>
         {mejor && mejor.c.ganancia > 0 && (
           <p class="pn-destacado">
-            Lo que más te deja: <strong>{mejor.p.nombre}</strong> de {mejor.prod?.nombre.toLowerCase()} ({pesos(mejor.c.ganancia)} cada una)
+            Por venta, lo que más te deja: <strong>{mejor.p.nombre}</strong> de {mejor.prod?.nombre.toLowerCase()} (
+            {pesos(mejor.c.ganancia)} cada una)
+            {mejorCU && mejorCU.p.id !== mejor.p.id && (
+              <>
+                <br />
+                Por unidad, lo que más te deja: <strong>{mejorCU.p.nombre}</strong> de {mejorCU.prod?.nombre.toLowerCase()} (
+                {pesosFinos(mejorCU.c.ganancia / mejorCU.p.unidades)} cada una)
+              </>
+            )}
           </p>
         )}
         <table class="pn-tabla">
@@ -562,7 +599,10 @@ export function PantallaGanancias({ ctx }: { ctx: Ctx }) {
                 </td>
                 <td>{pesos(p.precio)}</td>
                 <td>{pesos(c.total)}</td>
-                <td class={c.ganancia >= 0 ? 'pn-pos' : 'pn-neg'}>{pesos(c.ganancia)}</td>
+                <td class={c.ganancia >= 0 ? 'pn-pos' : 'pn-neg'}>
+                  {pesos(c.ganancia)}
+                  {p.unidades > 1 && <small>{pesosFinos(c.ganancia / p.unidades)} c/u</small>}
+                </td>
               </tr>
             ))}
           </tbody>

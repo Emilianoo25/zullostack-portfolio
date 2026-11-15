@@ -81,6 +81,7 @@ const catalogoCarrito = {
       opcion: o.nombre,
       unidades: o.cantidad,
       precio: o.precio,
+      aparte: !!o.aparte,
     })),
   ),
 };
@@ -301,9 +302,9 @@ const granitas = Array.from({ length: 22 }, (_, i) => ({
                 <div class:list={['dr-page dr-paper dr-paper--lined', lado(P.cat(i) + 1)]} data-section={c.id}>
                   <div class="dr-page__inner">
                     <div class="dr-runner"><span>{marca.nombre}</span><span>{c.titulo}</span></div>
-                    <p class="dr-eyebrow">Lista de precios</p>
-                    <h2 class="dr-script dr-h2">{c.emoji} {c.titulo}</h2>
-                    <ul class="dr-prices">
+                    {c.opciones.length < 4 && <p class="dr-eyebrow">Lista de precios</p>}
+                    <h2 class:list={['dr-script dr-h2', c.opciones.length >= 4 && 'dr-h2--compacto']}>{c.emoji} {c.titulo}</h2>
+                    <ul class:list={['dr-prices', c.opciones.length >= 4 && 'dr-prices--compacta']}>
                       {c.opciones.map((o, j) => {
                         const ah = ahorro(c, o);
                         return (
