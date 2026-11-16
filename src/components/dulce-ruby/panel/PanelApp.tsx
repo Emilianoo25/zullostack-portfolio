@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { backendNube, backendPrueba, configNube, type Backend, type Cambio } from './datos';
 import { alertasStock, datosVacios, type Datos } from './modelo';
-import { datosDemo, productosDelCatalogo } from './semillas';
+import { datosDemo, guardarVisto, leerVisto, productosDelCatalogo, sincronizarConCatalogo } from './semillas';
 import {
   HojaAlertas,
   HojaCompra,
@@ -239,11 +239,20 @@ function Panel({ backend, usuaria, onSalir }: { backend: Backend; usuaria?: stri
         await backend.sync({ t: 'presentaciones', items: sem.presentaciones }, d);
         d = { ...d, ...sem };
       }
-      setDatos(d ?? datosVacios());
+      d = d ?? datosVacios();
+
+      // Lo nuevo del catálogo (ej: Palito de 3) entra solo al panel
+      const s = sincronizarConCatalogo(d, leerVisto());
+      if (s.insumos.length) await backend.sync({ t: 'insumos', items: s.insumos }, s.datos);
+      for (const p of s.productos) await backend.sync({ t: 'producto', item: p }, s.datos);
+      if (s.presentaciones.length) await backend.sync({ t: 'presentaciones', items: s.presentaciones }, s.datos);
+      guardarVisto(s.visto);
+      setDatos(s.datos);
+      if (s.agregados.length) avisar(`Nuevo del catálogo: ${s.agregados.join(', ')}`);
     } catch (e) {
       setErrorCarga((e as Error).message || 'No se pudieron cargar los datos.');
     }
-  }, [backend]);
+  }, [backend, avisar]);
 
   useEffect(() => {
     cargar();

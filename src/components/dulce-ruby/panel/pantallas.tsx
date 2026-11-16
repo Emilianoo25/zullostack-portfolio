@@ -1,6 +1,7 @@
 /** Pantallas (pestañas) del panel */
 import { useMemo, useState } from 'preact/hooks';
 import {
+  alcanzaEnvase,
   alcanzaPara,
   alertasStock,
   costoPresentacion,
@@ -19,8 +20,8 @@ import {
   type Presentacion,
   type TipoMovimiento,
 } from './modelo';
-import { cantidad, costoUnitario, fechaCorta, nombreMes, pesos, pesosFinos, porcentaje } from './formato';
-import { faltantesDelCatalogo, insumosTipicos, precioEnCatalogo, presentacionDesdeCatalogo } from './semillas';
+import { cantidad, costoUnitario, cuantas, fechaCorta, nombreMes, pesos, pesosFinos, porcentaje } from './formato';
+import { faltantesDelCatalogo, insumosTipicos, precioEnCatalogo, presentacionDesdeCatalogo, vincularPalitos } from './semillas';
 import type { Ctx } from './formularios';
 import { Aviso, Boton, Campo, Fichas, Icono, Numero, Segmentos, Stepper, Tarjeta, Vacio } from './ui';
 import type { NombreIcono } from './iconos';
@@ -244,7 +245,14 @@ export function PantallaStock({ ctx }: { ctx: Ctx }) {
     setCargando(true);
     const existentes = new Set(datos.insumos.map((i) => i.nombre.toLowerCase()));
     const nuevos = insumosTipicos(datos.insumos.length).filter((i) => !existentes.has(i.nombre.toLowerCase()));
-    await ctx.hacer({ t: 'insumos', items: nuevos }, { ...datos, insumos: [...datos.insumos, ...nuevos] }, `Agregados ${nuevos.length} insumos: completá stock y precios`);
+    const d2 = { ...datos, insumos: [...datos.insumos, ...nuevos] };
+    const ok = await ctx.hacer({ t: 'insumos', items: nuevos }, d2, `Agregados ${nuevos.length} insumos: completá stock y precios`);
+    // El palito de 3 usa un palito de madera como envase
+    const palitos = ok ? vincularPalitos(d2) : [];
+    if (palitos.length) {
+      const ids = new Map(palitos.map((p) => [p.id, p]));
+      await ctx.hacer({ t: 'presentaciones', items: palitos }, { ...d2, presentaciones: d2.presentaciones.map((p) => ids.get(p.id) ?? p) });
+    }
     setCargando(false);
   }
 
@@ -287,7 +295,10 @@ export function PantallaStock({ ctx }: { ctx: Ctx }) {
             {lista.map((i) => {
               const nivel = nivelStock(i);
               const mostrarNivel = conAviso.has(i.id) || nivel === 'ok';
-              const alcanza = alcanzaPara(i, datos.productos);
+              const alcanza = [
+                ...alcanzaPara(i, datos.productos).map((a) => `${a.unidades} ${a.producto.nombre.toLowerCase()}`),
+                ...alcanzaEnvase(i, datos).map((a) => cuantas(a.ventas, a.presentacion.nombre)),
+              ];
               const tope = i.minimo > 0 ? Math.max(i.minimo * 3, i.stock) : 0;
               return (
                 <li class={`pn-insumo ${conAviso.has(i.id) ? `is-${nivel}` : ''}`}>
@@ -314,7 +325,7 @@ export function PantallaStock({ ctx }: { ctx: Ctx }) {
                   )}
                   {alcanza.length > 0 && (
                     <p class="pn-insumo__alcanza">
-                      Alcanza para {alcanza.map((a) => `${a.unidades} ${a.producto.nombre.toLowerCase()}`).join(' · ')}
+                      Alcanza para {alcanza.join(' · ')}
                     </p>
                   )}
                   <div class="pn-insumo__acc">

@@ -91,3 +91,21 @@ export function fechaCorta(yyyymmdd: string): string {
   if (igual(f, ayer)) return 'Ayer';
   return `${d} ${MESES[m - 1].slice(0, 3)}${y !== hoy.getFullYear() ? ` ${y}` : ''}`;
 }
+
+/** "Caja de 15" → "cajas de 15" · "Palito de 3" → "palitos de 3" · "Media docena" → "medias docenas" */
+export function plural(nombre: string): string {
+  let corto = false;
+  return nombre
+    .split(' ')
+    .map((w) => {
+      if (corto || w.toLowerCase() === 'de' || /\d/.test(w)) {
+        corto = true;
+        return w;
+      }
+      return /[aeiouáéíóú]$/i.test(w) ? `${w}s` : `${w}es`;
+    })
+    .join(' ');
+}
+
+/** "100 palitos de 3" · "1 caja de 15" */
+export const cuantas = (n: number, nombre: string): string => `${n} ${(n === 1 ? nombre : plural(nombre)).toLowerCase()}`;

@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import type { Cambio } from './datos';
 import {
+  alcanzaEnvase,
   alertasStock,
   aplicarMovimiento,
   costoPresentacion,
@@ -25,7 +26,7 @@ import {
   type Producto,
   type Unidad,
 } from './modelo';
-import { cantidad, costoUnitario, NOMBRE_UNIDAD, pesos, pesosFinos, porcentaje, UNIDADES_ENTRADA } from './formato';
+import { cantidad, costoUnitario, cuantas, NOMBRE_UNIDAD, pesos, pesosFinos, porcentaje, UNIDADES_ENTRADA } from './formato';
 import { Aviso, Boton, Campo, Fecha, Fichas, Hoja, Icono, Numero, Segmentos, Stepper, Texto } from './ui';
 import { precioEnCatalogo } from './semillas';
 
@@ -804,7 +805,13 @@ export function HojaAlertas({ ctx }: { ctx: Ctx }) {
                 <strong>{a.insumo.nombre}</strong>
                 <span>
                   {a.nivel === 'agotado' ? 'Sin stock' : `Quedan ${cantidad(a.insumo.stock, a.insumo.unidad)}`}
-                  {a.alcanza.length > 0 && ` · alcanza para ${a.alcanza.map((x) => `${x.unidades} ${x.producto.nombre.toLowerCase()}`).join(' / ')}`}
+                  {(() => {
+                    const t = [
+                      ...a.alcanza.map((x) => `${x.unidades} ${x.producto.nombre.toLowerCase()}`),
+                      ...alcanzaEnvase(a.insumo, ctx.datos).map((x) => cuantas(x.ventas, x.presentacion.nombre)),
+                    ];
+                    return t.length ? ` · alcanza para ${t.join(' / ')}` : '';
+                  })()}
                 </span>
               </div>
               <Boton tipo="secundario" icono="compra" onClick={() => ctx.abrir({ h: 'compra', insumoId: a.insumo.id })}>

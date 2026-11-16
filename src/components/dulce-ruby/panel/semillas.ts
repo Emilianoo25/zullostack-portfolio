@@ -207,3 +207,101 @@ export function precioEnCatalogo(productoNombre: string, presentacionNombre: str
   const o = c?.opciones.find((x) => igual(x.nombre, presentacionNombre));
   return o ? o.precio : null;
 }
+
+/* ─────────────────── sincronización automática con el catálogo ───────────────────
+ * Al abrir el panel, lo que está en el catálogo y falta en el panel se agrega solo
+ * (productos, formas de venta y, para los palitos, el insumo "Palitos" como envase).
+ * Se recuerda qué ya se sincronizó en este dispositivo: si Ruby borra algo a propósito,
+ * no vuelve a aparecer solo (queda como sugerencia en Recetas para re-agregarlo).
+ */
+const CLAVE_VISTO = 'dr-panel-catalogo-visto-v1';
+const claveCat = (producto: string, opcion: string) => `${producto.trim().toLowerCase()}|${opcion.trim().toLowerCase()}`;
+
+export function leerVisto(): Set<string> {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(CLAVE_VISTO) || '[]') as string[]);
+  } catch {
+    return new Set();
+  }
+}
+export function guardarVisto(v: Set<string>): void {
+  try {
+    localStorage.setItem(CLAVE_VISTO, JSON.stringify([...v]));
+  } catch {
+    /* sin almacenamiento: se vuelve a sincronizar la próxima vez */
+  }
+}
+
+const esPalito = (nombre: string) => /palito/i.test(nombre);
+const buscarPalitos = (d: Pick<Datos, 'insumos'>) => d.insumos.find((i) => /^palitos?$/i.test(i.nombre.trim()));
+
+export interface Sincronizacion {
+  datos: Datos;
+  insumos: Insumo[];
+  productos: Producto[];
+  presentaciones: Presentacion[];
+  agregados: string[];
+  visto: Set<string>;
+}
+
+export function sincronizarConCatalogo(d: Datos, vistoPrevio: Set<string>): Sincronizacion {
+  const visto = new Set(vistoPrevio);
+  const insumos: Insumo[] = [];
+  const productos: Producto[] = [];
+  const presentaciones: Presentacion[] = [];
+  const agregados: string[] = [];
+  let datos = d;
+
+  const asegurarPalitos = (): Insumo => {
+    const ya = buscarPalitos(datos);
+    if (ya) return ya;
+    const nuevo: Insumo = { id: nuevoId(), nombre: 'Palitos', unidad: 'u', stock: 0, minimo: 0, costo: 0, orden: datos.insumos.length };
+    insumos.push(nuevo);
+    datos = { ...datos, insumos: [...datos.insumos, nuevo] };
+    return nuevo;
+  };
+
+  categorias.forEach((c, ci) => {
+    const claves = c.opciones.map((o) => claveCat(c.titulo, o.nombre));
+    let producto = datos.productos.find((p) => igual(p.nombre, c.titulo));
+    if (!producto) {
+      // Producto nuevo en el catálogo (nunca visto en este panel) → se crea
+      if (claves.some((k) => visto.has(k))) return; // lo borraron a propósito
+      producto = { id: nuevoId(), nombre: c.titulo, emoji: c.emoji, rinde: 12, receta: [], orden: datos.productos.length + ci };
+      productos.push(producto);
+      datos = { ...datos, productos: [...datos.productos, producto] };
+      agregados.push(c.titulo);
+    }
+    const prod = producto;
+    c.opciones.forEach((o) => {
+      const k = claveCat(c.titulo, o.nombre);
+      const existe = datos.presentaciones.some((x) => x.productoId === prod.id && igual(x.nombre, o.nombre));
+      if (!existe && !visto.has(k)) {
+        const nueva: Presentacion = {
+          id: nuevoId(),
+          productoId: prod.id,
+          nombre: o.nombre,
+          unidades: o.cantidad,
+          precio: o.precio,
+          extras: esPalito(o.nombre) ? [{ insumoId: asegurarPalitos().id, cantidad: 1 }] : [],
+          orden: datos.presentaciones.filter((x) => x.productoId === prod.id).length,
+        };
+        presentaciones.push(nueva);
+        datos = { ...datos, presentaciones: [...datos.presentaciones, nueva] };
+        agregados.push(`${o.nombre} (${c.titulo.toLowerCase()})`);
+      }
+      visto.add(k);
+    });
+  });
+
+  return { datos, insumos, productos, presentaciones, agregados, visto };
+}
+
+/** Formas de venta "palito" sin envase → les asigna el insumo Palitos (si existe) */
+export function vincularPalitos(d: Datos): Presentacion[] {
+  const palitos = buscarPalitos(d);
+  if (!palitos) return [];
+  return d.presentaciones
+    .filter((p) => esPalito(p.nombre) && p.extras.length === 0)
+    .map((p) => ({ ...p, extras: [{ insumoId: palitos.id, cantidad: 1 }] }));
+}

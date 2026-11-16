@@ -213,6 +213,26 @@ export function alcanzaPara(i: Insumo, productos: Producto[]): { producto: Produ
     .filter((x): x is { producto: Producto; unidades: number } => x !== null);
 }
 
+/** Cuántas ventas alcanzan con el stock de este insumo usado como envase (caja, palito…) */
+export interface AlcanceEnvase {
+  presentacion: Presentacion;
+  producto: Producto | undefined;
+  ventas: number;
+}
+export function alcanzaEnvase(i: Insumo, d: Pick<Datos, 'presentaciones' | 'productos'>): AlcanceEnvase[] {
+  const out: AlcanceEnvase[] = [];
+  for (const p of d.presentaciones) {
+    const e = p.extras.find((x) => x.insumoId === i.id && x.cantidad > 0);
+    if (!e) continue;
+    out.push({
+      presentacion: p,
+      producto: d.productos.find((x) => x.id === p.productoId),
+      ventas: Math.max(0, Math.floor((i.stock + EPS) / e.cantidad)),
+    });
+  }
+  return out;
+}
+
 export interface Alerta {
   insumo: Insumo;
   nivel: Exclude<NivelStock, 'ok'>;
