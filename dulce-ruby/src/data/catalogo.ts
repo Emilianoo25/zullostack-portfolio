@@ -4,9 +4,9 @@
  *  Este es el ÚNICO archivo que hay que tocar para cambiar
  *  productos, precios, promos, lugares o fotos.
  *
- *  FOTOS: subí la imagen a  public/dulce-ruby/fotos/
+ *  FOTOS: subí la imagen a  public/fotos/
  *  y poné la ruta en el campo `foto`, por ejemplo:
- *      foto: '/dulce-ruby/fotos/donas.jpg'
+ *      foto: '/fotos/donas.jpg'
  *  Si `foto` queda vacío se muestra una ilustración.
  *
  *  PRODUCTO NUEVO: copiá un bloque de `categorias`,
@@ -83,7 +83,7 @@ export const marca = {
   /** Usuario de Instagram sin @ (opcional, vacío = no se muestra) */
   instagram: '',
   mensajeGeneral: '¡Hola Dulce Ruby! 👋 Vi el catálogo y quiero hacer un pedido.',
-  url: 'https://zullostack.vercel.app/dulce-ruby/',
+  url: 'https://dulceruby.vercel.app/',
 };
 
 export const categorias: Categoria[] = [

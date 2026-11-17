@@ -3,7 +3,7 @@ import { PageFlip, type Orientation } from 'page-flip/dist/js/page-flip.module.j
 /**
  * Flipbook del catálogo Dulce Ruby.
  * - Menú superior / índice / botones → saltan de página con animación.
- * - Links directos: /dulce-ruby/#donas abre el libro en esa sección.
+ * - Links directos: /#donas abre el libro en esa sección.
  * - Teclado: ← →
  * - La orientación (1 página vs. doble página) la decide page-flip según el ancho;
  *   el CSS ajusta el tamaño del libro según la clase is-portrait / is-landscape.
@@ -118,7 +118,7 @@ export function initBook(): void {
     // Animaciones de entrada del contenido
     visible.forEach((n) => pages[n]?.classList.add('is-shown'));
 
-    // URL compartible: /dulce-ruby/#chipitas
+    // URL compartible: /#chipitas
     if (interacted) {
       const sec = activeSection === 'inicio' ? '' : '#' + activeSection;
       history.replaceState(null, '', location.pathname + location.search + sec);

@@ -2,13 +2,13 @@
  * Dónde se guardan los datos del panel.
  * - Modo PRUEBA: en el navegador (localStorage). Sirve para ver/probar el panel.
  * - Modo NUBE: Supabase (cuenta de Dulce Ruby). Se activa cargando URL + clave publicable
- *   en src/data/dulce-ruby-panel.ts o en las variables PUBLIC_DR_SUPABASE_URL / PUBLIC_DR_SUPABASE_KEY.
+ *   en src/data/panel.ts o en las variables PUBLIC_DR_SUPABASE_URL / PUBLIC_DR_SUPABASE_KEY.
  *
  * La lógica (qué stock se descuenta, cuánto cuesta) vive en modelo.ts y es la misma en los dos modos.
  * El backend sólo persiste el cambio; en la nube los movimientos se aplican de forma atómica (RPC).
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { panelConfig } from '../../../data/dulce-ruby-panel';
+import { panelConfig } from '../../data/panel';
 import type { Datos, Insumo, Movimiento, Presentacion, Producto } from './modelo';
 
 export type Cambio =
@@ -141,7 +141,7 @@ const filaAMovimiento = (f: Fila): Movimiento => ({
 function chequear<T>(r: { data: T; error: { message: string; code?: string } | null }): T {
   if (r.error) {
     if (r.error.code === '42P01' || /does not exist|schema cache/i.test(r.error.message)) {
-      throw new Error('Faltan las tablas del panel en Supabase: corré el archivo supabase/dulce-ruby-panel.sql.');
+      throw new Error('Faltan las tablas del panel en Supabase: corré el archivo supabase/panel.sql.');
     }
     throw new Error(r.error.message);
   }

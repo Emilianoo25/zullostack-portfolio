@@ -1,18 +1,18 @@
 ---
 /**
  * Dulce Ruby — catálogo en formato recetario (flipbook).
- * Contenido: src/data/dulce-ruby.ts   ·   Estilos: src/styles/dulce-ruby.css
- * Lógica del libro: src/scripts/dulce-ruby-book.ts
+ * Contenido: src/data/catalogo.ts   ·   Estilos: src/styles/catalogo.css
+ * Lógica del libro: src/scripts/libro.ts
  */
 import '@fontsource-variable/dancing-script';
 import '@fontsource-variable/quicksand';
 import '@fontsource-variable/caveat';
-import '../../styles/dulce-ruby.css';
+import '../styles/catalogo.css';
 
-import Foto from '../../components/dulce-ruby/Foto.astro';
-import Ilustracion from '../../components/dulce-ruby/Ilustracion.astro';
-import WaIcon from '../../components/dulce-ruby/WaIcon.astro';
-import BolsaIcon from '../../components/dulce-ruby/BolsaIcon.astro';
+import Foto from '../components/Foto.astro';
+import Ilustracion from '../components/Ilustracion.astro';
+import WaIcon from '../components/WaIcon.astro';
+import BolsaIcon from '../components/BolsaIcon.astro';
 import {
   marca,
   categorias,
@@ -25,12 +25,12 @@ import {
   precioDesde,
   mejorOpcion,
   claveOpcion,
-} from '../../data/dulce-ruby';
+} from '../data/catalogo';
 
 // ── Mapa de páginas ─────────────────────────────────────────
 // 0 tapa · 1 bienvenida · 2 índice · 2 págs por producto · promos · [dónde] · pedir · [próximamente] · contratapa
 //
-// "Dónde" aparece sólo cuando hay lugares cargados (no "pendiente") en src/data/dulce-ruby.ts.
+// "Dónde" aparece sólo cuando hay lugares cargados (no "pendiente") en src/data/catalogo.ts.
 // El libro necesita una cantidad PAR de páginas (tapa y contratapa van solas), así que
 // "Dónde" y "Próximamente" se muestran u ocultan juntas.
 const N = categorias.length;
@@ -89,9 +89,9 @@ const catalogoCarrito = {
 // ── Meta / SEO ──────────────────────────────────────────────
 const titulo = `${marca.nombre} · Catálogo de ${categorias.map((c) => c.titulo.toLowerCase()).join(' y ')}`;
 const descripcion = `Mirá nuestros productos, precios y promos en formato recetario, y hacé tu pedido por WhatsApp al ${marca.telefonoVisible}.`;
-const site = 'https://zullostack.vercel.app';
-const canonical = new URL('/dulce-ruby/', site).toString();
-const ogImage = new URL('/dulce-ruby/og.jpg', site).toString();
+const site = 'https://dulceruby.vercel.app';
+const canonical = new URL('/', site).toString();
+const ogImage = new URL('/og.jpg', site).toString();
 const telIntl = '+' + marca.whatsapp;
 
 const jsonLd = {
@@ -99,7 +99,7 @@ const jsonLd = {
   '@type': 'Bakery',
   name: marca.nombre,
   url: canonical,
-  image: new URL('/dulce-ruby/logo.webp', site).toString(),
+  image: new URL('/logo.webp', site).toString(),
   telephone: telIntl,
   priceRange: '$',
   makesOffer: categorias.flatMap((c) =>
@@ -151,10 +151,10 @@ const granitas = Array.from({ length: 22 }, (_, i) => ({
     <meta name="twitter:description" content={descripcion} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="icon" type="image/png" sizes="64x64" href="/dulce-ruby/favicon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/dulce-ruby/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/dulce-ruby/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="/dulce-ruby/logo.webp" type="image/webp" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/logo.webp" type="image/webp" />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
@@ -182,7 +182,7 @@ const granitas = Array.from({ length: 22 }, (_, i) => ({
     <header class="dr-top">
       <div class="dr-top__row">
         <button class="dr-brand" type="button" data-goto="0" aria-label="Ir a la tapa del catálogo">
-          <img src="/dulce-ruby/logo-sm.webp" alt="" width="40" height="38" />
+          <img src="/logo-sm.webp" alt="" width="40" height="38" />
           <span class="dr-brand__name">{marca.nombre}</span>
         </button>
         <p class="dr-counter" aria-live="polite"><span data-counter>Tapa</span></p>
@@ -215,7 +215,7 @@ const granitas = Array.from({ length: 22 }, (_, i) => ({
             <div class="dr-cover__inner">
               <span class="dr-cover__stitch" aria-hidden="true"></span>
               <p class="dr-cover__kicker">Recetario de antojos</p>
-              <img class="dr-cover__logo" src="/dulce-ruby/logo.webp" alt={`${marca.nombre} — mini donas`} width="560" height="525" />
+              <img class="dr-cover__logo" src="/logo.webp" alt={`${marca.nombre} — mini donas`} width="560" height="525" />
               <h1 class="dr-cover__title">Catálogo</h1>
               <p class="dr-cover__sub">{categorias.map((c) => c.titulo).join(' · ')}</p>
               <p class="dr-cover__hint"><span>Abrí el libro</span> <span class="dr-cover__arrow" aria-hidden="true">→</span></p>
@@ -227,7 +227,7 @@ const granitas = Array.from({ length: 22 }, (_, i) => ({
             <div class="dr-page__inner">
               <div class="dr-runner"><span>{marca.nombre}</span><span>Bienvenida</span></div>
               <div class="dr-welcome">
-                <img class="dr-welcome__logo" src="/dulce-ruby/logo-sm.webp" alt="" width="240" height="225" loading="lazy" />
+                <img class="dr-welcome__logo" src="/logo-sm.webp" alt="" width="240" height="225" loading="lazy" />
                 <h2 class="dr-script dr-h1">¡Hola!</h2>
                 <p class="dr-lead">Qué lindo que pases por acá.</p>
                 <p>
@@ -488,7 +488,7 @@ const granitas = Array.from({ length: 22 }, (_, i) => ({
           <div class="dr-page dr-cover dr-cover--back" data-density="hard" data-section="pedir">
             <div class="dr-cover__inner">
               <span class="dr-cover__stitch" aria-hidden="true"></span>
-              <img class="dr-cover__logo dr-cover__logo--sm" src="/dulce-ruby/logo-sm.webp" alt="" width="240" height="225" loading="lazy" />
+              <img class="dr-cover__logo dr-cover__logo--sm" src="/logo-sm.webp" alt="" width="240" height="225" loading="lazy" />
               <p class="dr-script dr-back__title">¡Gracias por pasar!</p>
               <p class="dr-back__text">Armá tu pedido y lo coordinamos por WhatsApp</p>
               <button type="button" class="dr-btn dr-btn--light" data-cart-open>
@@ -529,7 +529,7 @@ const granitas = Array.from({ length: 22 }, (_, i) => ({
         </p>
       </noscript>
 
-      <p class="dr-credit">Catálogo hecho por <a href="/">ZulloStack</a></p>
+      <p class="dr-credit">Catálogo hecho por <a href="https://zullostack.vercel.app" target="_blank" rel="noopener">ZulloStack</a></p>
     </main>
 
     <button type="button" class="dr-fab" data-cart-open>
@@ -636,8 +636,8 @@ const granitas = Array.from({ length: 22 }, (_, i) => ({
     <script is:inline type="application/json" id="dr-catalogo" set:html={JSON.stringify(catalogoCarrito)} />
 
     <script>
-      import { initBook } from '../../scripts/dulce-ruby-book';
-      import { initCarrito } from '../../scripts/dulce-ruby-carrito';
+      import { initBook } from '../scripts/libro';
+      import { initCarrito } from '../scripts/carrito';
       initBook();
       initCarrito();
     </script>

@@ -115,7 +115,7 @@ function Login({ sb }: { sb: SupabaseClient }) {
   return (
     <div class="pn-login">
       <form class="pn-login__card" onSubmit={enviar}>
-        <img src="/dulce-ruby/logo.webp" alt="Dulce Ruby" width="160" height="150" />
+        <img src="/logo.webp" alt="Dulce Ruby" width="160" height="150" />
         <h1 class="pn-script">Panel de Ruby</h1>
         <p class="pn-muted">{modo === 'crear' ? 'Creá tu cuenta' : modo === 'olvide' ? 'Recuperar contraseña' : 'Stock, recetas y ganancias'}</p>
         <Campo label="Mail">
@@ -315,8 +315,8 @@ function Panel({ backend, usuaria, onSalir }: { backend: Backend; usuaria?: stri
   return (
     <div class="pn-app">
       <header class="pn-top">
-        <a class="pn-marca" href="/dulce-ruby/" title="Ver el catálogo">
-          <img src="/dulce-ruby/logo-sm.webp" alt="" width="40" height="38" />
+        <a class="pn-marca" href="/" title="Ver el catálogo">
+          <img src="/logo-sm.webp" alt="" width="40" height="38" />
           <span class="pn-script">Dulce Ruby</span>
           <small>Panel</small>
         </a>

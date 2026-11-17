@@ -1,10 +1,10 @@
 /**
  * Datos iniciales del panel.
- * - Productos y presentaciones: salen del catálogo (src/data/dulce-ruby.ts).
+ * - Productos y presentaciones: salen del catálogo (src/data/catalogo.ts).
  * - Insumos típicos: sólo nombres y unidades, en cero (los completa ella).
  * - Demo: números INVENTADOS para mostrar cómo funciona el panel.
  */
-import { categorias } from '../../../data/dulce-ruby';
+import { categorias } from '../../data/catalogo';
 import {
   aplicarMovimiento,
   hoy,
