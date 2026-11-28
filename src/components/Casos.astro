@@ -1,0 +1,96 @@
+---
+import { casos } from '../data/proyectos';
+---
+<section class="casos columna seccion" id="casos" aria-labelledby="casos-titulo">
+  <h2 class="titulo" id="casos-titulo">
+    <span class="solo-negocio">Problemas que resolví</span>
+    <span class="solo-tecnica">Cómo están hechos por dentro</span>
+  </h2>
+  <p class="cuerpo sigue solo-negocio">Cuatro trabajos contados como se los contaría a otro dueño. Dos los podés probar acá mismo.</p>
+  <p class="cuerpo sigue solo-tecnica">Los mismos cuatro trabajos, con su flujo de punta a punta y las decisiones que importan.</p>
+
+  {casos.map((c, i) => (
+    <article class="caso" id={`caso-${c.slug}`} aria-labelledby={`caso-${c.slug}-t`}>
+      <p class="caso__n">{String(i + 1).padStart(2, '0')}</p>
+      <h3 class="caso__nombre" id={`caso-${c.slug}-t`}>{c.nombre}</h3>
+      <p class="caso__donde">{c.donde}</p>
+
+      <div class="caso__fotos">
+        {c.fotos.map((f) => <img src={f.src} width={f.ancho} height={f.alto} alt={f.alt} loading="lazy" />)}
+      </div>
+      {c.nota && <p class="nota caso__nota">{c.nota}</p>}
+
+      <dl class="tramos solo-negocio">
+        <div><dt>El problema</dt><dd>{c.negocio.problema}</dd></div>
+        <div><dt>Lo que hice</dt><dd>{c.negocio.solucion}</dd></div>
+        <div class="tramos__cambio"><dt><mark>Lo que cambió</mark></dt><dd>{c.negocio.cambio}</dd></div>
+      </dl>
+
+      <div class="solo-tecnica">
+        <ol class="flujo" aria-label={`Flujo de ${c.nombre}`}>
+          {c.tecnica.flujo.map((paso) => <li>{paso}</li>)}
+        </ol>
+        <p class="decision"><strong>Por qué así.</strong> {c.tecnica.decision}</p>
+        <p class="stack">{c.tecnica.stack}</p>
+      </div>
+
+      {(c.prueba || c.url) && (
+        <div class="caso__acciones">
+          {c.prueba && <button class="boton" type="button" data-abrir={`prueba-${c.prueba}`}>Probalo acá</button>}
+          {c.url && <a class="caso__web" href={c.url} rel="noopener noreferrer" aria-label={`Abrir la web de ${c.nombre}`}>Abrir la web</a>}
+        </div>
+      )}
+    </article>
+  ))}
+</section>
+
+<style>
+  .caso { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--linea); }
+  .caso__n { font-family: var(--f-mono); font-size: 15px; color: var(--texto-2); }
+  .caso__nombre { margin-top: 4px; font-size: 25px; font-weight: 760; line-height: 1.15; letter-spacing: -.015em; }
+  .caso__donde { margin-top: 2px; color: var(--texto-2); }
+
+  .caso__fotos {
+    display: flex; justify-content: center; gap: 10px;
+    margin-top: 18px; padding: 16px;
+    border-radius: 18px; background: var(--hundido);
+  }
+  .caso__fotos img {
+    flex: 0 1 auto; min-width: 0;
+    width: auto; max-height: 380px;
+    border-radius: 10px;
+    box-shadow: 0 1px 0 rgb(0 0 0 / .05), 0 14px 30px -14px rgb(0 0 0 / .45);
+  }
+  .caso__nota { margin-top: 8px; }
+
+  .tramos { display: grid; gap: 18px; margin-top: 22px; }
+  .tramos dt { font-size: 16px; font-weight: 720; }
+  .tramos dd { margin-top: 3px; color: var(--texto-2); }
+  /* Lo que cambió va resaltado como con marcador: es lo que le importa al dueño. */
+  .tramos mark { padding: 1px 6px; margin-left: -6px; border-radius: 3px; background: var(--acento); color: var(--tinta-acento); }
+  .tramos__cambio dd { color: var(--texto); }
+
+  .flujo { display: grid; margin-top: 22px; }
+  .flujo li { position: relative; padding: 0 0 16px 30px; font-size: 15.5px; line-height: 1.45; }
+  .flujo li::before {
+    content: ''; position: absolute; z-index: 1; left: 3px; top: 5px;
+    width: 12px; height: 12px; border: 2px solid var(--acento); border-radius: 2px;
+    background: var(--fondo);
+  }
+  .flujo li::after { content: ''; position: absolute; left: 8px; top: 15px; bottom: -3px; width: 2px; background: var(--linea-2); }
+  .flujo li:last-child { padding-bottom: 0; }
+  .flujo li:last-child::before { background: var(--acento); }
+  .flujo li:last-child::after { display: none; }
+  .decision { margin-top: 18px; font-size: 15.5px; color: var(--texto-2); }
+  .decision strong { color: var(--texto); }
+  .stack { margin-top: 14px; padding: 10px 12px; border-left: 3px solid var(--acento); background: var(--hundido); font-size: 15px; }
+
+  .caso__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 24px; }
+  .caso__web { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+
+  @media (min-width: 720px) {
+    .caso__nombre { font-size: 30px; }
+    .caso__fotos { padding: 24px; }
+    .caso__fotos img { max-height: 460px; }
+  }
+</style>

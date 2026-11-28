@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import { trabajos, herramientas, contacto } from '../data/proyectos';
+---
+<Base
+  title="Perfil de programador, Emiliano Zullo"
+  description="Programador full stack de Buenos Aires. TypeScript, React, Next.js, Astro, React Native, Node, Postgres y agentes de IA. Con qué trabajo y dónde lo usé."
+>
+  <main class="perfil" id="contenido">
+    <a class="volver no-imprimir" href="/">Volver al inicio</a>
+    <h1 class="perfil__titulo no-imprimir">Perfil de programador</h1>
+
+    <div class="perfil__cuerpo">
+      <aside class="ficha">
+        <h2 class="ficha__nombre">Emiliano Zullo</h2>
+        <p class="ficha__rol">Programador full stack, Buenos Aires</p>
+        <ul class="ficha__datos">
+          <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
+          <li><a href={contacto.github} rel="noopener noreferrer">github.com/Emilianoo25</a></li>
+          <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
+          <li class="solo-papel">zullostack.vercel.app</li>
+        </ul>
+        <button class="boton no-imprimir" type="button" id="imprimir">Guardar en PDF</button>
+      </aside>
+
+      <div class="hoja">
+        <section>
+          <p class="bajada">Construyo páginas, sistemas, apps y agentes de WhatsApp para negocios reales, de punta a punta: hablo con el dueño, diseño, programo, publico y me quedo para lo que venga.</p>
+          <p class="cuerpo sigue">Hice desde sitios estáticos hasta una app para iOS, Android y web con más de 100 migraciones. Lo que más me interesa es que el negocio pueda manejarse solo: por eso casi todo lo que hago termina con un panel para el dueño.</p>
+        </section>
+
+        <section>
+          <h2 class="subtitulo">Con qué trabajo y dónde lo usé</h2>
+          <table class="tabla sigue">
+            <thead><tr><th scope="col">Herramientas</th><th scope="col">Dónde</th></tr></thead>
+            <tbody>
+              {herramientas.map((h) => <tr><th scope="row">{h.que}</th><td>{h.donde}</td></tr>)}
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 class="subtitulo">Proyectos</h2>
+          <ol class="trabajos sigue">
+            {trabajos.map((t) => (
+              <li>
+                <p class="trabajos__cuando">{t.cuando}</p>
+                <div>
+                  <h3>{t.url ? <a href={t.url} rel="noopener noreferrer">{t.nombre}</a> : t.nombre}</h3>
+                  <p>{t.que}</p>
+                  <p class="mono trabajos__con">{t.con}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="subtitulo">Cómo programo</h2>
+          <p class="cuerpo sigue">Programo con agentes de IA todos los días, sobre todo con Claude Code. Yo decido qué se construye, cómo se arma y cuándo está terminado. El agente escribe rápido; yo reviso, pruebo y me hago cargo. Escribí mis propias reglas para que el resultado no salga genérico, y publiqué en GitHub una <a href={`${contacto.github}/professional-animations-skill`} rel="noopener noreferrer">skill de animaciones</a>.</p>
+          <p class="cuerpo sigue">Antes de dar algo por hecho corro tipos y tests, y lo miro en el navegador.</p>
+        </section>
+
+        <section>
+          <h2 class="subtitulo">Cómo pienso</h2>
+          <p class="cuerpo sigue">Tengo TDAH. Mi cabeza no para. Imagina escenarios todo el tiempo, anticipa lo que puede salir mal, conecta cosas que parecen no tener nada que ver. Lo que para algunos es un problema, para mí es la herramienta principal de trabajo: veo el problema y la solución casi al mismo tiempo.</p>
+          <p class="cuerpo sigue">No leo manuales, aprendo construyendo. Si algo me genera curiosidad, lo abro, lo rompo, lo entiendo. Y si no te lo puedo explicar a vos, es porque todavía no lo entendí.</p>
+        </section>
+
+        <section>
+          <h2 class="subtitulo">Cómo arranqué</h2>
+          <ol class="inicios sigue">
+            <li><strong>2023.</strong> Prep course de Henry y mis primeras páginas en HTML y CSS.</li>
+            <li><strong>2025.</strong> Primeros sitios para negocios: una repostería, un vivero, una peluquería.</li>
+            <li><strong>Enero 2026.</strong> Mi primera app con API propia, un CRUD de Pokémon.</li>
+            <li><strong>Desde abril 2026.</strong> Todo lo que está arriba, como ZulloStack.</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  document.getElementById('imprimir')?.addEventListener('click', () => print());
+</script>
+
+<style>
+  .perfil { max-width: 1080px; margin: 0 auto; padding: 16px var(--margen) 64px; }
+  .volver { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .perfil__titulo { margin-top: 18px; font-size: clamp(34px, 5vw, 52px); font-weight: 800; line-height: 1.05; letter-spacing: -.025em; }
+  .perfil__cuerpo { display: grid; gap: 36px; margin-top: 32px; }
+
+  .ficha__nombre { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+  .ficha__rol { margin-top: 8px; color: var(--texto-2); }
+  .ficha__datos { display: grid; margin: 14px 0 20px; overflow-wrap: anywhere; }
+  .ficha__datos a { display: inline-block; padding-block: 9px; }
+  .solo-papel { display: none; }
+
+  .hoja { display: grid; gap: clamp(44px, 5vw, 72px); min-width: 0; }
+  .bajada { max-width: 46rem; font-size: clamp(22px, 2.2vw, 31px); line-height: 1.26; font-weight: 500; letter-spacing: -.01em; }
+  .hoja .cuerpo a { color: var(--texto); }
+
+  .tabla { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .tabla thead th { padding: 0 16px 8px 0; border-bottom: 1px solid var(--linea-2); font-size: 15px; font-weight: 500; text-align: left; color: var(--texto-2); }
+  .tabla tbody th { width: 46%; padding: 11px 16px 11px 0; font-weight: 600; text-align: left; vertical-align: top; }
+  .tabla tbody td { padding: 11px 0; vertical-align: top; color: var(--texto-2); }
+  .tabla tbody tr + tr > * { border-top: 1px solid var(--linea); }
+
+  .trabajos li { display: grid; gap: 2px 28px; padding: 16px 0; border-top: 1px solid var(--linea); }
+  .trabajos li:first-child { border-top-color: var(--linea-2); }
+  .trabajos__cuando { color: var(--texto-2); font-size: 15px; }
+  .trabajos h3 { margin-bottom: 4px; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+  .trabajos__con { margin-top: 4px; color: var(--texto-2); }
+  .inicios { display: grid; gap: 8px; color: var(--texto-2); }
+  .inicios strong { color: var(--texto); font-weight: 600; }
+
+  @media (min-width: 900px) {
+    .perfil__cuerpo { grid-template-columns: 300px minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); align-items: start; }
+    .ficha { position: sticky; top: 74px; }
+    .trabajos li { grid-template-columns: 170px minmax(0, 1fr); }
+  }
+
+  @media print {
+    @page { margin: 13mm 14mm; }
+    .perfil { padding: 0; font-size: 10pt; line-height: 1.32; color: #000; }
+    .perfil__cuerpo { display: block; margin: 0; }
+    .ficha { position: static; margin-bottom: 8pt; padding-bottom: 8pt; border-bottom: 1.5pt solid #000; }
+    .ficha__foto { display: none; }
+    .ficha__nombre { font: 700 26pt/1.05 var(--f-texto); letter-spacing: -.01em; word-spacing: normal; }
+    .ficha__rol { margin: 0; color: #000; }
+    .ficha__datos { display: flex; flex-wrap: wrap; gap: 0 14pt; margin: 3pt 0 0; }
+    .ficha__datos a { padding: 0; text-decoration: none; color: #000; }
+    .solo-papel { display: list-item; list-style: none; }
+    .hoja { display: block; }
+    .hoja section { margin-top: 11pt; }
+    .bajada { max-width: none; font-size: 11.5pt; line-height: 1.28; color: #000; }
+    .cuerpo { max-width: none; font-size: 10pt; color: #000; }
+    .hoja .cuerpo a { color: #000; }
+    .sigue { margin-top: 4pt; }
+    .subtitulo { font-size: 14pt; color: #000; break-after: avoid; }
+    .tabla { font-size: 9.5pt; }
+    .tabla thead th { color: #000; border-bottom-color: #000; }
+    .tabla tbody th, .tabla tbody td { padding: 2.5pt 8pt 2.5pt 0; color: #000; }
+    .tabla tbody tr + tr > * { border-top-color: #bbb; }
+    .trabajos li { grid-template-columns: 92pt minmax(0, 1fr); padding: 3.5pt 0; border-top-color: #bbb; break-inside: avoid; }
+    .trabajos li:first-child { border-top-color: #000; }
+    .trabajos__cuando, .trabajos__con { color: #000; font-size: 9pt; }
+    .trabajos__con { font-family: var(--f-texto); margin: 0; }
+    .trabajos h3 { margin: 0; font-size: 11.5pt; }
+    .trabajos h3 a { color: #000; text-decoration: none; }
+    .trabajos p { margin: 0; font-size: 9.5pt; color: #000; }
+    .inicios { gap: 1pt; color: #000; }
+    .inicios strong { color: #000; }
+  }
+</style>

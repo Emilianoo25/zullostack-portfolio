@@ -1,45 +1,31 @@
-# ZulloStack Portfolio
+# ZulloStack
 
-Portfolio profesional para ZulloStack — desarrollo web y agentes de IA para PyMEs en Buenos Aires.
-
-## Stack
-
-- **Astro 5** — framework estático
-- **Tailwind CSS v4** — estilos con `@tailwindcss/vite`
-- **MDX** — casos de estudio
-- **Content Collections** — tipado de contenido
-
-## Comandos
+Portafolio y perfil de programador de Emiliano Zullo. Astro 5, sin frameworks de UI ni CSS.
+El concepto y lo que está prohibido están en [CONCEPTO.md](CONCEPTO.md).
 
 ```bash
-npm run dev       # servidor local en http://localhost:4321
-npm run build     # build estático en /dist
-npm run preview   # preview del build
-npm run check     # chequeo de tipos Astro + TS
+npm install
+npm run dev
+npm run build   # además corta si el texto visible tiene separadores prohibidos
 ```
 
-## Variables de entorno
+## Dónde se cambia cada cosa
 
-Copiar `.env.example` a `.env` y completar:
+| Quiero cambiar | Archivo |
+|---|---|
+| Proyectos, tablas del perfil, mail y redes | `src/data/proyectos.ts` |
+| Interruptor "Para tu negocio / Bajo el capó" | `src/components/Lectura.astro` |
+| Los cuatro casos con sus dos lecturas | `src/components/Casos.astro` (datos en `casos`) |
+| Todos los proyectos por grupo | `src/components/Todos.astro` (datos en `grupos`) |
+| Prueba del agente, carta y precios de ejemplo | `src/components/PruebaAgente.astro` |
+| Prueba del panel del dueño | `src/components/PruebaPanel.astro` |
+| Cómo trabajo y repos públicos | `src/components/Proceso.astro` |
+| Apertura y contacto | `src/pages/index.astro` |
+| Perfil y su versión en PDF | `src/pages/perfil.astro` |
 
-```
-PUBLIC_CAL_URL=https://cal.com/tu-usuario/15min
-PUBLIC_EMAIL=tu@email.com
-PUBLIC_WHATSAPP=https://wa.me/54XXXXXXXXXX
-```
+Para sumar un trabajo: una entrada en `grupos` y, si tiene foto, su captura de celular en
+`public/obras/<slug>-cel.webp` (620 x 1342).
 
-## Deploy en Vercel
+El botón de WhatsApp aparece solo cuando `PUBLIC_WHATSAPP` tiene un número real.
 
-1. Subir repo a GitHub
-2. En Vercel: **Add New Project** → importar el repo
-3. Framework Preset: **Astro** (lo detecta solo)
-4. Agregar las variables de entorno del `.env` en Settings → Environment Variables
-5. Deploy
-
-El sitio queda en `https://tu-proyecto.vercel.app`. Para dominio propio: Settings → Domains.
-
-## Agregar un caso de estudio
-
-1. Crear `src/content/casos/nombre-del-caso.mdx` con el frontmatter requerido (ver `mateo-sanitarios.mdx` como ejemplo)
-2. El caso aparece automáticamente en `/casos` y tiene su página en `/casos/nombre-del-caso`
-3. Para marcarlo como destacado en el home: editar `src/components/FeaturedCase.astro`
+`github-perfil/README.md` es el texto para el perfil de GitHub. No forma parte del sitio.

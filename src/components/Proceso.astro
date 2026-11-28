@@ -1,0 +1,66 @@
+---
+const pasos = [
+  {
+    negocio: ['Charlamos', 'Me contás qué te frena. El diagnóstico no se cobra: si tu problema no necesita lo que hago, te lo digo.'],
+    tecnica: ['Relevamiento', 'Antes de elegir herramientas miro el proceso real del local: qué datos hay, quién los carga y desde qué aparato.'],
+  },
+  {
+    negocio: ['Te muestro una prueba', 'Antes de seguir, la ves andando en tu celular, con su propia dirección.'],
+    tecnica: ['Un preview por cambio', 'Cada cambio sale primero a un preview de Vercel con su dirección; producción se toca al final.'],
+  },
+  {
+    negocio: ['Lo construyo', 'Te hablo en humano, no en técnico. Trabajo por objetivos y lo que arrancamos lo terminamos.'],
+    tecnica: ['Construcción con agentes', 'Programo con Claude Code: yo decido la arquitectura y reviso cada cambio. Antes de dar algo por hecho corro tipos y tests y lo miro en el navegador. ZulloFin tiene más de 240 tests.'],
+  },
+  {
+    negocio: ['Lo publico y me quedo', 'Busco siempre lo más barato que funcione bien, así no pagás abonos de más. Y después me quedo para lo que venga.'],
+    tecnica: ['Deploy y mantenimiento', 'Vercel, Neon o Supabase según el caso, en planes gratis mientras alcancen. Un revisor automático chequea cada 3 días que las webs sigan andando.'],
+  },
+];
+
+const repos = [
+  { nombre: 'sanitarios-baez', que: 'Tienda con asistente de IA en Next.js' },
+  { nombre: 'Dulces-Ruby', que: 'Catálogo con panel en Astro y Supabase' },
+  { nombre: 'professional-animations-skill', que: 'Skill de animaciones para Claude Code' },
+  { nombre: 'agara', que: 'Sitio de AGARA en HTML, CSS y JavaScript' },
+];
+---
+<section class="proceso columna seccion" id="proceso" aria-labelledby="proceso-titulo">
+  <h2 class="titulo" id="proceso-titulo">
+    <span class="solo-negocio">Cómo trabajo con vos</span>
+    <span class="solo-tecnica">Cómo lo construyo</span>
+  </h2>
+  <ol class="pasos">
+    {pasos.map((p, i) => (
+      <li class="paso">
+        <span class="paso__n" aria-hidden="true">{i + 1}</span>
+        <div class="solo-negocio"><h3>{p.negocio[0]}</h3><p>{p.negocio[1]}</p></div>
+        <div class="solo-tecnica"><h3>{p.tecnica[0]}</h3><p>{p.tecnica[1]}</p></div>
+      </li>
+    ))}
+  </ol>
+
+  <h3 class="subtitulo codigo__titulo">Código a la vista</h3>
+  <p class="cuerpo sigue">Varios trabajos están publicados en GitHub, para que cualquiera los revise.</p>
+  <ul class="repos">
+    {repos.map((r) => (
+      <li><a href={`https://github.com/Emilianoo25/${r.nombre}`} rel="noopener noreferrer"><span class="repos__nombre">{r.nombre}</span><span class="repos__que">{r.que}</span></a></li>
+    ))}
+    <li><a href="https://github.com/Emilianoo25" rel="noopener noreferrer"><span class="repos__nombre">Todo mi GitHub</span><span class="repos__que">github.com/Emilianoo25</span></a></li>
+  </ul>
+</section>
+
+<style>
+  .pasos { margin-top: 22px; }
+  .paso { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: 18px 0; border-top: 1px solid var(--linea); }
+  .paso__n { font-family: var(--f-mono); font-size: 22px; font-weight: 700; line-height: 1.2; }
+  .paso h3 { font-size: 19px; font-weight: 720; line-height: 1.25; }
+  .paso p { margin-top: 4px; color: var(--texto-2); }
+
+  .codigo__titulo { margin-top: 56px; }
+  .repos { margin-top: 14px; }
+  .repos a { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--linea); text-decoration: none; }
+  .repos li:last-child a { border-bottom: 1px solid var(--linea); }
+  .repos__nombre { font-family: var(--f-mono); font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+  .repos__que { font-size: 15px; color: var(--texto-2); }
+</style>

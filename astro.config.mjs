@@ -1,15 +1,14 @@
 import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://zullostack.vercel.app',
-  integrations: [
-    mdx(),
-    sitemap(),
-  ],
-  vite: {
-    plugins: [tailwindcss()],
+  integrations: [sitemap()],
+  // Las direcciones de la versión anterior siguen funcionando.
+  redirects: {
+    '/sobre-mi': '/perfil',
+    '/contacto': '/#contacto',
+    '/casos': '/#trabajos',
+    '/casos/mateo-sanitarios': '/#trabajos',
   },
 });

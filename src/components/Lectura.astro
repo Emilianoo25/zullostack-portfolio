@@ -1,0 +1,75 @@
+<div class="barra">
+  <fieldset class="lectura">
+    <legend class="oculto">Cómo querés leer esta página</legend>
+    <input class="oculto" type="radio" name="lectura" id="l-negocio" value="negocio" checked />
+    <label for="l-negocio">Para tu negocio</label>
+    <input class="oculto" type="radio" name="lectura" id="l-tecnica" value="tecnica" />
+    <label for="l-tecnica">Bajo el capó</label>
+  </fieldset>
+</div>
+<!-- Antes de pintar el resto: así la página no parpadea en la lectura equivocada. -->
+<script is:inline>
+  try { if (localStorage.getItem('lectura') === 'tecnica') document.getElementById('l-tecnica').checked = true; } catch (e) {}
+</script>
+
+<script>
+  // El cambio de lectura se abre en círculo desde el botón que se tocó.
+  const lectura = document.querySelector<HTMLFieldSetElement>('.lectura')!;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  lectura.addEventListener('change', (e) => {
+    try { localStorage.setItem('lectura', (e.target as HTMLInputElement).value); } catch {}
+  });
+
+  lectura.querySelectorAll('label').forEach((etiqueta) => etiqueta.addEventListener('click', (e) => {
+    const opcion = document.getElementById(etiqueta.htmlFor) as HTMLInputElement;
+    if (opcion.checked || quieto || !document.startViewTransition) return;
+    e.preventDefault();
+    const r = etiqueta.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const cambio = document.startViewTransition(() => {
+      opcion.checked = true;
+      opcion.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    cambio.ready.then(() => document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radio}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' },
+    ));
+  }));
+</script>
+
+<style>
+  .barra {
+    position: fixed; inset: auto 0 0; z-index: 30;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--fondo);
+    border-top: 1px solid var(--linea);
+  }
+  .lectura {
+    position: relative;
+    display: grid; grid-template-columns: 1fr 1fr;
+    max-width: 460px; margin: 0 auto; padding: 4px;
+    border-radius: 13px; background: var(--hundido);
+  }
+  /* La perilla: negra en la lectura de negocio, lima bajo el capó. */
+  .lectura::before {
+    content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px;
+    width: calc(50% - 4px); border-radius: 10px;
+    background: var(--texto);
+    transition: translate .45s var(--salida), background-color .3s ease;
+  }
+  .lectura:has(#l-tecnica:checked)::before { translate: 100% 0; background: var(--acento); }
+  label {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 0 8px;
+    font-size: 16px; font-weight: 650; text-align: center;
+    color: var(--texto-2); cursor: pointer;
+    transition: color .3s ease;
+  }
+  #l-negocio:checked + label { color: var(--fondo); }
+  #l-tecnica:checked + label { color: var(--tinta-acento); }
+  input:focus-visible + label { outline: 2px solid var(--texto); outline-offset: 2px; border-radius: 10px; }
+</style>

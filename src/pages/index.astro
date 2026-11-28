@@ -1,58 +1,119 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import StatsRow from '../components/StatsRow.astro';
-import FeaturedCase from '../components/FeaturedCase.astro';
-import CaseGrid from '../components/CaseGrid.astro';
-import Toolbelt from '../components/Toolbelt.astro';
-import CTA from '../components/CTA.astro';
+import Lectura from '../components/Lectura.astro';
+import Casos from '../components/Casos.astro';
+import Todos from '../components/Todos.astro';
+import Proceso from '../components/Proceso.astro';
+import PruebaAgente from '../components/PruebaAgente.astro';
+import PruebaPanel from '../components/PruebaPanel.astro';
+import { contacto } from '../data/proyectos';
+
+const whatsapp = import.meta.env.PUBLIC_WHATSAPP ?? '';
+const hayWhatsapp = /wa\.me\/\d{8,}/.test(whatsapp);
+const pedir = hayWhatsapp
+  ? `${whatsapp}?text=${encodeURIComponent('Hola Emiliano, quiero pedirte un presupuesto.')}`
+  : `mailto:${contacto.email}?subject=${encodeURIComponent('Presupuesto')}`;
+
+const pantallas = [
+  { src: '/obras/mateo-sanitarios-cel.webp', nombre: 'Mateo Sanitarios', stack: 'Next.js y Neon' },
+  { src: '/obras/olipizza-cel.webp', nombre: 'OliPizza', stack: 'Node y Postgres' },
+  { src: '/obras/dulces-ruby-cel.webp', nombre: 'Dulce Ruby', stack: 'Astro y Supabase' },
+];
 ---
 <Base
-  title="ZulloStack — Desarrollo web y agentes de IA para PyMEs"
-  description="Soy Emi. Construyo sitios y automatizaciones de IA para PyMEs en Buenos Aires que están dejando plata sobre la mesa."
+  title="Emiliano Zullo, programador en Buenos Aires"
+  description="Webs, sistemas y agentes de WhatsApp para negocios. Mirá qué resolvió cada trabajo, cómo está hecho por dentro y probalo en vivo."
 >
-  <Hero />
-  <StatsRow />
+  <Lectura />
 
-  <section id="work" aria-labelledby="work-title" class="work-section">
-    <div class="work-inner">
-      <p class="eyebrow">— SELECTED WORK</p>
-      <h2 id="work-title" class="section-title">Casos reales, resultados reales.</h2>
-      <FeaturedCase />
-      <CaseGrid />
-    </div>
-  </section>
+  <main id="contenido">
+    <section class="hero columna" aria-labelledby="nombre">
+      <p class="hero__rol">Programador full stack en Buenos Aires</p>
+      <h1 class="hero__nombre" id="nombre">Emiliano Zullo</h1>
+      <p class="hero__lema solo-negocio">Le resuelvo problemas a negocios con código: páginas que venden, sistemas que ordenan el local y agentes de WhatsApp que atienden.</p>
+      <p class="hero__lema solo-tecnica">TypeScript de punta a punta: Next.js y Astro en la web, Node y Postgres atrás, Expo en el celular y agentes con la API de Claude.</p>
+      <div class="hero__acciones">
+        <a class="boton" href="#casos">Probá un trabajo en vivo</a>
+        <a class="boton boton--borde" href={pedir} rel="noopener noreferrer">Pedí tu presupuesto</a>
+      </div>
+      <p class="nota hero__pista">Abajo elegís cómo leer la página: lo que gana tu negocio o cómo está hecho por dentro.</p>
 
-  <Toolbelt />
-  <CTA />
+      <div class="pantallas">
+        {pantallas.map((p) => (
+          <figure>
+            <img src={p.src} width="620" height="1342" alt={`${p.nombre} en el celular`} fetchpriority="high" />
+            <figcaption><span class="solo-negocio">{p.nombre}</span><span class="solo-tecnica">{p.stack}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <Casos />
+    <Todos />
+    <Proceso />
+
+    <section class="contacto columna seccion" id="contacto" aria-labelledby="contacto-titulo">
+      <h2 class="titulo" id="contacto-titulo">¿Qué te está frenando?</h2>
+      <p class="cuerpo sigue">Contame. Te respondo yo, y el diagnóstico no se cobra.</p>
+      <a class="boton contacto__boton" href={pedir} rel="noopener noreferrer">{hayWhatsapp ? 'Escribime por WhatsApp' : 'Escribime un mail'}</a>
+      <ul class="contacto__links">
+        <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
+        <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
+        <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="/perfil">Perfil y CV en PDF</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pie columna">
+    <p class="nota">Emiliano Zullo, Buenos Aires. Este sitio lo programé yo, con Astro.</p>
+  </footer>
+
+  <PruebaAgente />
+  <PruebaPanel />
 </Base>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-abrir]').forEach((b) => b.addEventListener('click', () => {
+    (document.getElementById(b.dataset.abrir!) as HTMLDialogElement).showModal();
+  }));
+  // Tocar afuera de la hoja la cierra.
+  document.querySelectorAll('dialog').forEach((d) => d.addEventListener('click', (e) => {
+    if (e.target === d) d.close();
+  }));
+</script>
+
 <style>
-  .work-section {
-    padding: 80px 24px 40px;
-    position: relative;
-    z-index: 1;
-  }
+  :global(body) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 
-  .work-inner {
-    max-width: 1080px;
-    margin: 0 auto;
-  }
+  .hero { padding-top: 48px; }
+  .hero__rol { font-size: 16px; color: var(--texto-2); }
+  .hero__nombre { margin-top: 6px; font-size: 44px; font-weight: 800; line-height: 1.02; letter-spacing: -.03em; }
+  .hero__lema { margin-top: 16px; font-size: 19px; line-height: 1.42; }
+  .hero__acciones { display: grid; gap: 10px; margin-top: 24px; }
+  .hero__pista { margin-top: 14px; }
 
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 1px;
-    margin-bottom: 14px;
+  .pantallas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 36px; }
+  .pantallas figure:nth-child(2) { translate: 0 -14px; }
+  .pantallas img {
+    width: 100%; aspect-ratio: 9 / 17; object-fit: cover; object-position: top;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--linea), 0 18px 34px -18px rgb(0 0 0 / .5);
   }
+  .pantallas figcaption { margin-top: 8px; font-size: 14px; line-height: 1.3; color: var(--texto-2); }
 
-  .section-title {
-    font-family: var(--font-sans);
-    font-size: 32px;
-    font-weight: 500;
-    color: var(--text-primary);
-    letter-spacing: -0.04em;
-    margin-bottom: 28px;
+  .contacto__boton { width: 100%; margin-top: 22px; }
+  .contacto__links { margin-top: 18px; }
+  .contacto__links a { display: flex; align-items: center; min-height: 52px; border-top: 1px solid var(--linea); font-size: 18px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .contacto__links li:last-child a { border-bottom: 1px solid var(--linea); }
+
+  .pie { padding-top: 56px; padding-bottom: 28px; }
+
+  @media (min-width: 720px) {
+    .hero { padding-top: 88px; }
+    .hero__nombre { font-size: 68px; }
+    .hero__lema { font-size: 22px; }
+    .hero__acciones { display: flex; flex-wrap: wrap; }
+    .pantallas { gap: 18px; }
   }
 </style>
