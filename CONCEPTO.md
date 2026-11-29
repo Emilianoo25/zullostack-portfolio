@@ -2,37 +2,36 @@
 
 ## La idea
 
-> **Dos lecturas.** La misma página se lee como la lee un dueño de negocio o como la lee un programador. Abajo, al alcance del pulgar, un interruptor pasa de "Para tu negocio" a "Bajo el capó" y la página entera se da vuelta, como cuando se abre el capó de un auto.
+> **El álbum de figuritas.** Cada trabajo de Emiliano es una figurita. La página abre con un sobre cerrado: lo rompés pasando el dedo, salen cinco figuritas (una brillante asegurada) y se pegan en el álbum. El álbum se va completando visita a visita, y cada proyecto nuevo es una figurita más.
 
-Sale de cómo trabaja Emiliano: le habla en humano al dueño y en técnico a quien programa. Son los dos públicos del sitio, en la misma dirección.
+Por qué: Emi tiene TDAH y quiere algo que diga "wow". Abrir un sobre es la recompensa más corta y conocida que hay en Argentina, sobre todo en 2026, año de Mundial. Y el álbum resuelve lo otro que pidió: ir sumando trabajos de a poco. Un álbum incompleto no queda mal, invita a seguir.
 
-## Cómo se ve cada lectura
+## Materiales
 
-- **Para tu negocio:** papel claro y Chivo (Omnibus-Type, fundidora argentina). Cada trabajo se cuenta en tres tramos: el problema, lo que hice y lo que cambió. Lo que cambió va resaltado como con marcador.
-- **Bajo el capó:** grafito y todo en Chivo Mono. Cada trabajo muestra su flujo de punta a punta, por qué se hizo así y con qué.
-- Un solo acento, verde lima. En la lectura técnica marca el camino del flujo; en la de negocio solo es resaltador y la marca de lo que está en línea.
+- **El sobre:** papel metalizado rojo, bordes sellados a presión, línea de corte punteada arriba y la estrella dorada de "1 brillante asegurada".
+- **La figurita:** borde blanco, número en un círculo, foto real del trabajo y la banda con el nombre en el color de su página. Las brillantes tienen marco dorado y reflejo de colores que se mueve al inclinar el celular.
+- **El álbum:** cartulina crema, una página por tipo de trabajo, huecos con el número impreso y la figurita pegada un poco torcida, como la pega cualquiera.
+- **La 00:** el escudo, con quién es Emi.
 
-## Celular primero
+## Tipos
 
-Todo se diseña a 390 px. En la compu es la misma columna, más grande. Nada depende del hover. Las pruebas se abren en una hoja que sube desde abajo.
+Unbounded para nombres, números y títulos: ancha y redonda, de figurita. Atkinson Hyperlegible Next para leer, pensada para que se lea fácil.
 
 ## Movimiento
 
-El cambio de lectura se abre en círculo desde el interruptor y la perilla se desliza. Con movimiento reducido cambia sin animación.
+El sobre flota esperando. El corte sigue el dedo. Las figuritas salen del sobre con un rebote, una atrás de otra. Al llegar al álbum se pegan desde arriba. Con movimiento reducido todo aparece en su lugar, sin animación.
 
 ## Prohibido
 
 1. Foto de Emiliano.
-2. Terminal tipeando, puntitos o grilla de fondo, glass, degradé violeta o cian.
-3. Métricas inventadas. Solo números contados: 371 productos, 58.580 productos de 39 listas, dos tickets de 58 mm.
-4. Bento o grilla pareja de tarjetas.
-5. Tiras en mayúscula espaciada con letra mono.
-6. Titular con una palabra de otro color.
-7. Guiones o puntos medios separando frases (lo controla `scripts/check-copy.mjs` en el build).
-8. Lima como color de texto sobre el papel claro: no se lee.
-9. Saltos tipográficos extremos. El nombre es grande, no gigante.
-10. Estancia Juana y APADESHI quedan fuera, por pedido de Emi.
+2. Logo, nombre o diseño de una marca de figuritas real.
+3. Esconder información detrás del juego: todas las figuritas se pueden tocar y ver aunque no hayan salido.
+4. Trama de fondo detrás de la portada.
+5. Titular con una palabra de otro color.
+6. Guiones o puntos medios separando frases (lo controla `scripts/check-copy.mjs`).
+7. Métricas inventadas.
+8. Estancia Juana y APADESHI, por pedido de Emi.
 
-## Honestidad
+## Sumar un proyecto
 
-Las pruebas corren en el navegador con datos de ejemplo y lo dicen. Los proyectos sin lanzar dicen que están sin lanzar.
+`npm run figurita -- "Nombre" https://la-web.com` crea el archivo y saca la foto del celular. Ver README.

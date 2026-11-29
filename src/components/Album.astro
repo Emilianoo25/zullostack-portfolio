@@ -1,0 +1,150 @@
+---
+import Figurita from './Figurita.astro';
+
+export type Fig = {
+  slug: string; numero: string; nombre: string; tipo: string; dato: string;
+  foto?: string; brillante: boolean;
+};
+interface Props { escudo: Fig; paginas: { tipo: string; titulo: string; figs: Fig[] }[] }
+const { escudo, paginas } = Astro.props;
+const total = paginas.reduce((n, p) => n + p.figs.length, 1);
+// Cada figurita queda pegada un poco torcida, siempre igual para el mismo número.
+const giro = (n: string) => ((Number(n) * 37) % 7 - 3) * .7;
+---
+<section class="album columna seccion" id="album" aria-labelledby="album-titulo">
+  <h2 class="titulo" id="album-titulo">El álbum</h2>
+  <p class="cuerpo sigue">Llevás <strong data-cuenta>1 de {total}</strong>. Las que te faltan igual las podés tocar para verlas.</p>
+  <div class="avance" aria-hidden="true"><span id="avance"></span></div>
+
+  <nav class="indice" aria-label="Páginas del álbum">
+    <ul>
+      {paginas.map((p) => (
+        <li><a class={`indice--${p.tipo}`} href={`#pagina-${p.tipo}`}>{p.titulo} <span data-pagina={p.tipo}>0/{p.figs.length}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="paginas">
+    <section class="pagina pagina--escudo" aria-labelledby="pagina-escudo-t">
+      <header class="pagina__cabeza"><h3 class="pagina__titulo" id="pagina-escudo-t">El dueño del álbum</h3></header>
+      <div class="escudo">
+        <div class="slot slot--escudo" data-slug="escudo" style={`--giro:-1.5deg`}>
+          <button class="slot__boton" type="button" aria-label="Figurita 00, Emiliano Zullo">
+            <span class="slot__hueco"><span class="slot__num">00</span></span>
+            <Figurita {...escudo} />
+          </button>
+        </div>
+        <div class="escudo__texto">
+          <p>Soy programador full stack en Buenos Aires y tengo TDAH: mi cabeza no para, imagina escenarios y conecta cosas que parecen no tener nada que ver.</p>
+          <p class="sigue">Por eso aprendo construyendo. Hago webs, sistemas, apps y agentes de WhatsApp para negocios, y me quedo para lo que venga.</p>
+        </div>
+      </div>
+    </section>
+
+    {paginas.map((p) => (
+      <section class={`pagina pagina--${p.tipo}`} id={`pagina-${p.tipo}`} aria-labelledby={`pagina-${p.tipo}-t`}>
+        <header class="pagina__cabeza">
+          <h3 class="pagina__titulo" id={`pagina-${p.tipo}-t`}>{p.titulo}</h3>
+          <span class="pagina__rango">{p.figs[0].numero} a {p.figs.at(-1)!.numero}</span>
+        </header>
+        <ol class="slots">
+          {p.figs.map((f) => (
+            <li class="slot" data-slug={f.slug} style={`--giro:${giro(f.numero)}deg`}>
+              <button class="slot__boton" type="button" aria-label={`Figurita ${f.numero}, ${f.nombre}`}>
+                <span class="slot__hueco"><span class="slot__num">{f.numero}</span></span>
+                <Figurita {...f} />
+              </button>
+              <p class="slot__nombre" aria-hidden="true"><b>{f.numero}</b> {f.nombre}</p>
+            </li>
+          ))}
+          {p.tipo === 'web' && (
+            <li class="slot slot--libre">
+              <a class="slot__boton" href="#contacto">
+                <span class="slot__hueco"><span class="slot__libre">Acá va tu negocio</span></span>
+              </a>
+              <p class="slot__nombre">Lugar libre</p>
+            </li>
+          )}
+        </ol>
+      </section>
+    ))}
+  </div>
+</section>
+
+<style>
+  .avance { height: 12px; margin-top: 12px; border-radius: 6px; background: var(--hundido); overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--texto); }
+  .avance span { display: block; height: 100%; width: var(--avance, 3%); background: var(--texto); transition: width .9s var(--salida); }
+
+  .indice {
+    position: sticky; top: 0; z-index: 5;
+    margin: 22px calc(var(--margen) * -1) 0;
+    padding: 10px var(--margen);
+    background: var(--fondo);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .indice::-webkit-scrollbar { display: none; }
+  .indice ul { display: flex; gap: 8px; width: max-content; }
+  .indice a {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 0 14px;
+    border-radius: 12px; background: var(--color); color: var(--tinta-fig);
+    font: 700 14px/1 var(--f-display); text-decoration: none; white-space: nowrap;
+  }
+  .indice span { font: 700 14px/1 var(--f-texto); opacity: .92; }
+
+  .paginas { display: grid; gap: 26px; margin-top: 18px; }
+  .pagina {
+    scroll-margin-top: 72px;
+    border-radius: 16px; overflow: clip;
+    background: var(--pagina);
+    box-shadow: 0 0 0 1.5px var(--texto), 0 6px 0 var(--texto);
+  }
+  .pagina__cabeza {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 14px 16px 13px;
+    background: var(--color); color: var(--tinta-fig);
+  }
+  .pagina__titulo { font: 800 18px/1.15 var(--f-display); letter-spacing: -.02em; }
+  .pagina__rango { font: 700 14px/1 var(--f-texto); white-space: nowrap; }
+
+  .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; padding: 18px 14px 22px; }
+  .slot__boton { display: grid; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-decoration: none; cursor: pointer; }
+  /* El hueco y la figurita ocupan el mismo lugar. La figurita es de otro componente: :global para alcanzarla. */
+  .slot__boton > :global(*) { grid-area: 1 / 1; }
+  .slot__hueco {
+    aspect-ratio: 5 / 7; display: grid; place-items: center;
+    border: 2px dashed color-mix(in srgb, var(--color) 55%, transparent);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--color) 8%, var(--pagina));
+  }
+  .slot__num { font: 800 22px/1 var(--f-display); color: color-mix(in srgb, var(--color) 55%, var(--texto)); }
+  .slot__libre { padding: 8px; font: 700 14px/1.2 var(--f-display); text-align: center; color: var(--texto); }
+  .slot :global(.fig) { display: none; rotate: var(--giro); }
+  .slot:global(.slot--pegada) :global(.fig) { display: block; }
+  .slot:global(.slot--pegada) .slot__hueco { visibility: hidden; }
+  :global(html:not(.js)) .slot :global(.fig) { display: block; }
+  .slot:global(.slot--recien) :global(.fig) { animation: pegar .8s var(--rebote) both; animation-delay: var(--d, 0ms); }
+  @keyframes pegar {
+    from { transform: translateY(-24px) scale(1.45) rotate(12deg); opacity: 0; filter: drop-shadow(0 22px 14px rgb(0 0 0 / .35)); }
+    55% { opacity: 1; }
+  }
+  .slot__nombre { margin-top: 8px; font-size: 14px; line-height: 1.25; color: var(--texto-2); overflow-wrap: anywhere; }
+  .slot__nombre b { color: var(--texto); }
+  .slot--libre .slot__hueco { border-color: var(--texto); background: var(--oro); }
+
+  .escudo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: center; padding: 18px 16px 20px; }
+  .escudo__texto { font-size: 16px; line-height: 1.45; }
+
+  .pagina--escudo { --color: #1d1b17; --tinta-fig: #ffd23f; }
+  .pagina--web, .indice--web { --color: var(--web); --tinta-fig: #fff; }
+  .pagina--sistema, .indice--sistema { --color: var(--sistema); --tinta-fig: #fff; }
+  .pagina--agente, .indice--agente { --color: var(--agente); --tinta-fig: #fff; }
+  .pagina--app, .indice--app { --color: var(--app); --tinta-fig: #1d1b17; }
+  .pagina--herramienta, .indice--herramienta { --color: var(--herramienta); --tinta-fig: #fff; }
+  .pagina--primeros, .indice--primeros { --color: var(--primeros); --tinta-fig: #fff; }
+
+  @media (min-width: 980px) {
+    .paginas { grid-template-columns: 1fr 1fr; align-items: start; gap: 30px; }
+    .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

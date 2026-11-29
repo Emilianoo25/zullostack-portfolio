@@ -1,119 +1,425 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Lectura from '../components/Lectura.astro';
-import Casos from '../components/Casos.astro';
-import Todos from '../components/Todos.astro';
-import Proceso from '../components/Proceso.astro';
-import PruebaAgente from '../components/PruebaAgente.astro';
-import PruebaPanel from '../components/PruebaPanel.astro';
+import Sobre from '../components/Sobre.astro';
+import Album from '../components/Album.astro';
 import { contacto } from '../data/proyectos';
+
+const PAGINAS = [
+  ['web', 'Webs y tiendas'],
+  ['sistema', 'Sistemas y paneles'],
+  ['agente', 'Agentes y automatizaciones'],
+  ['app', 'Apps'],
+  ['herramienta', 'Herramientas propias'],
+  ['primeros', 'Primeros trabajos'],
+] as const;
+const ETIQUETA: Record<string, string> = { web: 'Web', sistema: 'Sistema', agente: 'Agente', app: 'App', herramienta: 'Herramienta', primeros: 'Primeros trabajos', escudo: 'Escudo' };
+const orden = (t: string) => PAGINAS.findIndex(([p]) => p === t);
+
+// Numeradas por página y, dentro de cada página, de la más vieja a la más nueva.
+const entradas = (await getCollection('figuritas')).sort((a, b) =>
+  orden(a.data.tipo) - orden(b.data.tipo) || a.data.fecha.localeCompare(b.data.fecha) || a.data.nombre.localeCompare(b.data.nombre, 'es'));
+
+const figs = entradas.map((e, i) => ({
+  slug: e.id,
+  numero: String(i + 1).padStart(2, '0'),
+  nombre: e.data.nombre,
+  tipo: e.data.tipo,
+  dato: [e.data.lugar, e.data.fecha.slice(0, 4)].filter(Boolean).join(', '),
+  foto: e.data.foto,
+  brillante: e.data.brillante,
+  texto: e.body?.trim() ?? '',
+  stack: e.data.stack,
+  estado: e.data.estado,
+  links: [
+    ...(e.data.url ? [{ texto: 'Abrir la web', href: e.data.url }] : []),
+    ...(e.data.repo ? [{ texto: 'Ver el código', href: `https://github.com/Emilianoo25/${e.data.repo}` }] : []),
+  ],
+}));
+const escudo = {
+  slug: 'escudo', numero: '00', nombre: 'Emiliano Zullo', tipo: 'escudo', dato: 'Desde 2023', brillante: true,
+  texto: 'Programador full stack en Buenos Aires. Hago webs, sistemas, apps y agentes de WhatsApp para negocios. Esta figurita viene de regalo con el álbum.',
+  stack: 'TypeScript, Node, Astro, Next.js, Expo, Postgres y agentes con la API de Claude',
+  estado: undefined,
+  links: [{ texto: 'Mi perfil y CV', href: '/perfil' }, { texto: 'Mi GitHub', href: contacto.github }],
+};
+const paginas = PAGINAS.map(([tipo, titulo]) => ({ tipo, titulo, figs: figs.filter((f) => f.tipo === tipo) })).filter((p) => p.figs.length);
+const datos = [escudo, ...figs].map((d) => ({ ...d, etiqueta: ETIQUETA[d.tipo] }));
+const total = figs.length + 1;
 
 const whatsapp = import.meta.env.PUBLIC_WHATSAPP ?? '';
 const hayWhatsapp = /wa\.me\/\d{8,}/.test(whatsapp);
 const pedir = hayWhatsapp
-  ? `${whatsapp}?text=${encodeURIComponent('Hola Emiliano, quiero pedirte un presupuesto.')}`
-  : `mailto:${contacto.email}?subject=${encodeURIComponent('Presupuesto')}`;
-
-const pantallas = [
-  { src: '/obras/mateo-sanitarios-cel.webp', nombre: 'Mateo Sanitarios', stack: 'Next.js y Neon' },
-  { src: '/obras/olipizza-cel.webp', nombre: 'OliPizza', stack: 'Node y Postgres' },
-  { src: '/obras/dulces-ruby-cel.webp', nombre: 'Dulce Ruby', stack: 'Astro y Supabase' },
-];
+  ? `${whatsapp}?text=${encodeURIComponent('Hola Emiliano, quiero una web para mi negocio.')}`
+  : `mailto:${contacto.email}?subject=${encodeURIComponent('Quiero mi figurita')}`;
 ---
 <Base
-  title="Emiliano Zullo, programador en Buenos Aires"
-  description="Webs, sistemas y agentes de WhatsApp para negocios. Mirá qué resolvió cada trabajo, cómo está hecho por dentro y probalo en vivo."
+  title="Emiliano Zullo, el álbum de proyectos"
+  description="Programador en Buenos Aires. Abrí un sobre y juntá las figuritas de mis trabajos: webs, sistemas, apps y agentes de WhatsApp."
 >
-  <Lectura />
+  <script is:inline>document.documentElement.classList.add('js');</script>
+
+  <header class="tope columna">
+    <p class="tope__marca">ZulloStack</p>
+    <a class="tope__album" href="#album">Álbum <span data-cuenta>1 de {total}</span></a>
+  </header>
 
   <main id="contenido">
-    <section class="hero columna" aria-labelledby="nombre">
-      <p class="hero__rol">Programador full stack en Buenos Aires</p>
-      <h1 class="hero__nombre" id="nombre">Emiliano Zullo</h1>
-      <p class="hero__lema solo-negocio">Le resuelvo problemas a negocios con código: páginas que venden, sistemas que ordenan el local y agentes de WhatsApp que atienden.</p>
-      <p class="hero__lema solo-tecnica">TypeScript de punta a punta: Next.js y Astro en la web, Node y Postgres atrás, Expo en el celular y agentes con la API de Claude.</p>
-      <div class="hero__acciones">
-        <a class="boton" href="#casos">Probá un trabajo en vivo</a>
-        <a class="boton boton--borde" href={pedir} rel="noopener noreferrer">Pedí tu presupuesto</a>
+    <section class="portada columna" aria-labelledby="nombre">
+      <div class="portada__texto">
+        <h1 class="portada__nombre" id="nombre">Emiliano Zullo</h1>
+        <p class="portada__bajada">Programador. Cada figurita es un trabajo real: abrí el sobre y empezá a llenar el álbum.</p>
       </div>
-      <p class="nota hero__pista">Abajo elegís cómo leer la página: lo que gana tu negocio o cómo está hecho por dentro.</p>
-
-      <div class="pantallas">
-        {pantallas.map((p) => (
-          <figure>
-            <img src={p.src} width="620" height="1342" alt={`${p.nombre} en el celular`} fetchpriority="high" />
-            <figcaption><span class="solo-negocio">{p.nombre}</span><span class="solo-tecnica">{p.stack}</span></figcaption>
-          </figure>
-        ))}
+      <Sobre />
+      <div class="portada__acciones" id="antes">
+        <button class="boton" type="button" id="abrir">Abrir el sobre</button>
+        <p class="nota">o pasá el dedo por la línea de puntos</p>
+      </div>
+      <div class="portada__acciones" id="despues" hidden>
+        <p class="portada__resumen" id="resumen" aria-live="polite"></p>
+        <button class="boton" type="button" id="pegar">Pegalas en el álbum</button>
+        <button class="boton boton--claro" type="button" id="otro">Abrir otro sobre</button>
+        <p class="nota">Deslizá para ver las cinco. Tocá una para verla de cerca.</p>
       </div>
     </section>
 
-    <Casos />
-    <Todos />
-    <Proceso />
+    <Album escudo={escudo} paginas={paginas} />
 
-    <section class="contacto columna seccion" id="contacto" aria-labelledby="contacto-titulo">
-      <h2 class="titulo" id="contacto-titulo">¿Qué te está frenando?</h2>
-      <p class="cuerpo sigue">Contame. Te respondo yo, y el diagnóstico no se cobra.</p>
-      <a class="boton contacto__boton" href={pedir} rel="noopener noreferrer">{hayWhatsapp ? 'Escribime por WhatsApp' : 'Escribime un mail'}</a>
-      <ul class="contacto__links">
-        <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
-        <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
-        <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="/perfil">Perfil y CV en PDF</a></li>
-      </ul>
+    <section class="contratapa columna seccion" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contratapa__hoja">
+        <h2 class="titulo" id="contacto-titulo">¿Falta la figurita de tu negocio?</h2>
+        <p class="sigue">El próximo lugar del álbum puede ser tuyo. Contame qué te frena: te respondo yo y el diagnóstico no se cobra.</p>
+        <a class="boton contratapa__boton" href={pedir} rel="noopener noreferrer">{hayWhatsapp ? 'Escribime por WhatsApp' : 'Escribime un mail'}</a>
+        <ul class="contratapa__links">
+          <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
+          <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
+          <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="/perfil">Perfil y CV en PDF</a></li>
+        </ul>
+      </div>
     </section>
   </main>
 
   <footer class="pie columna">
-    <p class="nota">Emiliano Zullo, Buenos Aires. Este sitio lo programé yo, con Astro.</p>
+    <p class="nota">Emiliano Zullo, Buenos Aires. Este álbum lo programé yo, con Astro. Las figuritas que juntás quedan guardadas en tu celular.</p>
   </footer>
 
-  <PruebaAgente />
-  <PruebaPanel />
+  <dialog class="hoja ficha" id="ficha" aria-labelledby="ficha-nombre">
+    <div class="hoja__cabeza">
+      <p class="ficha__num" id="ficha-num"></p>
+      <form method="dialog"><button class="hoja__cerrar">Cerrar</button></form>
+    </div>
+    <div class="hoja__cuerpo">
+      <div class="ficha__carta"></div>
+      <h2 class="titulo ficha__nombre" id="ficha-nombre"></h2>
+      <p class="ficha__dato"></p>
+      <p class="estado ficha__estado"></p>
+      <p class="ficha__texto"></p>
+      <p class="ficha__stack"><strong>Hecho con</strong> <span></span></p>
+      <div class="ficha__links"></div>
+      <p class="nota ficha__falta">Todavía no te salió en un sobre. Seguí abriendo.</p>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="datos" set:html={JSON.stringify(datos)} />
 </Base>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-abrir]').forEach((b) => b.addEventListener('click', () => {
-    (document.getElementById(b.dataset.abrir!) as HTMLDialogElement).showModal();
-  }));
-  // Tocar afuera de la hoja la cierra.
-  document.querySelectorAll('dialog').forEach((d) => d.addEventListener('click', (e) => {
-    if (e.target === d) d.close();
-  }));
+  type Dato = {
+    slug: string; numero: string; nombre: string; tipo: string; etiqueta: string; dato: string;
+    texto: string; stack: string; estado?: string; brillante: boolean; links: { texto: string; href: string }[];
+  };
+  const datos: Dato[] = JSON.parse(document.getElementById('datos')!.textContent!);
+  const porSlug = new Map(datos.map((d) => [d.slug, d]));
+  const raiz = document.documentElement;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slots = new Map([...document.querySelectorAll<HTMLElement>('.slot[data-slug]')].map((s) => [s.dataset.slug!, s]));
+  const total = slots.size;
+
+  // Lo que ya se juntó queda en este navegador. La 00 viene de regalo.
+  const tengo = (() => {
+    try {
+      const v = JSON.parse(localStorage.getItem('album') ?? '[]');
+      if (Array.isArray(v)) return new Set<string>(['escudo', ...v.filter((s) => porSlug.has(s))]);
+    } catch {}
+    return new Set<string>(['escudo']);
+  })();
+  const guardar = () => { try { localStorage.setItem('album', JSON.stringify([...tengo])); } catch {} };
+  let pendientes: string[] = [];
+
+  function contar() {
+    const cant = [...slots.keys()].filter((s) => tengo.has(s)).length;
+    document.querySelectorAll('[data-cuenta]').forEach((e) => { e.textContent = `${cant} de ${total}`; });
+    document.getElementById('avance')!.style.setProperty('--avance', `${(cant / total) * 100}%`);
+    document.querySelectorAll<HTMLElement>('[data-pagina]').forEach((e) => {
+      const de = datos.filter((d) => d.tipo === e.dataset.pagina);
+      e.textContent = `${de.filter((d) => tengo.has(d.slug)).length}/${de.length}`;
+    });
+  }
+
+  // Las nuevas se pegan cuando aparecen en pantalla, no antes.
+  let enCola = 0;
+  const vigia = new IntersectionObserver((vistas) => vistas.forEach((v) => {
+    const slot = v.target as HTMLElement;
+    if (!v.isIntersecting || !pendientes.includes(slot.dataset.slug!)) return;
+    pendientes = pendientes.filter((s) => s !== slot.dataset.slug);
+    slot.style.setProperty('--d', `${(enCola++ % 4) * 130}ms`);
+    slot.classList.add('slot--pegada', 'slot--recien');
+    setTimeout(() => { slot.classList.remove('slot--recien'); enCola = 0; }, 1500);
+  }), { threshold: .6 });
+
+  slots.forEach((s, slug) => { s.classList.toggle('slot--pegada', tengo.has(slug)); vigia.observe(s); });
+  contar();
+
+  const clonar = (slug: string) => slots.get(slug)!.querySelector('.fig')!.cloneNode(true) as HTMLElement;
+
+  // Ficha de cerca
+  const ficha = document.getElementById('ficha') as HTMLDialogElement;
+  function verFicha(slug: string) {
+    const d = porSlug.get(slug)!;
+    ficha.querySelector('.ficha__carta')!.replaceChildren(clonar(slug));
+    ficha.querySelector('#ficha-num')!.textContent = `Figurita ${d.numero}`;
+    ficha.querySelector('#ficha-nombre')!.textContent = d.nombre;
+    ficha.querySelector('.ficha__dato')!.textContent = [d.etiqueta, d.dato].filter(Boolean).join(', ');
+    const estado = ficha.querySelector<HTMLElement>('.ficha__estado')!;
+    estado.hidden = !d.estado;
+    estado.textContent = d.estado ?? '';
+    estado.classList.toggle('estado--vivo', d.estado === 'En línea');
+    ficha.querySelector('.ficha__texto')!.textContent = d.texto;
+    ficha.querySelector('.ficha__stack span')!.textContent = d.stack;
+    ficha.querySelector('.ficha__links')!.replaceChildren(...d.links.map((l, i) => {
+      const a = document.createElement('a');
+      a.href = l.href;
+      a.textContent = l.texto;
+      a.className = i ? 'boton boton--claro' : 'boton';
+      if (l.href.startsWith('http')) a.rel = 'noopener noreferrer';
+      return a;
+    }));
+    ficha.querySelector<HTMLElement>('.ficha__falta')!.hidden = tengo.has(slug);
+    ficha.showModal();
+  }
+  slots.forEach((s, slug) => s.querySelector('.slot__boton')!.addEventListener('click', () => verFicha(slug)));
+  ficha.addEventListener('click', (e) => { if (e.target === ficha) ficha.close(); });
+
+  // El sobre
+  const sobre = document.getElementById('sobre')!;
+  const tira = document.getElementById('tira')!;
+  const abanico = document.getElementById('abanico')!;
+  const antes = document.getElementById('antes')!;
+  const despues = document.getElementById('despues')!;
+  const resumen = document.getElementById('resumen')!;
+  let abierto = false;
+
+  function azar<T>(lista: T[]) { return lista[Math.floor(Math.random() * lista.length)]; }
+  function armar() {
+    const todas = datos.filter((d) => d.slug !== 'escudo');
+    const sale: Dato[] = [];
+    const libres = (l: Dato[]) => l.filter((d) => !sale.includes(d));
+    const brillantes = todas.filter((d) => d.brillante);
+    const brillanteNueva = brillantes.filter((d) => !tengo.has(d.slug));
+    sale.push(azar(brillanteNueva.length ? brillanteNueva : brillantes));
+    while (sale.length < 5) {
+      const faltan = libres(todas.filter((d) => !tengo.has(d.slug)));
+      sale.push(azar(faltan.length && Math.random() < .75 ? faltan : libres(todas)));
+    }
+    for (let i = sale.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [sale[i], sale[j]] = [sale[j], sale[i]];
+    }
+    return sale;
+  }
+
+  function abrir() {
+    if (abierto) return;
+    abierto = true;
+    const sale = armar();
+    const nuevas = sale.filter((d) => !tengo.has(d.slug)).map((d) => d.slug);
+    sale.forEach((d) => tengo.add(d.slug));
+    guardar();
+    nuevas.forEach((s) => { pendientes.push(s); vigia.unobserve(slots.get(s)!); vigia.observe(slots.get(s)!); });
+    contar();
+
+    abanico.replaceChildren(...sale.map((d, i) => {
+      const nueva = nuevas.includes(d.slug);
+      const carta = document.createElement('div');
+      carta.className = 'carta';
+      carta.style.setProperty('--i', String(i));
+      const chip = document.createElement('p');
+      chip.className = nueva ? 'carta__chip carta__chip--nueva' : 'carta__chip';
+      chip.textContent = `${d.brillante ? 'Brillante' : 'Figurita'} ${nueva ? 'nueva' : 'repetida'}`;
+      const boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'carta__boton';
+      boton.setAttribute('aria-label', `Ver la figurita ${d.numero}, ${d.nombre}`);
+      boton.append(clonar(d.slug));
+      boton.addEventListener('click', () => verFicha(d.slug));
+      carta.append(chip, boton);
+      return carta;
+    }));
+
+    const n = nuevas.length;
+    const plural = (k: number, s: string) => `${k} ${k === 1 ? s : `${s}s`}`;
+    resumen.textContent = tengo.size === total ? '¡Completaste el álbum! Ahora falta la figurita de tu negocio.'
+      : n === 5 ? '¡Las cinco son nuevas!'
+      : n === 0 ? 'Todas repetidas. Pasa en los mejores álbumes.'
+      : `Te salieron ${plural(n, 'nueva')} y ${plural(5 - n, 'repetida')}.`;
+
+    sobre.classList.add('sobre--abierto');
+    abanico.hidden = false;
+    abanico.scrollLeft = 0;
+    antes.hidden = true;
+    despues.hidden = false;
+    setTimeout(() => { sobre.hidden = true; }, quieto ? 0 : 700);
+  }
+
+  function romper() {
+    sobre.classList.remove('sobre--arrastrando');
+    sobre.style.setProperty('--corte', '1');
+    sobre.classList.add('sobre--roto');
+    setTimeout(abrir, quieto ? 0 : 420);
+  }
+
+  // Cortar con el dedo: la tira sigue el arrastre y se arranca pasada la mitad.
+  let arrastre: { x: number; ancho: number } | null = null;
+  let corte = 0;
+  tira.addEventListener('pointerdown', (e) => {
+    if (abierto) return;
+    arrastre = { x: e.clientX, ancho: sobre.getBoundingClientRect().width };
+    corte = 0;
+    sobre.classList.add('sobre--arrastrando');
+    tira.setPointerCapture(e.pointerId);
+  });
+  tira.addEventListener('pointermove', (e) => {
+    if (!arrastre) return;
+    corte = Math.min(Math.max((e.clientX - arrastre.x) / (arrastre.ancho * .7), 0), 1);
+    sobre.style.setProperty('--corte', corte.toFixed(3));
+    if (corte > .85) { arrastre = null; romper(); }
+  });
+  const soltar = () => {
+    if (!arrastre) return;
+    arrastre = null;
+    if (corte > .5) romper();
+    else { sobre.classList.remove('sobre--arrastrando'); sobre.style.setProperty('--corte', '0'); }
+  };
+  tira.addEventListener('pointerup', () => { pedirGiro(); soltar(); });
+  tira.addEventListener('pointercancel', soltar);
+
+  document.getElementById('abrir')!.addEventListener('click', () => {
+    pedirGiro();
+    if (quieto) return romper();
+    sobre.style.setProperty('--corte', '1');
+    setTimeout(romper, 450);
+  });
+  document.getElementById('otro')!.addEventListener('click', () => {
+    abierto = false;
+    sobre.classList.add('sobre--arrastrando');
+    sobre.classList.remove('sobre--roto', 'sobre--abierto');
+    sobre.style.setProperty('--corte', '0');
+    sobre.hidden = false;
+    abanico.hidden = true;
+    antes.hidden = false;
+    despues.hidden = true;
+    requestAnimationFrame(() => sobre.classList.remove('sobre--arrastrando'));
+    if (!quieto) sobre.animate([{ transform: 'translateY(50px) scale(.85)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.34, 1.56, .64, 1)' });
+    document.getElementById('abrir')!.focus();
+  });
+  document.getElementById('pegar')!.addEventListener('click', () => {
+    const primera = pendientes[0] ? slots.get(pendientes[0])!.closest('.pagina') : document.getElementById('album');
+    primera?.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  // Inclinar: con el mouse en la compu y con el giroscopio en el celular. Mueve el sobre y el brillo.
+  let giroPedido = false;
+  function pedirGiro() {
+    if (giroPedido) return;
+    giroPedido = true;
+    const D = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> } | undefined;
+    if (typeof D?.requestPermission === 'function') D.requestPermission().catch(() => {});
+  }
+  let cuadro = 0;
+  let gx = 0;
+  let gy = 0;
+  const inclinar = (x: number, y: number) => {
+    gx = x;
+    gy = y;
+    if (cuadro) return;
+    cuadro = requestAnimationFrame(() => {
+      cuadro = 0;
+      raiz.style.setProperty('--gx', (gx * 12).toFixed(2));
+      raiz.style.setProperty('--gy', (-gy * 10).toFixed(2));
+      raiz.style.setProperty('--px', `${(50 + gx * 45).toFixed(1)}%`);
+      raiz.style.setProperty('--py', `${(50 + gy * 45).toFixed(1)}%`);
+    });
+  };
+  if (!quieto) {
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse') inclinar((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
+    }, { passive: true });
+    addEventListener('deviceorientation', (e) => {
+      if (e.gamma == null || e.beta == null) return;
+      inclinar(Math.max(-1, Math.min(1, e.gamma / 25)), Math.max(-1, Math.min(1, (e.beta - 45) / 25)));
+    });
+  }
 </script>
 
 <style>
-  :global(body) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
-
-  .hero { padding-top: 48px; }
-  .hero__rol { font-size: 16px; color: var(--texto-2); }
-  .hero__nombre { margin-top: 6px; font-size: 44px; font-weight: 800; line-height: 1.02; letter-spacing: -.03em; }
-  .hero__lema { margin-top: 16px; font-size: 19px; line-height: 1.42; }
-  .hero__acciones { display: grid; gap: 10px; margin-top: 24px; }
-  .hero__pista { margin-top: 14px; }
-
-  .pantallas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 36px; }
-  .pantallas figure:nth-child(2) { translate: 0 -14px; }
-  .pantallas img {
-    width: 100%; aspect-ratio: 9 / 17; object-fit: cover; object-position: top;
-    border-radius: 14px;
-    box-shadow: 0 0 0 1px var(--linea), 0 18px 34px -18px rgb(0 0 0 / .5);
+  .tope { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 4px; }
+  .tope__marca { font: 800 15px/1 var(--f-display); letter-spacing: -.02em; }
+  .tope__album {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 0 14px;
+    border-radius: 12px; background: var(--pagina);
+    box-shadow: inset 0 0 0 1.5px var(--texto);
+    font-weight: 700; text-decoration: none;
   }
-  .pantallas figcaption { margin-top: 8px; font-size: 14px; line-height: 1.3; color: var(--texto-2); }
+  .tope__album span { font-weight: 400; color: var(--texto-2); }
 
-  .contacto__boton { width: 100%; margin-top: 22px; }
-  .contacto__links { margin-top: 18px; }
-  .contacto__links a { display: flex; align-items: center; min-height: 52px; border-top: 1px solid var(--linea); font-size: 18px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
-  .contacto__links li:last-child a { border-bottom: 1px solid var(--linea); }
+  .portada { display: grid; justify-items: center; text-align: center; padding-top: 18px; }
+  .portada__nombre { font: 800 36px/1 var(--f-display); letter-spacing: -.04em; }
+  .portada__bajada { max-width: 24rem; margin: 10px auto 0; font-size: 17px; color: var(--texto-2); }
+  .portada__acciones { display: grid; justify-items: center; gap: 10px; width: 100%; max-width: 360px; margin-top: 18px; }
+  .portada__acciones .boton { width: 100%; }
+  .portada__resumen { font: 800 18px/1.25 var(--f-display); letter-spacing: -.02em; text-wrap: balance; }
 
-  .pie { padding-top: 56px; padding-bottom: 28px; }
+  .ficha__num { font: 800 16px/1 var(--f-display); }
+  .ficha__carta {
+    width: min(58vw, 240px); margin: 4px auto 22px;
+    transform: perspective(900px) rotateX(calc(var(--gy, 0) * 1deg)) rotateY(calc(var(--gx, 0) * 1deg));
+    transition: transform .25s ease-out;
+  }
+  .ficha__dato { margin-top: 6px; color: var(--texto-2); }
+  .ficha__estado { margin-top: 12px; }
+  .ficha__texto { margin-top: 14px; font-size: 18px; line-height: 1.45; }
+  .ficha__stack { margin-top: 12px; color: var(--texto-2); }
+  .ficha__stack strong { color: var(--texto); }
+  .ficha__links { display: grid; gap: 12px; margin-top: 22px; }
+  .ficha__falta { margin-top: 16px; }
 
-  @media (min-width: 720px) {
-    .hero { padding-top: 88px; }
-    .hero__nombre { font-size: 68px; }
-    .hero__lema { font-size: 22px; }
-    .hero__acciones { display: flex; flex-wrap: wrap; }
-    .pantallas { gap: 18px; }
+  .contratapa__hoja {
+    padding: 30px 22px;
+    border-radius: 18px;
+    background: var(--texto); color: var(--pagina);
+  }
+  .contratapa__hoja .sigue { color: #e8e1d2; }
+  .contratapa__boton { width: 100%; margin-top: 22px; background: var(--oro); color: var(--texto); box-shadow: 0 4px 0 #9b7600; }
+  .contratapa__boton:active { box-shadow: 0 1px 0 #9b7600; }
+  .contratapa__links { margin-top: 18px; }
+  .contratapa__links a { display: flex; align-items: center; min-height: 52px; border-top: 1px solid rgb(255 255 255 / .18); font-size: 17px; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+
+  .pie { padding-top: 40px; padding-bottom: 32px; }
+
+  @media (min-width: 900px) {
+    .portada {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: "texto mesa" "acciones mesa";
+      align-items: center; justify-items: start; text-align: left;
+      min-height: calc(100svh - 64px); padding-top: 0;
+    }
+    .portada__texto { grid-area: texto; align-self: end; }
+    .portada :global(.mesa) { grid-area: mesa; justify-self: stretch; }
+    .portada__acciones { grid-area: acciones; align-self: start; justify-items: start; }
+    .portada__nombre { font-size: 64px; }
+    .portada__bajada { margin-left: 0; font-size: 20px; }
+    .contratapa__hoja { padding: 48px; }
   }
 </style>

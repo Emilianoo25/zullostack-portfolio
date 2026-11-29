@@ -1,0 +1,11 @@
+---
+nombre: "Los Chicos"
+tipo: web
+fecha: "2026-11"
+stack: "Node, Postgres, Mercado Pago, 22 pruebas"
+lugar: "Ciudad Madero"
+estado: "En desarrollo"
+foto: "los-chicos-cel.webp"
+---
+
+Tienda de una pizzería de Villa Madero, con pedidos, Mercado Pago y la caja del local.

@@ -1,0 +1,136 @@
+---
+// Estrella dorada de "1 brillante asegurada": 28 puntas alternando radio.
+const estrella = Array.from({ length: 28 }, (_, i) => {
+  const a = (i / 28) * Math.PI * 2;
+  const r = i % 2 ? 40 : 50;
+  return `${(50 + r * Math.cos(a)).toFixed(1)}% ${(50 + r * Math.sin(a)).toFixed(1)}%`;
+}).join(',');
+---
+<div class="mesa">
+  <div class="sobre" id="sobre">
+    <div class="sobre__cuerpo" aria-hidden="true">
+      <p class="sobre__marca">Álbum de proyectos</p>
+      <p class="sobre__titulo">Emiliano<br />Zullo</p>
+      <div class="sobre__muestra"><span></span><span></span><span></span></div>
+      <p class="sobre__trae">5 figuritas</p>
+      <p class="sobre__estrella" style={`clip-path: polygon(${estrella})`}>1 brillante asegurada</p>
+      <span class="sobre__luz"></span>
+    </div>
+    <div class="sobre__tira" id="tira" aria-hidden="true">
+      <span class="sobre__abri">Abrí acá</span>
+      <span class="sobre__linea"></span>
+      <span class="sobre__corte"></span>
+    </div>
+  </div>
+  <div class="abanico" id="abanico" hidden></div>
+</div>
+
+<style>
+  .mesa { display: grid; place-items: center; margin-top: 22px; }
+  .mesa > * { grid-area: 1 / 1; }
+
+  .sobre {
+    position: relative;
+    width: min(70vw, 290px); aspect-ratio: 5 / 7.3;
+    container-type: inline-size;
+    transform: perspective(900px) rotateX(calc(var(--gy, 0) * 1deg)) rotateY(calc(var(--gx, 0) * 1deg));
+    transition: transform .25s ease-out, --corte .45s var(--salida);
+    animation: flotar 4.5s ease-in-out infinite;
+  }
+  .sobre:global(.sobre--arrastrando) { transition: transform .25s ease-out; }
+  @media (min-width: 900px) { .sobre { width: 340px; } }
+  @keyframes flotar { 50% { translate: 0 -7px; rotate: -.8deg; } }
+
+  .sobre__cuerpo, .sobre__tira { background: linear-gradient(165deg, #ec5232 0%, #c42c15 46%, #e2462b 68%, #a62310 100%); color: #fff8ec; }
+  .sobre__cuerpo {
+    position: absolute; inset: 15% 0 0;
+    display: grid; align-content: start; gap: 2cqw;
+    padding: 7cqw 8cqw 10cqw;
+    border-radius: 0 0 2.5cqw 2.5cqw;
+    overflow: hidden;
+    box-shadow: 0 30px 50px -26px rgb(80 20 10 / .7);
+  }
+  /* Bordes sellados a presión, arriba y abajo del sobre */
+  .sobre__cuerpo::after, .sobre__tira::before {
+    content: ''; position: absolute; left: 0; right: 0; height: 5cqw;
+    background: repeating-linear-gradient(90deg, rgb(255 255 255 / .22) 0 1.2cqw, rgb(0 0 0 / .14) 1.2cqw 2.4cqw);
+  }
+  .sobre__cuerpo::after { bottom: 0; }
+  .sobre__tira::before { top: 0; border-radius: 2.5cqw 2.5cqw 0 0; }
+
+  .sobre__marca { font: 700 5.8cqw/1.2 var(--f-texto); opacity: .92; }
+  .sobre__titulo { font: 800 14.5cqw/.94 var(--f-display); letter-spacing: -.04em; }
+  .sobre__muestra { position: relative; height: 40cqw; margin-top: 3cqw; }
+  .sobre__muestra span {
+    position: absolute; left: 50%; top: 2cqw;
+    width: 25cqw; aspect-ratio: 5 / 7; margin-left: -12.5cqw;
+    border: 1.8cqw solid #fffdf8; border-radius: 2.5cqw;
+    box-shadow: 0 2cqw 4cqw rgb(0 0 0 / .3);
+  }
+  .sobre__muestra span:nth-child(1) { background: var(--sistema); rotate: -14deg; translate: -16cqw 2cqw; }
+  .sobre__muestra span:nth-child(2) { background: var(--app); rotate: 13deg; translate: 16cqw 2cqw; }
+  .sobre__muestra span:nth-child(3) { background: linear-gradient(135deg, #f8e7a0, #d3a42b 40%, #fff4c6); }
+  .sobre__trae { font: 800 9cqw/1 var(--f-display); letter-spacing: -.03em; }
+  .sobre__estrella {
+    position: absolute; right: 2cqw; top: 44%;
+    display: grid; place-items: center;
+    width: 40cqw; aspect-ratio: 1; padding: 9cqw;
+    background: var(--oro); color: #1d1b17;
+    font: 800 4.4cqw/1.1 var(--f-texto); text-align: center;
+    rotate: 12deg;
+  }
+  .sobre__luz {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .4) 46%, transparent 60%);
+    background-size: 260% 100%;
+    background-position: var(--px, 50%) 0;
+    mix-blend-mode: soft-light;
+  }
+
+  /* La tira de arriba: sigue el dedo y se arranca. */
+  .sobre__tira {
+    position: absolute; inset: 0 0 85% 0;
+    display: flex; align-items: flex-end;
+    padding: 0 6cqw 2.6cqw;
+    border-radius: 2.5cqw 2.5cqw 0 0;
+    transform-origin: 100% 100%;
+    rotate: calc(var(--corte) * -11deg);
+    translate: 0 calc(var(--corte) * -10px);
+    touch-action: pan-y; cursor: grab; user-select: none;
+  }
+  .sobre__abri { position: relative; z-index: 1; font: 700 5.2cqw/1 var(--f-texto); }
+  .sobre__linea { position: absolute; left: 4cqw; right: 4cqw; bottom: 0; border-top: .9cqw dashed rgb(255 248 236 / .9); }
+  .sobre__corte { position: absolute; left: 0; bottom: -1px; height: 1.8cqw; width: calc(var(--corte) * 100%); background: #fffdf8; }
+  .sobre:global(.sobre--roto) .sobre__tira { animation: arrancar .55s ease-in forwards; }
+  .sobre:global(.sobre--abierto) .sobre__cuerpo { animation: vaciar .7s var(--salida) forwards; }
+  @keyframes arrancar { to { translate: 40px -160px; rotate: -40deg; opacity: 0; } }
+  @keyframes vaciar { to { translate: 0 45%; scale: .9; opacity: 0; } }
+
+  /* Las cinco que salieron */
+  .abanico {
+    justify-self: stretch;
+    display: flex; gap: 16px;
+    margin-inline: calc(var(--margen) * -1);
+    padding: 8px calc(50% - min(37vw, 150px)) 18px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .abanico::-webkit-scrollbar { display: none; }
+  .abanico :global(.carta) {
+    flex: 0 0 min(74vw, 300px); scroll-snap-align: center;
+    animation: salir .75s var(--rebote) both;
+    animation-delay: calc(var(--i) * 120ms + 260ms);
+  }
+  @keyframes salir { from { transform: translateY(70%) scale(.55) rotate(-8deg); opacity: 0; } }
+  .abanico :global(.carta__chip) {
+    width: fit-content; margin: 0 auto 12px; padding: 4px 12px;
+    border-radius: 8px; background: var(--texto); color: var(--pagina);
+    font: 700 14px/1.3 var(--f-display);
+  }
+  .abanico :global(.carta__chip--nueva) { background: var(--oro); color: var(--texto); }
+  .abanico :global(.carta__boton) {
+    display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer;
+    transform: perspective(900px) rotateX(calc(var(--gy, 0) * 1deg)) rotateY(calc(var(--gx, 0) * 1deg));
+    transition: transform .25s ease-out;
+  }
+</style>
