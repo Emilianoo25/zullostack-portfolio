@@ -6,7 +6,7 @@ stack: "Expo, React Native, SQLite, Supabase, más de 240 tests"
 
 estado: "Uso propio"
 foto: "zullofin-alfred.webp"
-brillante: true
+destacado: true
 ---
 
-Mi app de plata con asistente por voz. La uso todos los días.
+App de finanzas personales con asistente por voz. En uso todos los días.

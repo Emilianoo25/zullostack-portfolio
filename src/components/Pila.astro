@@ -1,0 +1,93 @@
+---
+// Las tres capas de un negocio apiladas: arriba la web, en el medio el panel, abajo el agente.
+// Al cargar caen de abajo hacia arriba; al bajar por la página se separan.
+interface Props { capas: { src: string }[] }
+const { capas } = Astro.props;
+---
+<div class="pila" aria-hidden="true">
+  <div class="pila__giro">
+    {capas.map((c, i) => (
+      <div class="pila__capa" style={`--i:${capas.length - 1 - i}`}>
+        <img src={c.src} alt="" decoding="async" fetchpriority={i === 0 ? 'high' : 'auto'} />
+        <span class="pila__n">{i + 1}</span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .pila {
+    --w: 128px;
+    --h: 162px;
+    display: grid;
+    place-items: center;
+    width: calc(var(--w) * 1.62);
+    height: calc(var(--h) * 1.5);
+    perspective: none;
+  }
+  .pila__giro {
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+    transform-style: preserve-3d;
+    transform: rotateX(57deg) rotateZ(-36deg);
+  }
+  .pila__capa {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--capa-2);
+    box-shadow: 0 0 0 1px var(--linea-2);
+    transform: translateZ(calc((var(--i) - 1) * var(--hueco)));
+    animation: caer 1.1s var(--salida) both;
+    animation-delay: calc(var(--i) * 150ms + 120ms);
+  }
+  .pila__capa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    filter: brightness(calc(.55 + var(--i) * .22));
+  }
+  .pila__n {
+    position: absolute;
+    left: 7px;
+    top: 7px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: var(--acento);
+    color: #160805;
+    font: 800 12px/1 var(--f);
+  }
+  @keyframes caer {
+    from { opacity: 0; translate: 0 0 160px; }
+  }
+
+  /* Se separan mientras la portada sale de pantalla */
+  @supports (animation-timeline: scroll()) {
+    .pila {
+      animation: abrir linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+    @keyframes abrir {
+      from { --hueco: 46px; }
+      to { --hueco: 80px; }
+    }
+  }
+
+  @media (min-width: 960px) {
+    .pila { --w: 220px; --h: 280px; }
+    .pila__n { width: 26px; height: 26px; font-size: 14px; left: 10px; top: 10px; }
+    @supports (animation-timeline: scroll()) {
+      @keyframes abrir {
+        from { --hueco: 70px; }
+        to { --hueco: 120px; }
+      }
+    }
+  }
+</style>

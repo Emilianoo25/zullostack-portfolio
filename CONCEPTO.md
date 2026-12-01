@@ -1,37 +1,23 @@
-# ZulloStack: concepto
+# Concepto: las capas de un negocio
 
-## La idea
+ZulloStack arma las tres capas que un negocio necesita: **la web que ve el cliente, el panel que usa el dueño y el agente que contesta solo**. El nombre ya lo dice (stack: capas apiladas), y el sitio lo muestra:
 
-> **El álbum de figuritas.** Cada trabajo de Emiliano es una figurita. La página abre con un sobre cerrado: lo rompés pasando el dedo, salen cinco figuritas (una brillante asegurada) y se pegan en el álbum. El álbum se va completando visita a visita, y cada proyecto nuevo es una figurita más.
+- **La pila de la portada:** tres capturas reales apiladas en perspectiva (web, panel, agente). Caen una sobre otra al cargar y se separan al bajar.
+- **Es una página de venta, no un álbum:** primero un caso con sus capas (OliPizza: web y panel en línea, el agente "para sumar"), después qué webs hicimos (con nombre y link), qué se maneja con un panel y qué hacen los agentes (por función, sin marca de cliente), y apps si hace falta. Índice fijo arriba para saltar.
+- **Hojas apiladas:** el borde de arriba de cada capa tiene tantas líneas como su número.
+- **Las webs se recorren solas:** cada captura es la página entera en un celular y baja mientras pasa por la pantalla.
+- **El contacto pregunta:** "¿Qué capa le falta a tu negocio?".
 
-Por qué: Emi tiene TDAH y quiere algo que diga "wow". Abrir un sobre es la recompensa más corta y conocida que hay en Argentina, sobre todo en 2026, año de Mundial. Y el álbum resuelve lo otro que pidió: ir sumando trabajos de a poco. Un álbum incompleto no queda mal, invita a seguir.
+## Sistema
 
-## Materiales
-
-- **El sobre:** papel metalizado rojo, bordes sellados a presión, línea de corte punteada arriba y la estrella dorada de "1 brillante asegurada".
-- **La figurita:** borde blanco, número en un círculo, foto real del trabajo y la banda con el nombre en el color de su página. Las brillantes tienen marco dorado y reflejo de colores que se mueve al inclinar el celular.
-- **El álbum:** cartulina crema, una página por tipo de trabajo, huecos con el número impreso y la figurita pegada un poco torcida, como la pega cualquiera.
-- **La 00:** el escudo, con quién es Emi.
-
-## Tipos
-
-Unbounded para nombres, números y títulos: ancha y redonda, de figurita. Atkinson Hyperlegible Next para leer, pensada para que se lea fácil.
-
-## Movimiento
-
-El sobre flota esperando. El corte sigue el dedo. Las figuritas salen del sobre con un rebote, una atrás de otra. Al llegar al álbum se pegan desde arriba. Con movimiento reducido todo aparece en su lugar, sin animación.
+- Letra: Archivo variable. Ancha (125%) y pesada para la marca y los títulos, normal para leer.
+- Color: fondo casi negro en escalones (cada capa un poco más clara), texto hueso, un solo acento rojo ZulloStack `#ff5533`. Verde solo para "En línea".
+- Radios que varían: botones 6 px, capturas 12 px, chips redondos.
 
 ## Prohibido
 
-1. Foto de Emiliano.
-2. Logo, nombre o diseño de una marca de figuritas real.
-3. Esconder información detrás del juego: todas las figuritas se pueden tocar y ver aunque no hayan salido.
-4. Trama de fondo detrás de la portada.
-5. Titular con una palabra de otro color.
-6. Guiones o puntos medios separando frases (lo controla `scripts/check-copy.mjs`).
-7. Métricas inventadas.
-8. Estancia Juana y APADESHI, por pedido de Emi.
-
-## Sumar un proyecto
-
-`npm run figurita -- "Nombre" https://la-web.com` crea el archivo y saca la foto del celular. Ver README.
+1. Poner el nombre personal en cualquier lado. La marca es ZulloStack.
+2. Inventar números: todo lo que se cuenta sale de los archivos de proyectos.
+3. Guiones o puntos medios separando frases en el texto visible (el build corta si aparecen).
+4. Esconder los proyectos detrás de un juego o un paso extra: todo se ve con solo bajar.
+5. Fotos de stock, íconos de relleno o degradés violeta.

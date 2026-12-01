@@ -1,10 +1,10 @@
-// Datos del perfil (/perfil). Los proyectos del álbum están en src/content/figuritas.
+// Datos del perfil (/perfil). Los proyectos de la portada están en src/content/proyectos.
 
 export type Trabajo = { cuando: string; nombre: string; url?: string; que: string; con: string };
 
 export const trabajos: Trabajo[] = [
   { cuando: 'Desde agosto 2026', nombre: 'AGARAPP', que: 'App de la abogacía argentina para iOS, Android y web desde el mismo código. Más de 1.000 archivos, 107 migraciones y reglas de acceso en cada tabla. MVP en desarrollo.', con: 'TypeScript, Expo, Supabase, Unity y C#' },
-  { cuando: 'Desde mayo 2026', nombre: 'ZulloFin', que: 'Mi app de finanzas con asistente por voz. La uso todos los días. Más de 240 tests.', con: 'TypeScript, Expo, SQLite, Supabase' },
+  { cuando: 'Desde mayo 2026', nombre: 'ZulloFin', que: 'App propia de finanzas con asistente por voz, en uso todos los días. Más de 240 tests.', con: 'TypeScript, Expo, SQLite, Supabase' },
   { cuando: 'Noviembre 2026', nombre: 'Los Chicos', que: 'Tienda de pizzería con pedidos, Mercado Pago y la caja del local. En desarrollo.', con: 'Node, Postgres, Mercado Pago' },
   { cuando: 'Noviembre 2026', nombre: 'Dulce Ruby', url: 'https://dulces-ruby.vercel.app', que: 'Catálogo de mini donas con pedido por WhatsApp y panel para la dueña.', con: 'Astro, Preact, Supabase' },
   { cuando: 'Octubre 2026', nombre: 'OliPizza', url: 'https://olipizza.vercel.app', que: 'Carta, pedidos, panel del local, stock y tickets para térmica de 58 mm.', con: 'Node, Postgres' },

@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/unbounded/index.css';
-import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
+import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import { contacto } from '../data/proyectos';
 
@@ -19,7 +18,7 @@ const og = new URL('/og.png', Astro.site).toString();
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#efe7d6" />
+    <meta name="theme-color" content="#0d0d0c" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -37,9 +36,9 @@ const og = new URL('/og.png', Astro.site).toString();
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'Person',
-      name: 'Emiliano Zullo',
-      jobTitle: 'Programador full stack',
+      '@type': 'Organization',
+      name: 'ZulloStack',
+      description: 'Webs, paneles y agentes de WhatsApp para negocios.',
       url: Astro.site,
       email: contacto.email,
       sameAs: [contacto.github, contacto.instagram],

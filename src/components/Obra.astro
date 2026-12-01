@@ -1,0 +1,122 @@
+---
+// Un proyecto. Con foto va en la galería; sin foto, como fila de la lista.
+export type ObraDatos = {
+  nombre: string;
+  texto: string;
+  anio: string;
+  lugar?: string;
+  estado?: string;
+  destacado: boolean;
+  capas?: { panel: boolean; agente: boolean };
+  foto?: { src: string; ancho: number; alto: number; ancha: boolean };
+  links: { texto: string; href: string }[];
+};
+interface Props { p: ObraDatos }
+const { p } = Astro.props;
+const web = p.links.find((l) => l.texto === 'Ver la web');
+const capasTexto = p.capas && ({ '00': 'Solo web', '10': 'Web y panel', '01': 'Web y agente', '11': 'Web, panel y agente' } as Record<string, string>)[`${+p.capas.panel}${+p.capas.agente}`];
+---
+{p.foto ? (
+  <li class:list={['obra', { 'obra--destacada': p.destacado, 'obra--ancha': p.foto.ancha }]}>
+    {web
+      ? <a class="obra__marco" href={web.href} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="obra__img" src={p.foto.src} width={p.foto.ancho} height={p.foto.alto} alt="" loading="lazy" decoding="async" /></a>
+      : <div class="obra__marco"><img class="obra__img" src={p.foto.src} width={p.foto.ancho} height={p.foto.alto} alt={`Captura de ${p.nombre}`} loading="lazy" decoding="async" /></div>}
+    <div class="obra__texto">
+      <h3 class="obra__nombre">{p.nombre}</h3>
+      {p.capas && <p class="obra__capas"><span class="mini" aria-hidden="true"><i class="on"></i><i class:list={{ on: p.capas.panel }}></i><i class:list={{ on: p.capas.agente }}></i></span>{capasTexto}</p>}
+      <p class="obra__que">{p.texto}</p>
+      <p class="obra__datos">
+        {p.lugar && <span>{p.lugar}</span>}
+        <span>{p.anio}</span>
+        {p.estado && <span class:list={['estado', { 'estado--vivo': p.estado === 'En línea' }]}>{p.estado}</span>}
+      </p>
+      {p.links.length > 0 && (
+        <p class="obra__links">
+          {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener noreferrer">{l.texto}<span aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>)}
+        </p>
+      )}
+    </div>
+  </li>
+) : (
+  <li class="fila">
+    <h3 class="fila__nombre">{p.nombre}</h3>
+    {p.capas && <p class="obra__capas"><span class="mini" aria-hidden="true"><i class="on"></i><i class:list={{ on: p.capas.panel }}></i><i class:list={{ on: p.capas.agente }}></i></span>{capasTexto}</p>}
+    <p class="fila__que">{p.texto}</p>
+    <p class="obra__datos">
+      {p.lugar && <span>{p.lugar}</span>}
+      <span>{p.anio}</span>
+      {p.estado && <span class:list={['estado', { 'estado--vivo': p.estado === 'En línea' }]}>{p.estado}</span>}
+    </p>
+    {p.links.length > 0 && (
+      <p class="obra__links">
+        {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener noreferrer">{l.texto}<span aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>)}
+      </p>
+    )}
+  </li>
+)}
+
+<style>
+  .obra { display: grid; align-content: start; gap: 14px; min-width: 0; }
+  .obra__marco {
+    display: block;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--capa-2);
+    box-shadow: 0 0 0 1px var(--linea);
+  }
+  .obra--ancha .obra__marco { aspect-ratio: 16 / 10; border-radius: 10px; }
+  .obra__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    transition: scale .6s var(--salida);
+  }
+  a.obra__marco:hover .obra__img { scale: 1.025; }
+
+  .obra__texto { display: grid; align-content: start; gap: 8px; min-width: 0; }
+  .obra__nombre { font: 700 18px/1.15 var(--f); font-stretch: 112%; letter-spacing: -.01em; }
+  .obra__que { font-size: 15px; line-height: 1.42; color: var(--texto-2); }
+  .obra__datos { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+  .obra__capas { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; }
+  .mini { display: grid; gap: 2px; width: 14px; }
+  .mini i { height: 3px; border-radius: 1px; background: var(--linea-2); }
+  .mini i.on { background: var(--acento); }
+  .obra__links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .obra__links a {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 44px;
+    font-size: 15px; font-weight: 650;
+    text-decoration: underline 1px var(--linea-2); text-underline-offset: 5px;
+  }
+  .obra__links a:hover { text-decoration-color: var(--acento); }
+  .obra__links a span[aria-hidden] { color: var(--acento); transition: translate .3s var(--salida); }
+  .obra__links a:hover span[aria-hidden] { translate: 2px -2px; }
+
+  /* Destacado: ocupa todo el ancho; foto de celular al lado del texto, foto ancha arriba */
+  .obra--destacada { grid-column: 1 / -1; }
+  .obra--destacada:not(.obra--ancha) { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .obra--destacada .obra__nombre { font-size: clamp(23px, 6.4vw, 40px); font-weight: 800; font-stretch: 120%; letter-spacing: -.025em; line-height: 1.02; }
+  .obra--destacada .obra__que { font-size: clamp(15px, 4.2vw, 19px); color: var(--texto); }
+
+  /* La web de cada captura se recorre sola mientras pasa por la pantalla */
+  @supports (animation-timeline: view()) {
+    .obra:not(.obra--ancha) .obra__img {
+      animation: recorrer linear both;
+      animation-timeline: view();
+      animation-range: cover 18% cover 82%;
+    }
+    @keyframes recorrer { to { object-position: 50% 100%; } }
+  }
+
+  .fila { display: grid; gap: 6px; padding: 18px 0 14px; border-bottom: 1px solid var(--linea); min-width: 0; }
+  .fila__nombre { font: 700 19px/1.2 var(--f); font-stretch: 112%; letter-spacing: -.01em; }
+  .fila__que { font-size: 16px; line-height: 1.42; color: var(--texto-2); max-width: 56ch; }
+
+  @media (min-width: 960px) {
+    .obra--destacada { grid-column: span 2; }
+    .obra--destacada:not(.obra--ancha) { grid-row: span 2; gap: 24px; }
+    .obra--destacada .obra__nombre { font-size: 34px; }
+    .obra--destacada .obra__que { font-size: 18px; }
+  }
+</style>

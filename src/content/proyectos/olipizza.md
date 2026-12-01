@@ -7,7 +7,8 @@ lugar: "Lomas del Mirador"
 estado: "En línea"
 url: "https://olipizza.vercel.app"
 foto: "olipizza-cel.webp"
-brillante: true
+destacado: false
+incluye: [panel]
 ---
 
 Carta para pedir desde el celular, con el panel del local atrás.

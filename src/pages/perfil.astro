@@ -3,20 +3,20 @@ import Base from '../layouts/Base.astro';
 import { trabajos, herramientas, contacto } from '../data/proyectos';
 ---
 <Base
-  title="Perfil de programador, Emiliano Zullo"
-  description="Programador full stack de Buenos Aires. TypeScript, React, Next.js, Astro, React Native, Node, Postgres y agentes de IA. Con qué trabajo y dónde lo usé."
+  title="ZulloStack, perfil y servicios"
+  description="Webs, paneles, apps y agentes de WhatsApp para negocios de Buenos Aires. TypeScript, Next.js, Astro, React Native, Node, Postgres y agentes de IA."
 >
   <main class="perfil" id="contenido">
     <a class="volver no-imprimir" href="/">Volver al inicio</a>
-    <h1 class="perfil__titulo no-imprimir">Perfil de programador</h1>
+    <h1 class="perfil__titulo no-imprimir">Perfil y servicios</h1>
 
     <div class="perfil__cuerpo">
       <aside class="ficha">
-        <h2 class="ficha__nombre">Emiliano Zullo</h2>
-        <p class="ficha__rol">Programador full stack, Buenos Aires</p>
+        <h2 class="ficha__nombre">ZulloStack</h2>
+        <p class="ficha__rol">Webs, paneles y agentes de WhatsApp. Buenos Aires.</p>
         <ul class="ficha__datos">
           <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
-          <li><a href={contacto.github} rel="noopener noreferrer">github.com/Emilianoo25</a></li>
+          <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
           <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
           <li class="solo-papel">zullostack.vercel.app</li>
         </ul>
@@ -25,8 +25,8 @@ import { trabajos, herramientas, contacto } from '../data/proyectos';
 
       <div class="hoja">
         <section>
-          <p class="bajada">Construyo páginas, sistemas, apps y agentes de WhatsApp para negocios reales, de punta a punta: hablo con el dueño, diseño, programo, publico y me quedo para lo que venga.</p>
-          <p class="cuerpo sigue">Hice desde sitios estáticos hasta una app para iOS, Android y web con más de 100 migraciones. Lo que más me interesa es que el negocio pueda manejarse solo: por eso casi todo lo que hago termina con un panel para el dueño.</p>
+          <p class="bajada">Construimos páginas, sistemas, apps y agentes de WhatsApp para negocios reales, de punta a punta: hablamos con el dueño, diseñamos, programamos, publicamos y seguimos ahí para lo que venga.</p>
+          <p class="cuerpo sigue">Hay desde sitios estáticos hasta una app para iOS, Android y web con más de 100 migraciones. Lo que más nos importa es que el negocio pueda manejarse solo: por eso casi todo termina con un panel para el dueño.</p>
         </section>
 
         <section>
@@ -56,23 +56,17 @@ import { trabajos, herramientas, contacto } from '../data/proyectos';
         </section>
 
         <section>
-          <h2 class="subtitulo">Cómo programo</h2>
-          <p class="cuerpo sigue">Programo con agentes de IA todos los días, sobre todo con Claude Code. Yo decido qué se construye, cómo se arma y cuándo está terminado. El agente escribe rápido; yo reviso, pruebo y me hago cargo. Escribí mis propias reglas para que el resultado no salga genérico, y publiqué en GitHub una <a href={`${contacto.github}/professional-animations-skill`} rel="noopener noreferrer">skill de animaciones</a>.</p>
-          <p class="cuerpo sigue">Antes de dar algo por hecho corro tipos y tests, y lo miro en el navegador.</p>
+          <h2 class="subtitulo">Cómo trabajamos</h2>
+          <p class="cuerpo sigue">Programamos con agentes de IA todos los días, sobre todo con Claude Code. Qué se construye, cómo se arma y cuándo está terminado lo decidimos nosotros: el agente escribe rápido, y nosotros revisamos, probamos y nos hacemos cargo. Tenemos reglas propias para que el resultado no salga genérico, y una <a href={`${contacto.github}/professional-animations-skill`} rel="noopener noreferrer">skill de animaciones</a> publicada en GitHub.</p>
+          <p class="cuerpo sigue">Antes de dar algo por hecho corremos tipos y tests, y lo miramos en el navegador.</p>
         </section>
 
         <section>
-          <h2 class="subtitulo">Cómo pienso</h2>
-          <p class="cuerpo sigue">Tengo TDAH. Mi cabeza no para. Imagina escenarios todo el tiempo, anticipa lo que puede salir mal, conecta cosas que parecen no tener nada que ver. Lo que para algunos es un problema, para mí es la herramienta principal de trabajo: veo el problema y la solución casi al mismo tiempo.</p>
-          <p class="cuerpo sigue">No leo manuales, aprendo construyendo. Si algo me genera curiosidad, lo abro, lo rompo, lo entiendo. Y si no te lo puedo explicar a vos, es porque todavía no lo entendí.</p>
-        </section>
-
-        <section>
-          <h2 class="subtitulo">Cómo arranqué</h2>
+          <h2 class="subtitulo">Recorrido</h2>
           <ol class="inicios sigue">
-            <li><strong>2023.</strong> Prep course de Henry y mis primeras páginas en HTML y CSS.</li>
+            <li><strong>2023.</strong> Curso de ingreso de Henry y las primeras páginas en HTML y CSS.</li>
             <li><strong>2025.</strong> Primeros sitios para negocios: una repostería, un vivero, una peluquería.</li>
-            <li><strong>Enero 2026.</strong> Mi primera app con API propia, un CRUD de Pokémon.</li>
+            <li><strong>Enero 2026.</strong> Primera app con API propia, un CRUD de Pokémon.</li>
             <li><strong>Desde abril 2026.</strong> Todo lo que está arriba, como ZulloStack.</li>
           </ol>
         </section>

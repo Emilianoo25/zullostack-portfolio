@@ -7,7 +7,8 @@ lugar: "Villa Madero"
 estado: "En línea"
 url: "https://mateo-sanitarios.vercel.app"
 foto: "mateo-sanitarios-cel.webp"
-brillante: true
+destacado: true
+incluye: [panel]
 ---
 
 Catálogo de 371 productos con panel para el dueño.

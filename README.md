@@ -1,43 +1,41 @@
 # ZulloStack
 
-El álbum de figuritas de los proyectos de Emiliano Zullo. Astro 5, sin frameworks de UI ni CSS.
-El concepto y lo que está prohibido están en [CONCEPTO.md](CONCEPTO.md).
+Portafolio de ZulloStack: webs, paneles y agentes de WhatsApp para negocios. Astro 5, sin frameworks de UI ni CSS.
 
 ```bash
 npm install
-npm run dev
-npm run build   # además corta si el texto visible tiene separadores prohibidos
+npm run dev      # http://localhost:4321
+npm run build    # arma dist/ y revisa que no haya guiones separadores en el texto
 ```
 
-## Sumar una figurita (un proyecto nuevo)
+## Sumar un proyecto
 
 ```bash
-npm run figurita -- "Nombre del proyecto" https://la-web.com
+npm run proyecto -- "Nombre del proyecto" https://la-web.com
 ```
 
-Eso crea `src/content/figuritas/nombre-del-proyecto.md` y saca sola la foto del celular
-(necesita Google Chrome instalado). Abrí el archivo y completá:
+Eso crea `src/content/proyectos/nombre-del-proyecto.md` y saca sola la foto de la web en un celular (de arriba hacia abajo, hasta unas tres pantallas). Después abrís el archivo y completás:
 
-- `tipo`: en qué página va (`web`, `sistema`, `agente`, `app`, `herramienta` o `primeros`).
-- `stack`: con qué lo hiciste.
-- `brillante: true` si es de las mejores (sale con marco dorado y reflejo).
-- Abajo de las rayas, una o dos frases de qué le resolviste al cliente.
+- `tipo`: `web` o `app`.
+- `incluye: [panel]` si la web tiene panel, `[panel, agente]` si también tiene agente: se ve en la tarjeta.
+- Los paneles y los agentes NO son proyectos: se venden por lo que hacen, sin marca de cliente. Se editan en `src/data/servicios.ts`.
+- `stack`: con qué se hizo.
+- El texto de abajo: qué le resolvió al cliente, en una o dos frases.
+- `destacado: true` si es la mejor: va primero y más grande.
 
-Si no tiene web, sacá la dirección del comando: la figurita sale con un dibujo.
-El número se pone solo: van por página y de la más vieja a la más nueva.
-Para sacar un proyecto, borrá su archivo.
+Si no tiene web, sacá la dirección del comando: el proyecto sale como fila de texto, sin foto.
 
-## Dónde se cambia cada cosa
+Para volver a sacar todas las fotos (por ejemplo, si cambió alguna web): `npm run proyecto -- --fotos`.
 
-| Quiero cambiar | Archivo |
-|---|---|
-| Los proyectos | `src/content/figuritas/*.md` |
-| Cómo se ve una figurita | `src/components/Figurita.astro` |
-| El sobre | `src/components/Sobre.astro` |
-| Las páginas del álbum | `src/components/Album.astro` |
-| Portada, ficha, contacto y lo que pasa al abrir el sobre | `src/pages/index.astro` |
-| Perfil y su versión en PDF | `src/pages/perfil.astro` (datos en `src/data/proyectos.ts`) |
+## Dónde está cada cosa
 
-El botón de WhatsApp aparece solo cuando `PUBLIC_WHATSAPP` tiene un número real.
+| Qué | Dónde |
+| --- | --- |
+| Los proyectos | `src/content/proyectos/*.md` |
+| Cómo se ve un proyecto | `src/components/Obra.astro` |
+| La pila de la portada | `src/components/Pila.astro` |
+| La portada, el índice y el contacto | `src/pages/index.astro` |
+| El perfil para imprimir en PDF | `src/pages/perfil.astro` y `src/data/proyectos.ts` |
+| Colores y letra | `src/styles/global.css` |
 
-`github-perfil/README.md` es el texto para el perfil de GitHub. No forma parte del sitio.
+El número de WhatsApp va en la variable `PUBLIC_WHATSAPP` (formato `https://wa.me/549...`). Mientras no esté, el botón de contacto abre un mail.

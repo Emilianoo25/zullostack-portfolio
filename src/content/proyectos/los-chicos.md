@@ -6,6 +6,7 @@ stack: "Node, Postgres, Mercado Pago, 22 pruebas"
 lugar: "Ciudad Madero"
 estado: "En desarrollo"
 foto: "los-chicos-cel.webp"
+incluye: [panel]
 ---
 
 Tienda de una pizzería de Villa Madero, con pedidos, Mercado Pago y la caja del local.
