@@ -1,4 +1,4 @@
-// Lo que se vende en la portada. Sin marcas de clientes: se explica qué hace, no para quién se hizo.
+// Lo que se vende en la portada: web, panel, sistema y agente. Sin marcas de clientes: se explica qué hace, no para quién se hizo.
 // Las webs, en cambio, son proyectos con nombre: están en src/content/proyectos.
 
 export const paneles: { titulo: string; texto: string }[] = [
@@ -7,7 +7,16 @@ export const paneles: { titulo: string; texto: string }[] = [
   { titulo: 'Tickets', texto: 'La comanda de cocina y la de delivery salen en la impresora térmica apenas confirmás el pedido.' },
   { titulo: 'Ventas y caja', texto: 'Lo vendido por día, por hora y por forma de pago, lo que más sale y el cierre de cada día.' },
   { titulo: 'Clientes', texto: 'Quién te compra y cuánto gastó en la semana o en el mes, reconocido por su teléfono.' },
-  { titulo: 'Listas de proveedores', texto: 'Cargás el Excel o el PDF de cada proveedor y encontrás cualquier producto con su costo y tu ganancia. Con presupuesto para imprimir y lector de códigos.' },
+];
+
+// El sistema es el mostrador: lo que usa el dueño cuando le vienen a comprar.
+export const sistemas: { titulo: string; texto: string }[] = [
+  { titulo: 'Listas de proveedores', texto: 'Cargás el Excel o el PDF de cada proveedor y encontrás cualquier producto con su costo y tu ganancia.' },
+  { titulo: 'Presupuestos', texto: 'Lo armás con el nombre del cliente y sale impreso con tu logo, numerado y con la forma de pago.' },
+  { titulo: 'Cobros', texto: 'Efectivo, transferencia, débito o crédito en cuotas. El recargo del banco va aparte, así no se come tu ganancia. Y el QR de Mercado Pago en la pantalla.' },
+  { titulo: 'Facturación', texto: 'Cada venta queda anotada con cómo te pagaron y arma su factura, lista para conectar con ARCA.' },
+  { titulo: 'Fiado', texto: 'Quién te debe, cuánto y desde cuándo, con un botón para recordárselo por WhatsApp.' },
+  { titulo: 'Lector de códigos', texto: 'Pasás la pistola por el producto y aparece con su precio. Lo vinculás una vez y queda.' },
 ];
 
 export const agentes: { nombre: string; para: string; texto: string; estado?: string }[] = [
