@@ -13,7 +13,7 @@ export const trabajos: Trabajo[] = [
   { cuando: 'Septiembre 2026', nombre: 'Motor A', que: 'Central de mensajes: el dueño ve sus chats de WhatsApp y aprueba lo que redacta el agente.', con: 'Next.js, Supabase, n8n' },
   { cuando: 'Septiembre 2026', nombre: 'El Goat Burger', url: 'https://el-goat-burger.vercel.app', que: 'Carta, pedidos y panel con ventas, ranking de productos y horas pico.', con: 'Node, Postgres' },
   { cuando: 'Agosto 2026', nombre: 'Hell’s Pizza', url: 'https://hells-pizza.vercel.app', que: 'Punto de venta con cobro por Mercado Pago, sin dependencias.', con: 'Node, Mercado Pago' },
-  { cuando: 'Junio y julio 2026', nombre: 'Agentes de WhatsApp', que: 'Toman pedidos en texto y audio, los mandan a una pantalla de cocina y escalan a una persona cuando hace falta. El total lo calcula el código.', con: 'Node, Claude API, Groq Whisper, SQLite, n8n' },
+  { cuando: 'Junio y julio 2026', nombre: 'Agentes de WhatsApp', que: 'Toman pedidos en texto y audio, los mandan a una pantalla de cocina y le pasan el chat a una persona cuando hace falta. La cuenta la hace el sistema, no la IA.', con: 'Node, Claude API, Groq Whisper, SQLite, n8n' },
   { cuando: 'Julio 2026', nombre: 'Mugi’s Pizzas', url: 'https://mugis-web.vercel.app', que: 'Carta con pedido armado por WhatsApp desde cada botón.', con: 'Astro' },
   { cuando: 'Mayo a julio 2026', nombre: 'Sanitarios Báez', url: 'https://sanitarios-baez.vercel.app', que: 'Demo de tienda con carrito y asistente con IA.', con: 'Next.js, Claude API, Upstash' },
 ];
@@ -34,4 +34,6 @@ export const contacto = {
   email: 'emipitukino25@outlook.es',
   instagram: 'https://instagram.com/Emiliano__25',
   github: 'https://github.com/Emilianoo25',
+  whatsapp: 'https://wa.me/5491166784168',
+  telefono: '11 6678-4168',
 };

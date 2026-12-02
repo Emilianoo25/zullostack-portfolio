@@ -1,6 +1,6 @@
 # ZulloStack
 
-Portafolio de ZulloStack: webs, paneles y agentes de WhatsApp para negocios. Astro 5, sin frameworks de UI ni CSS.
+Página de venta de ZulloStack: tu web, tu panel, tu sistema y un agente que gestione todo. Astro 5, sin frameworks de UI ni CSS.
 
 ```bash
 npm install
@@ -38,4 +38,4 @@ Para volver a sacar todas las fotos (por ejemplo, si cambió alguna web): `npm r
 | El perfil para imprimir en PDF | `src/pages/perfil.astro` y `src/data/proyectos.ts` |
 | Colores y letra | `src/styles/global.css` |
 
-El número de WhatsApp va en la variable `PUBLIC_WHATSAPP` (formato `https://wa.me/549...`). Mientras no esté, el botón de contacto abre un mail.
+El número de WhatsApp está en `contacto` dentro de `src/data/proyectos.ts` (link `wa.me` y el número para mostrar).

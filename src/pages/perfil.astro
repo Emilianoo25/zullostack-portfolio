@@ -13,8 +13,9 @@ import { trabajos, herramientas, contacto } from '../data/proyectos';
     <div class="perfil__cuerpo">
       <aside class="ficha">
         <h2 class="ficha__nombre">ZulloStack</h2>
-        <p class="ficha__rol">Webs, paneles y agentes de WhatsApp. Buenos Aires.</p>
+        <p class="ficha__rol">Tu web, tu panel, tu sistema y un agente que gestione todo. Buenos Aires.</p>
         <ul class="ficha__datos">
+          <li><a href={contacto.whatsapp} rel="noopener noreferrer">WhatsApp {contacto.telefono}</a></li>
           <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
           <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
           <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
@@ -25,8 +26,8 @@ import { trabajos, herramientas, contacto } from '../data/proyectos';
 
       <div class="hoja">
         <section>
-          <p class="bajada">Hago webs, paneles, sistemas, apps y agentes de WhatsApp para negocios reales, de punta a punta: hablo con el dueño, diseño, programo, publico y sigo ahí para lo que venga.</p>
-          <p class="cuerpo sigue">Hice desde sitios estáticos hasta una app para iOS, Android y web con más de 100 migraciones. Lo que más me importa es que el negocio se pueda manejar solo: por eso casi todo termina con un panel para el dueño.</p>
+          <p class="bajada">Hago webs, paneles, sistemas, apps y agentes de WhatsApp para negocios de verdad. Me encargo de todo: hablo con el dueño, diseño, programo, lo publico y sigo ahí para lo que venga.</p>
+          <p class="cuerpo sigue">Hice desde páginas simples hasta una app para iOS, Android y web con más de 100 migraciones. Lo que más me importa es que el dueño pueda manejar su negocio sin depender de mí, por eso casi todo termina con un panel.</p>
         </section>
 
         <section>
@@ -57,8 +58,8 @@ import { trabajos, herramientas, contacto } from '../data/proyectos';
 
         <section>
           <h2 class="subtitulo">Cómo trabajo</h2>
-          <p class="cuerpo sigue">Programo con agentes de IA todos los días, sobre todo con Claude Code. Qué se construye, cómo se arma y cuándo está terminado lo decido yo: el agente escribe rápido, y yo reviso, pruebo y me hago cargo. Tengo reglas propias para que el resultado no salga genérico, y una <a href={`${contacto.github}/professional-animations-skill`} rel="noopener noreferrer">skill de animaciones</a> publicada en GitHub.</p>
-          <p class="cuerpo sigue">Antes de dar algo por hecho corro tipos y tests, y lo miro en el navegador.</p>
+          <p class="cuerpo sigue">Programo con agentes de IA todos los días, sobre todo con Claude Code. Qué se hace, cómo se arma y cuándo está terminado lo decido yo: el agente escribe rápido, y yo reviso, pruebo y me hago cargo. Tengo reglas propias para que nada salga genérico, y una <a href={`${contacto.github}/professional-animations-skill`} rel="noopener noreferrer">skill de animaciones</a> publicada en GitHub.</p>
+          <p class="cuerpo sigue">Antes de dar algo por terminado lo pruebo y lo miro en el celular y en la compu.</p>
         </section>
 
         <section>
