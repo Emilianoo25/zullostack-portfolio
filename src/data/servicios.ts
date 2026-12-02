@@ -25,7 +25,7 @@ export const agentes: { nombre: string; para: string; texto: string; estado?: st
   { nombre: 'Agente mayorista y minorista', para: 'Distribuidoras y comercios que venden por mayor', texto: 'Le contesta a cada uno con su lista, la de mostrador o la mayorista. Lee los precios del mismo lugar que la web: si cambiás uno, el agente ya lo sabe.' },
   { nombre: 'Asesor dentro de la web', para: 'Tiendas con muchos productos', texto: 'Está en tu página. El cliente le cuenta qué necesita y le recomienda productos de tu catálogo.' },
   { nombre: 'Agente de consultas y recordatorios', para: 'Estudios y consultorios', texto: 'Contesta las preguntas de siempre por WhatsApp y les manda los recordatorios a tus clientes sin que te tengas que acordar vos.' },
-  { nombre: 'Central de chats', para: 'Negocios que quieren revisar cada respuesta', texto: 'Todos los chats de WhatsApp en un solo lugar. El agente escribe la respuesta y vos la aprobás antes de que salga.', estado: 'En desarrollo' },
+  { nombre: 'Alma, la app de chats', para: 'Negocios que quieren ver y contestar ellos mismos', texto: 'Todos tus chats de WhatsApp en una app, para contestar desde ahí. Se contrata aparte del agente.', estado: 'En desarrollo' },
 ];
 
 // Lo que tienen todos los agentes de WhatsApp.

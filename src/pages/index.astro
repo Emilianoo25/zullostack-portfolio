@@ -74,7 +74,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
       <h1 class="marca" id="marca">ZulloStack</h1>
       <p class="portada__bajada">Lo que tu negocio necesita para vender, en cuatro partes. <span>Lo hago yo, de principio a fin. Arrancás por una y sumás las otras cuando te hagan falta.</span></p>
       <div class="portada__pila">
-        <Pila capas={[{ src: '/obras/olipizza-cel.webp' }, { src: '/obras/ticket-delivery.webp' }, { src: '/obras/carpeta.webp' }, { src: '/obras/agente-chat.webp' }]} />
+        <Pila capas={[{ src: '/obras/tu-web.webp' }, { src: '/obras/tu-panel.webp' }, { src: '/obras/tu-sistema.webp' }, { src: '/obras/tu-agente.webp' }]} />
         <ol class="leyenda">
           <li><a href="#webs"><span class="leyenda__n" aria-hidden="true">1</span><p><strong>Tu web</strong></p></a></li>
           <li><a href="#paneles"><span class="leyenda__n" aria-hidden="true">2</span><p><strong>Tu panel</strong></p></a></li>
@@ -95,39 +95,41 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
 
     <section class="caso columna" id="como" aria-labelledby="t-caso">
       <p class="antetitulo">Cómo trabajo</p>
-      <h2 class="titulo" id="t-caso">De a una parte, cuando hace falta.</h2>
-      <p class="caso__intro">Primero la web. Cuando entran pedidos, el panel. Cuando el mostrador pide orden, el sistema. Y cuando el WhatsApp no da abasto, el agente. Así va OliPizza, una pizzería de Lomas del Mirador:</p>
+      <h2 class="titulo" id="t-caso">Elegís qué necesita tu negocio.</h2>
+      <p class="caso__intro">Podés arrancar por la web y sumar el resto cuando lo pida tu negocio, o pedirlo todo junto. Estas son las cuatro partes:</p>
       <ol class="caso__capas">
         <li class="caso__capa" style="--fondo-capa: var(--capa-3)">
           <div class="caso__texto">
-            <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">1</span><strong>La web</strong><span class="estado estado--vivo">En línea</span></p>
-            <p>Los clientes arman el pedido desde el celular y pagan en efectivo o por transferencia.</p>
-            <a class="caso__link" href="https://olipizza.vercel.app" {...afuera}>Ver la web<span aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
+            <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">1</span><strong>Tu web</strong></p>
+            <p>Tus clientes ven lo que vendés, arman el pedido desde el celular y pagan en efectivo, por transferencia o con Mercado Pago.</p>
+            <a class="caso__link" href="#webs">Ver webs que hice</a>
+            <p class="caso__ej">Ejemplo en línea: <a href="https://olipizza.vercel.app" {...afuera}>OliPizza<span aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a></p>
           </div>
-          <div class="caso__foto"><img src="/obras/olipizza-cel.webp" width="620" height="1341" alt="La web de OliPizza en un celular" loading="lazy" decoding="async" /></div>
+          <div class="caso__foto" aria-hidden="true"><img src="/obras/tu-web.webp" width="360" height="640" alt="" loading="lazy" decoding="async" /></div>
         </li>
         <li class="caso__capa" style="--fondo-capa: var(--capa-2)">
           <div class="caso__texto">
-            <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">2</span><strong>El panel</strong><span class="estado estado--vivo">En línea</span></p>
-            <p>El local confirma cada pedido, imprime la comanda de cocina y la de delivery, controla el stock y ve cuánto vendió y qué se pidió más.</p>
+            <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">2</span><strong>Tu panel</strong></p>
+            <p>Los pedidos te entran solos. Cambiás precios, stock y fotos desde el celular, imprimís la comanda y ves lo que vendiste.</p>
+            <a class="caso__link" href="#paneles">Ver todo lo que hace</a>
           </div>
-          <div class="caso__foto caso__foto--ticket"><img src="/obras/ticket-cocina.webp" width="480" height="981" alt="Comanda de cocina impresa por el panel" loading="lazy" decoding="async" /></div>
+          <div class="caso__foto" aria-hidden="true"><img src="/obras/tu-panel.webp" width="360" height="640" alt="" loading="lazy" decoding="async" /></div>
         </li>
-        <li class="caso__capa caso__capa--libre">
+        <li class="caso__capa">
           <div class="caso__texto">
-            <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">3</span><strong>El sistema</strong><span class="estado">Para sumar</span></p>
-            <p>Por ahora no le hace falta. Si un día quiere cobrar con QR, llevar el fiado y facturar desde el mismo lugar, se lo sumo.</p>
-            <a class="caso__link" href="#sistemas">Ver qué hace el sistema</a>
+            <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">3</span><strong>Tu sistema</strong></p>
+            <p>Para cuando ya tenés mucho movimiento y necesitás más orden: cobrar, presupuestar, llevar el fiado y saber cuánto ganás con cada producto.</p>
+            <a class="caso__link" href="#sistemas">Ver qué incluye</a>
           </div>
-          <div class="caso__foto caso__foto--libre" aria-hidden="true"><span>+</span></div>
+          <div class="caso__foto" aria-hidden="true"><img src="/obras/tu-sistema.webp" width="360" height="640" alt="" loading="lazy" decoding="async" /></div>
         </li>
-        <li class="caso__capa caso__capa--libre">
+        <li class="caso__capa">
           <div class="caso__texto">
-            <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">4</span><strong>El agente</strong><span class="estado">Para sumar</span></p>
-            <p>Todavía no lo tiene. El agente de pedidos ya está hecho y probado en otra pizzería, así que se lo sumo cuando quiera.</p>
-            <a class="caso__link" href="#agentes">Ver qué hacen los agentes</a>
+            <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">4</span><strong>Un agente</strong></p>
+            <p>Contesta tu WhatsApp a cualquier hora, toma los pedidos y te los deja listos para aprobar. Gestiona todo y vos solo controlás.</p>
+            <a class="caso__link" href="#agentes">Ver cómo funciona</a>
           </div>
-          <div class="caso__foto caso__foto--libre" aria-hidden="true"><span>+</span></div>
+          <div class="caso__foto" aria-hidden="true"><img src="/obras/tu-agente.webp" width="360" height="640" alt="" loading="lazy" decoding="async" /></div>
         </li>
       </ol>
     </section>
@@ -143,7 +145,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         <header class="capa__cabeza">
           <span class="capa__n" aria-hidden="true">01</span>
           <h2 class="capa__titulo" id="t-webs">Tu web</h2>
-          <p class="capa__bajada">Estas son las que hice: cartas para pedir, catálogos y tiendas con Mercado Pago. Las que dicen En línea las podés abrir y probar.</p>
+          <p class="capa__bajada">Tu carta o tu catálogo en internet. Tus clientes ven lo que vendés, arman el pedido desde el celular y te llega a vos. Estas son algunas que hice: las que dicen En línea las podés abrir y probar.</p>
         </header>
         <ul class="galeria">{webs.filter((p) => p.foto).map((p) => <Obra p={p} />)}</ul>
         {webs.some((p) => !p.foto) && <ul class="lista">{webs.filter((p) => !p.foto).map((p) => <Obra p={p} />)}</ul>}
@@ -170,7 +172,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         <header class="capa__cabeza">
           <span class="capa__n" aria-hidden="true">03</span>
           <h2 class="capa__titulo" id="t-sistemas">Tu sistema</h2>
-          <p class="capa__bajada">Es tu mostrador: lo que usás cuando te vienen a comprar. Buscás precios, armás presupuestos, cobrás y sabés quién te debe.</p>
+          <p class="capa__bajada">Para cuando tu negocio ya tiene mucho movimiento y necesitás más orden. Es tu mostrador completo: buscás precios, armás presupuestos, cobrás y sabés quién te debe.</p>
         </header>
         <div class="panel">
           <ol class="funciones">
@@ -220,6 +222,15 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
           </figure>
 
           <div class="agentes__info">
+            <div class="como-agente">
+              <h3 class="como-agente__titulo">Cómo funciona</h3>
+              <ol>
+                <li>Tu cliente te escribe por WhatsApp, con texto o con un audio.</li>
+                <li>El agente le contesta con lo que vos cargaste: carta, precios, horarios y zonas.</li>
+                <li>El pedido te llega a una pantalla y lo aprobás con un toque.</li>
+                <li>Si el cliente pide hablar con una persona, o contestás vos, el agente se hace a un lado.</li>
+              </ol>
+            </div>
             <ul class="agentes__lista">
               {agentes.map((a) => (
                 <li class="agente">
@@ -234,6 +245,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
               <h3 class="garantias__titulo">Los agentes de WhatsApp, además:</h3>
               <ul>{garantias.map((g) => <li>{g}</li>)}</ul>
             </div>
+            <p class="auto auto--alma"><strong>Alma, la app de chats, se contrata aparte.</strong> Tus chats de WhatsApp se ven en una app y contestás desde ahí: lo que escribís le llega al cliente por WhatsApp. El agente mira cómo respondés y va aprendiendo a hablar como vos.</p>
             <p class="auto"><strong>También armo automatizaciones.</strong> Por ejemplo, un revisor que cada 3 días entra a las webs de mis clientes, se fija que anden y me avisa por mail si algo falla.</p>
           </div>
         </div>
@@ -251,6 +263,18 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         </section>
       )}
     </div>
+
+    <section class="combos columna" id="combos" aria-labelledby="t-combos">
+      <h2 class="titulo" id="t-combos">Se arma a tu medida.</h2>
+      <p class="combos__intro">Elegís una parte o varias juntas. Cada combo se puede ampliar después.</p>
+      <ol class="combos__lista">
+        <li><strong>Tu web</strong><span>Para que te encuentren y te pidan desde el celular.</span></li>
+        <li><strong>Web y panel</strong><span>Además manejás pedidos, precios y stock vos solo.</span></li>
+        <li><strong>Web, panel y sistema</strong><span>Para negocios con mucho movimiento que quieren todo ordenado.</span></li>
+        <li><strong>Todo, con agente</strong><span>El agente atiende y gestiona. Si querés ver los chats, sumás Alma.</span></li>
+      </ol>
+      <p class="combos__nota">El precio depende de tu negocio. Escribime y te paso el presupuesto.</p>
+    </section>
 
     <section class="contacto columna" id="contacto" aria-labelledby="t-contacto">
       <h2 class="contacto__titulo" id="t-contacto">¿Qué le falta a tu negocio?</h2>
@@ -344,6 +368,24 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
   .caso__cabeza strong { font: 800 21px/1.1 var(--f); font-stretch: 116%; letter-spacing: -.015em; color: var(--texto); }
   .caso__n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; background: var(--acento); color: #160805; font: 800 13px/1 var(--f); }
   .caso__capa--libre .caso__n { background: transparent; color: var(--texto); box-shadow: inset 0 0 0 1px var(--linea-2); }
+  .caso__ej { font-size: 14px; color: var(--texto-2); }
+  .caso__ej a { font-weight: 700; color: var(--texto); text-decoration: underline 1px var(--linea-2); text-underline-offset: 4px; }
+  .caso__ej a span[aria-hidden] { color: var(--acento); margin-left: 3px; }
+  .como-agente { display: grid; gap: 10px; padding: 18px; border-radius: 12px; background: var(--capa-2); box-shadow: 0 0 0 1px var(--linea); }
+  .como-agente__titulo { font: 800 18px/1.2 var(--f); font-stretch: 112%; }
+  .como-agente ol { display: grid; gap: 8px; counter-reset: paso; }
+  .como-agente li { counter-increment: paso; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; font-size: 15px; line-height: 1.4; color: var(--texto-2); }
+  .como-agente li::before { content: counter(paso); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: var(--capa-3); color: var(--texto); font: 800 12px/1 var(--f); }
+  .auto--alma { padding: 14px 16px; border-radius: 10px; box-shadow: 0 0 0 1px var(--linea-2); }
+  .combos { display: grid; gap: 14px; padding-block: 24px 72px; }
+  .combos__intro, .combos__nota { max-width: 50ch; font-size: 17px; line-height: 1.45; color: var(--texto-2); }
+  .combos__nota { color: var(--texto); font-weight: 600; }
+  .combos__lista { display: grid; gap: 10px; counter-reset: combo; }
+  .combos__lista li { counter-increment: combo; display: grid; gap: 4px; padding: 16px 16px 16px 52px; position: relative; border-radius: 12px; background: var(--capa-2); box-shadow: 0 0 0 1px var(--linea); }
+  .combos__lista li::before { content: counter(combo); position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; background: var(--acento); color: #160805; font: 800 13px/1 var(--f); }
+  .combos__lista strong { font: 800 18px/1.2 var(--f); font-stretch: 112%; }
+  .combos__lista span { font-size: 15px; line-height: 1.4; color: var(--texto-2); }
+  @media (min-width: 720px) { .combos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .caso__link { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-size: 15px; font-weight: 650; text-decoration: underline 1px var(--linea-2); text-underline-offset: 5px; }
   .caso__link:hover { text-decoration-color: var(--acento); }
   .caso__link span[aria-hidden] { color: var(--acento); }
