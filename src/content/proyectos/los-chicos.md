@@ -4,7 +4,8 @@ tipo: web
 fecha: "2026-11"
 stack: "Node, Postgres, Mercado Pago, 22 pruebas"
 lugar: "Ciudad Madero"
-estado: "En desarrollo"
+estado: "En línea"
+url: "https://los-chicos-pizzeria.vercel.app"
 foto: "los-chicos-cel.webp"
 incluye: [panel]
 ---

@@ -53,7 +53,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 <Base
   title="ZulloStack, tu web, tu panel, tu sistema y un agente"
-  description="Te hago la web, el panel para manejar precios, stock y pedidos, el sistema para el mostrador y un agente de WhatsApp que gestiona todo. Negocios de Buenos Aires."
+  description="Te armo la web para que te pidan, el panel para manejar tu negocio, el sistema para cobrar y ordenar, y un agente de WhatsApp que atiende por vos. Para negocios de Buenos Aires."
 >
   <header class="tope">
     <div class="columna tope__fila">
@@ -62,7 +62,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         <span>ZulloStack</span>
       </a>
       <nav class="tope__nav" aria-label="Principal">
-        <a href="#como">Qué hago</a>
+        <a href="#como">Cómo te ayudo</a>
         <a class="tope__perfil" href="/perfil">Perfil</a>
         <a class="tope__contacto" href="#contacto">Contacto</a>
       </nav>
@@ -72,19 +72,19 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
   <main id="contenido">
     <section class="portada columna" aria-labelledby="marca">
       <h1 class="marca" id="marca">ZulloStack</h1>
-      <p class="portada__bajada">Lo que tu negocio necesita para vender, en cuatro partes. <span>Lo hago yo, de principio a fin. Arrancás por una y sumás las otras cuando te hagan falta.</span></p>
+      <p class="portada__bajada">Que tu negocio venda más y te dé menos laburo. <span>Tu web, tu panel, tu sistema y un agente que gestione todo. Lo armo yo y te lo dejo andando.</span></p>
       <div class="portada__pila">
         <Pila capas={[{ src: '/obras/tu-web.webp' }, { src: '/obras/tu-panel.webp' }, { src: '/obras/tu-sistema.webp' }, { src: '/obras/tu-agente.webp' }]} />
         <ol class="leyenda">
-          <li><a href="#webs"><span class="leyenda__n" aria-hidden="true">1</span><p><strong>Tu web</strong></p></a></li>
-          <li><a href="#paneles"><span class="leyenda__n" aria-hidden="true">2</span><p><strong>Tu panel</strong></p></a></li>
-          <li><a href="#sistemas"><span class="leyenda__n" aria-hidden="true">3</span><p><strong>Tu sistema</strong></p></a></li>
+          <li><a href="#webs"><span class="leyenda__n" aria-hidden="true">1</span><p><strong>Tu web</strong> para que te pidan desde el celular</p></a></li>
+          <li><a href="#paneles"><span class="leyenda__n" aria-hidden="true">2</span><p><strong>Tu panel</strong> para manejar todo sin papeles</p></a></li>
+          <li><a href="#sistemas"><span class="leyenda__n" aria-hidden="true">3</span><p><strong>Tu sistema</strong> para cobrar y ordenar</p></a></li>
           <li><a href="#agentes"><span class="leyenda__n" aria-hidden="true">4</span><p><strong>Un agente</strong> que gestione todo</p></a></li>
         </ol>
       </div>
       <div class="portada__botones">
         <a class="boton" href={pedir} {...afuera}>Pedí tu presupuesto</a>
-        <a class="boton boton--linea" href="#como">Mirá cómo trabajo</a>
+        <a class="boton boton--linea" href="#como">Mirá cómo te ayudo</a>
       </div>
       <dl class="datos">
         <div><dt>webs en línea</dt><dd>{websEnLinea}</dd></div>
@@ -94,14 +94,14 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
     </section>
 
     <section class="caso columna" id="como" aria-labelledby="t-caso">
-      <p class="antetitulo">Cómo trabajo</p>
-      <h2 class="titulo" id="t-caso">Elegís qué necesita tu negocio.</h2>
-      <p class="caso__intro">Podés arrancar por la web y sumar el resto cuando lo pida tu negocio, o pedirlo todo junto. Estas son las cuatro partes:</p>
+      <p class="antetitulo">Cómo te ayudo</p>
+      <h2 class="titulo" id="t-caso">Elegís por dónde arrancar.</h2>
+      <p class="caso__intro">No hace falta comprar todo junto. Arrancás por lo que más te complica hoy y sumás el resto cuando tu negocio lo pida.</p>
       <ol class="caso__capas">
         <li class="caso__capa" style="--fondo-capa: var(--capa-3)">
           <div class="caso__texto">
             <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">1</span><strong>Tu web</strong></p>
-            <p>Tus clientes ven lo que vendés, arman el pedido desde el celular y pagan en efectivo, por transferencia o con Mercado Pago.</p>
+            <p>Para que te encuentren y te pidan sin tener que escribirte. Tus clientes ven lo que vendés, arman el pedido desde el celular y pagan en efectivo, por transferencia o con Mercado Pago.</p>
             <a class="caso__link" href="#webs">Ver webs que hice</a>
             <p class="caso__ej">Ejemplo en línea: <a href="https://olipizza.vercel.app" {...afuera}>OliPizza<span aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a></p>
           </div>
@@ -110,7 +110,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         <li class="caso__capa" style="--fondo-capa: var(--capa-2)">
           <div class="caso__texto">
             <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">2</span><strong>Tu panel</strong></p>
-            <p>Los pedidos te entran solos. Cambiás precios, stock y fotos desde el celular, imprimís la comanda y ves lo que vendiste.</p>
+            <p>Para dejar de anotar a mano. Los pedidos te entran solos, cambiás precios y stock desde el celular, imprimís la comanda y ves cuánto vendiste.</p>
             <a class="caso__link" href="#paneles">Ver todo lo que hace</a>
           </div>
           <div class="caso__foto" aria-hidden="true"><img src="/obras/tu-panel.webp" width="360" height="640" alt="" loading="lazy" decoding="async" /></div>
@@ -118,7 +118,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         <li class="caso__capa">
           <div class="caso__texto">
             <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">3</span><strong>Tu sistema</strong></p>
-            <p>Para cuando ya tenés mucho movimiento y necesitás más orden: cobrar, presupuestar, llevar el fiado y saber cuánto ganás con cada producto.</p>
+            <p>Para cuando ya vendés mucho y no querés que se te mezcle nada: cobrás, presupuestás, llevás el fiado y sabés cuánto ganás con cada producto.</p>
             <a class="caso__link" href="#sistemas">Ver qué incluye</a>
           </div>
           <div class="caso__foto" aria-hidden="true"><img src="/obras/tu-sistema.webp" width="360" height="640" alt="" loading="lazy" decoding="async" /></div>
@@ -126,7 +126,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         <li class="caso__capa">
           <div class="caso__texto">
             <p class="caso__cabeza"><span class="caso__n" aria-hidden="true">4</span><strong>Un agente</strong></p>
-            <p>Contesta tu WhatsApp a cualquier hora, toma los pedidos y te los deja listos para aprobar. Gestiona todo y vos solo controlás.</p>
+            <p>Para que el WhatsApp no te coma el día. Contesta a cualquier hora, toma los pedidos y te los deja listos para aprobar, así no perdés ventas cuando no podés atender.</p>
             <a class="caso__link" href="#agentes">Ver cómo funciona</a>
           </div>
           <div class="caso__foto" aria-hidden="true"><img src="/obras/tu-agente.webp" width="360" height="640" alt="" loading="lazy" decoding="async" /></div>
@@ -145,7 +145,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         <header class="capa__cabeza">
           <span class="capa__n" aria-hidden="true">01</span>
           <h2 class="capa__titulo" id="t-webs">Tu web</h2>
-          <p class="capa__bajada">Tu carta o tu catálogo en internet. Tus clientes ven lo que vendés, arman el pedido desde el celular y te llega a vos. Estas son algunas que hice: las que dicen En línea las podés abrir y probar.</p>
+          <p class="capa__bajada">Tu carta o tu catálogo en internet, para que te pidan a cualquier hora. Tus clientes ven lo que vendés, arman el pedido desde el celular y te llega a vos. Estas son algunas que hice: las que dicen En línea las podés abrir y probar.</p>
         </header>
         <ul class="galeria">{webs.filter((p) => p.foto).map((p) => <Obra p={p} />)}</ul>
         {webs.some((p) => !p.foto) && <ul class="lista">{webs.filter((p) => !p.foto).map((p) => <Obra p={p} />)}</ul>}
@@ -155,7 +155,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         <header class="capa__cabeza">
           <span class="capa__n" aria-hidden="true">02</span>
           <h2 class="capa__titulo" id="t-paneles">Tu panel</h2>
-          <p class="capa__bajada">Desde el celular o la compu manejás lo que muestra tu web: precios, stock, pedidos, ventas y tickets. Lo armo según cómo trabajás vos.</p>
+          <p class="capa__bajada">Lo que hoy anotás en un cuaderno o en el WhatsApp, en un solo lugar. Desde el celular o la compu manejás precios, stock, pedidos, ventas y tickets. Lo armo según cómo trabajás vos.</p>
         </header>
         <div class="panel">
           <ol class="funciones">
@@ -189,7 +189,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         <header class="capa__cabeza">
           <span class="capa__n" aria-hidden="true">04</span>
           <h2 class="capa__titulo" id="t-agentes">Un agente que gestione todo</h2>
-          <p class="capa__bajada">Contesta el WhatsApp a cualquier hora, toma los pedidos y te los pasa al panel, con los mismos precios que tu web. Lo armo con lo que vendés y con tu forma de hablar.</p>
+          <p class="capa__bajada">Mientras vos atendés el local, él contesta el WhatsApp, toma los pedidos y te los deja listos para aprobar. Usa los mismos precios que tu web y habla como hablás vos.</p>
         </header>
         <div class="agentes">
           <figure class="chat">
@@ -246,7 +246,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
               <ul>{garantias.map((g) => <li>{g}</li>)}</ul>
             </div>
             <p class="auto auto--alma"><strong>Alma, la app de chats, se contrata aparte.</strong> Tus chats de WhatsApp se ven en una app y contestás desde ahí: lo que escribís le llega al cliente por WhatsApp. El agente mira cómo respondés y va aprendiendo a hablar como vos.</p>
-            <p class="auto"><strong>También armo automatizaciones.</strong> Por ejemplo, un revisor que cada 3 días entra a las webs de mis clientes, se fija que anden y me avisa por mail si algo falla.</p>
+            <p class="auto"><strong>Y si algo se cae, me entero antes que vos.</strong> Un revisor entra cada 3 días a las webs de mis clientes y me avisa por mail si alguna falla.</p>
           </div>
         </div>
       </section>
@@ -256,7 +256,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
           <header class="capa__cabeza">
             <span class="capa__n" aria-hidden="true">+</span>
             <h2 class="capa__titulo" id="t-apps">Y si hace falta, una app</h2>
-            <p class="capa__bajada">Para iOS, Android y web, con un solo código.</p>
+            <p class="capa__bajada">Si tu negocio necesita algo más que una web, también armo apps para iOS, Android y web.</p>
           </header>
           <ul class="galeria">{apps.filter((p) => p.foto).map((p) => <Obra p={p} />)}</ul>
           {apps.some((p) => !p.foto) && <ul class="lista">{apps.filter((p) => !p.foto).map((p) => <Obra p={p} />)}</ul>}
@@ -278,7 +278,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
 
     <section class="contacto columna" id="contacto" aria-labelledby="t-contacto">
       <h2 class="contacto__titulo" id="t-contacto">¿Qué le falta a tu negocio?</h2>
-      <p class="contacto__texto">Contame qué vendés y cómo atendés hoy. Te digo por dónde arrancar y cuánto sale.</p>
+      <p class="contacto__texto">Contame qué vendés y cómo atendés hoy. Te digo por dónde arrancar y cuánto sale, sin compromiso.</p>
       <div class="contacto__botones">
         <a class="boton" href={pedir} {...afuera}>Escribime por WhatsApp</a>
         <a class="boton boton--linea" href={mail}>Mandame un mail</a>
@@ -287,15 +287,15 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
       <ul class="redes">
         <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
         <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="/perfil">Perfil y servicios en PDF</a></li>
+        <li><a href="/perfil">Quién soy, en PDF</a></li>
       </ul>
-      <p class="tecnologia"><strong>Con qué trabajo</strong> TypeScript, Next.js, Astro, React Native con Expo, Node, Postgres, Supabase, n8n, la API de Claude y Mercado Pago.</p>
+      
     </section>
   </main>
 
   <footer class="pie columna">
     <p>ZulloStack, Buenos Aires.</p>
-    <p>Esta página la hice con Astro.</p>
+    
   </footer>
 </Base>
 

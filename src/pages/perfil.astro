@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { trabajos, herramientas, contacto } from '../data/proyectos';
+import { trabajos, contacto } from '../data/proyectos';
 ---
 <Base
-  title="ZulloStack, perfil y servicios"
-  description="Webs, paneles, sistemas, apps y agentes de WhatsApp para negocios de Buenos Aires. TypeScript, Next.js, Astro, React Native, Node, Postgres y agentes de IA."
+  title="ZulloStack, quién soy y cómo te ayudo"
+  description="Te armo la web, el panel, el sistema y el agente de WhatsApp que tu negocio necesita para vender más y trabajar menos. Hablás conmigo, sin intermediarios."
 >
   <main class="perfil" id="contenido">
     <a class="volver no-imprimir" href="/">Volver al inicio</a>
-    <h1 class="perfil__titulo no-imprimir">Perfil y servicios</h1>
+    <h1 class="perfil__titulo no-imprimir">Quién soy y cómo te ayudo</h1>
 
     <div class="perfil__cuerpo">
       <aside class="ficha">
@@ -26,22 +26,28 @@ import { trabajos, herramientas, contacto } from '../data/proyectos';
 
       <div class="hoja">
         <section>
-          <p class="bajada">Hago webs, paneles, sistemas, apps y agentes de WhatsApp para negocios de verdad. Me encargo de todo: hablo con el dueño, diseño, programo, lo publico y sigo ahí para lo que venga.</p>
-          <p class="cuerpo sigue">Hice desde páginas simples hasta una app para iOS, Android y web con más de 100 migraciones. Lo que más me importa es que el dueño pueda manejar su negocio sin depender de mí, por eso casi todo termina con un panel.</p>
+          <p class="bajada">Soy el que te arma la parte del negocio que hoy te saca tiempo o te hace perder ventas. Hablás conmigo, sin intermediarios, y te lo dejo funcionando.</p>
+          <p class="cuerpo sigue">Cuando tu negocio vende más y te cuesta menos manejarlo, a los dos nos va bien. Por eso no te propongo nada que no necesites.</p>
         </section>
 
         <section>
-          <h2 class="subtitulo">Con qué trabajo y dónde lo usé</h2>
-          <table class="tabla sigue">
-            <thead><tr><th scope="col">Herramientas</th><th scope="col">Dónde</th></tr></thead>
-            <tbody>
-              {herramientas.map((h) => <tr><th scope="row">{h.que}</th><td>{h.donde}</td></tr>)}
-            </tbody>
-          </table>
+          <h2 class="subtitulo">¿Te pasa algo de esto?</h2>
+          <ol class="inicios sigue">
+            <li><strong>Los clientes no te encuentran, o te piden a las apuradas.</strong> Con tu web te ven y arman el pedido solos, desde el celular.</li>
+            <li><strong>Anotás pedidos, precios y stock a mano.</strong> Con tu panel todo queda en un solo lugar y se actualiza con un toque.</li>
+            <li><strong>Vendés mucho y no sabés cuánto ganás ni quién te debe.</strong> Con tu sistema cobrás, presupuestás y ves la ganancia de cada producto.</li>
+            <li><strong>El WhatsApp no te deja trabajar.</strong> Un agente atiende por vos, toma los pedidos y te pasa el chat solo cuando hace falta.</li>
+          </ol>
         </section>
 
         <section>
-          <h2 class="subtitulo">Proyectos</h2>
+          <h2 class="subtitulo">Cómo es trabajar conmigo</h2>
+          <p class="cuerpo sigue">Me contás cómo vendés hoy y te digo por dónde conviene empezar, sin cargarte con cosas de más. Lo armo yo, lo probás y no te lo doy por terminado hasta que anda. Después te enseño a usarlo, y si algo falla me escribís a mí.</p>
+          <p class="cuerpo sigue">Si tu negocio crece, lo vamos ampliando de a poco: arrancás por la web y sumás el panel, el sistema o el agente cuando los necesites.</p>
+        </section>
+
+        <section>
+          <h2 class="subtitulo">Lo que ya funciona</h2>
           <ol class="trabajos sigue">
             {trabajos.map((t) => (
               <li>
@@ -49,26 +55,9 @@ import { trabajos, herramientas, contacto } from '../data/proyectos';
                 <div>
                   <h3>{t.url ? <a href={t.url} rel="noopener noreferrer">{t.nombre}</a> : t.nombre}</h3>
                   <p>{t.que}</p>
-                  <p class="mono trabajos__con">{t.con}</p>
                 </div>
               </li>
             ))}
-          </ol>
-        </section>
-
-        <section>
-          <h2 class="subtitulo">Cómo trabajo</h2>
-          <p class="cuerpo sigue">Programo con agentes de IA todos los días, sobre todo con Claude Code. Qué se hace, cómo se arma y cuándo está terminado lo decido yo: el agente escribe rápido, y yo reviso, pruebo y me hago cargo. Tengo reglas propias para que nada salga genérico, y una <a href={`${contacto.github}/professional-animations-skill`} rel="noopener noreferrer">skill de animaciones</a> publicada en GitHub.</p>
-          <p class="cuerpo sigue">Antes de dar algo por terminado lo pruebo y lo miro en el celular y en la compu.</p>
-        </section>
-
-        <section>
-          <h2 class="subtitulo">Recorrido</h2>
-          <ol class="inicios sigue">
-            <li><strong>2023.</strong> Curso de ingreso de Henry y las primeras páginas en HTML y CSS.</li>
-            <li><strong>2025.</strong> Primeros sitios para negocios: una repostería, un vivero, una peluquería.</li>
-            <li><strong>Enero 2026.</strong> Primera app con API propia, un CRUD de Pokémon.</li>
-            <li><strong>Desde abril 2026.</strong> Todo lo que está arriba, como ZulloStack.</li>
           </ol>
         </section>
       </div>
