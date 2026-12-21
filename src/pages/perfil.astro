@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import Tope from '../components/Tope.astro';
 import { trabajos, contacto } from '../data/proyectos';
 ---
 <Base
-  title="ZulloStack, quién soy y cómo te ayudo"
+  title="ZulloStack, qué hago y qué te vendo"
   description="Te armo la web, el panel, el sistema y el agente de WhatsApp que tu negocio necesita para vender más y trabajar menos. Hablás conmigo, sin intermediarios."
 >
+  <Tope actual="/perfil" />
   <main class="perfil" id="contenido">
-    <a class="volver no-imprimir" href="/">Volver al inicio</a>
-    <h1 class="perfil__titulo no-imprimir">Quién soy y cómo te ayudo</h1>
+    <h1 class="perfil__titulo no-imprimir">Qué hago y qué te vendo</h1>
 
     <div class="perfil__cuerpo">
       <aside class="ficha">
@@ -19,6 +20,7 @@ import { trabajos, contacto } from '../data/proyectos';
           <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
           <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
           <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
+          <li class="no-imprimir"><a href="/trabajos">Ver mis trabajos</a></li>
           <li class="solo-papel">zullostack.vercel.app</li>
         </ul>
         <button class="boton no-imprimir" type="button" id="imprimir">Guardar en PDF</button>
@@ -26,22 +28,22 @@ import { trabajos, contacto } from '../data/proyectos';
 
       <div class="hoja">
         <section>
-          <p class="bajada">Soy el que te arma la parte del negocio que hoy te saca tiempo o te hace perder ventas. Hablás conmigo, sin intermediarios, y te lo dejo funcionando.</p>
+          <p class="bajada">Hago programas a medida para negocios: lo que hoy te saca tiempo o te hace perder ventas, lo convierto en algo que anda solo. Hablás conmigo, sin intermediarios, y te lo dejo funcionando.</p>
           <p class="cuerpo sigue">Cuando tu negocio vende más y te cuesta menos manejarlo, a los dos nos va bien. Por eso no te propongo nada que no necesites.</p>
         </section>
 
         <section>
-          <h2 class="subtitulo">¿Te pasa algo de esto?</h2>
+          <h2 class="subtitulo">Lo que vendo, y para qué te sirve</h2>
           <ol class="inicios sigue">
-            <li><strong>Los clientes no te encuentran, o te piden a las apuradas.</strong> Con tu web te ven y arman el pedido solos, desde el celular.</li>
-            <li><strong>Anotás pedidos, precios y stock a mano.</strong> Con tu panel todo queda en un solo lugar y se actualiza con un toque.</li>
-            <li><strong>Vendés mucho y no sabés cuánto ganás ni quién te debe.</strong> Con tu sistema cobrás, presupuestás y ves la ganancia de cada producto.</li>
-            <li><strong>El WhatsApp no te deja trabajar.</strong> Un agente atiende por vos, toma los pedidos y te pasa el chat solo cuando hace falta.</li>
+            <li><strong>Tu web.</strong> Para que te encuentren y te pidan solos, desde el celular, a la hora que sea.</li>
+            <li><strong>Tu panel.</strong> Para dejar el cuaderno: pedidos, precios y stock en un solo lugar, desde el celular o la compu.</li>
+            <li><strong>Tu sistema.</strong> Para cuando vendés mucho: cobrás, presupuestás, llevás el fiado y sabés cuánto ganás con cada producto.</li>
+            <li><strong>Un agente que gestione todo.</strong> Contesta tu WhatsApp, entiende audios, toma los pedidos y te pasa el chat solo cuando hace falta.</li>
           </ol>
         </section>
 
         <section>
-          <h2 class="subtitulo">Cómo es trabajar conmigo</h2>
+          <h2 class="subtitulo">Por qué conmigo</h2>
           <p class="cuerpo sigue">Me contás cómo vendés hoy y te digo por dónde conviene empezar, sin cargarte con cosas de más. Lo armo yo, lo probás y no te lo doy por terminado hasta que anda. Después te enseño a usarlo, y si algo falla me escribís a mí.</p>
           <p class="cuerpo sigue">Si tu negocio crece, lo vamos ampliando de a poco: arrancás por la web y sumás el panel, el sistema o el agente cuando los necesites.</p>
         </section>
@@ -116,6 +118,7 @@ import { trabajos, contacto } from '../data/proyectos';
     .ficha__datos { display: flex; flex-wrap: wrap; gap: 0 14pt; margin: 3pt 0 0; }
     .ficha__datos a { padding: 0; text-decoration: none; color: #000; }
     .solo-papel { display: list-item; list-style: none; }
+    :global(.tope) { display: none; }
     .hoja { display: block; }
     .hoja section { margin-top: 11pt; }
     .bajada { max-width: none; font-size: 11.5pt; line-height: 1.28; color: #000; }

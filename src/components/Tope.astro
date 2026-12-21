@@ -1,0 +1,33 @@
+---
+// Cabecera común: la venta en el inicio, los trabajos en su página.
+const { actual = '' } = Astro.props as { actual?: string };
+const LINKS = [
+  { href: '/trabajos', texto: 'Trabajos' },
+  { href: '/perfil', texto: 'Perfil', angosto: true },
+];
+---
+<header class="tope">
+  <div class="columna tope__fila">
+    <a class="logo" href="/" aria-label="ZulloStack, inicio">
+      <svg class="logo__marca" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v4H3zM14 9h7L10 15H3zM3 17h18v4H3z" /></svg>
+      <span>ZulloStack</span>
+    </a>
+    <nav class="tope__nav" aria-label="Principal">
+      {LINKS.map((l) => <a class:list={[{ tope__angosto: l.angosto }]} href={l.href} aria-current={actual === l.href ? 'page' : undefined}>{l.texto}</a>)}
+      <a class="tope__contacto" href="/#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .tope { position: sticky; top: 0; z-index: 10; background: var(--fondo); border-bottom: 1px solid var(--linea); }
+  .tope__fila { display: flex; align-items: center; justify-content: space-between; height: var(--alto-tope); }
+  .logo { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; font: 800 17px/1 var(--f); font-stretch: 120%; letter-spacing: -.015em; }
+  .logo__marca { width: 20px; height: 20px; fill: var(--acento); }
+  .tope__nav { display: flex; align-items: center; gap: 2px; margin-right: -10px; }
+  .tope__nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 6px; font-size: 15px; color: var(--texto-2); text-decoration: none; white-space: nowrap; }
+  .tope__nav a:hover, .tope__nav a[aria-current] { color: var(--texto); }
+  .tope__nav .tope__contacto { margin-left: 4px; color: var(--texto); box-shadow: inset 0 0 0 1px var(--linea-2); }
+  .tope__angosto { display: none !important; }
+  @media (min-width: 400px) { .tope__angosto { display: inline-flex !important; } }
+</style>

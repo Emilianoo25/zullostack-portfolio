@@ -1,0 +1,387 @@
+---
+// "Hecho a medida": al cargar, la web y el panel aparecen como plano (cotas y cajas punteadas) y se pintan.
+// Al bajar, cuatro pasos cuentan la venta: el cliente pide, el pedido cae al panel, sale el ticket y contesta el agente.
+// Sin JS o con movimiento reducido se lee igual: los textos quedan uno abajo del otro.
+interface Props { pedir: string; afuera: Record<string, string> }
+const { pedir, afuera } = Astro.props;
+const carta = [
+  { nombre: 'Muzzarella', precio: '$ 9.800' },
+  { nombre: 'Fugazzeta', precio: '$ 11.600' },
+  { nombre: 'Napolitana', precio: '$ 11.200' },
+  { nombre: 'Empanadas x6', precio: '$ 9.000' },
+];
+const PASOS = ['Web', 'Panel', 'Sistema', 'Agente'];
+---
+<section class="escena" id="como" data-paso="0" aria-labelledby="t-escena">
+  <div class="escena__fija">
+    <div class="taller" aria-hidden="true">
+      <div class="plano"></div>
+
+      <div class="compu pz" style="--d:0">
+        <span class="cota"><span>1280 px</span></span>
+        <div class="compu__barra"><i></i><i></i><i></i><span>tunegocio.com.ar/panel</span></div>
+        <div class="tablero">
+          <div class="tablero__lado pz" style="--d:2"><b></b><i></i><i></i><i></i><i></i></div>
+          <div class="tablero__cuerpo">
+            <div class="tablero__cabeza">
+              <p class="pz" style="--d:3">Pedidos de hoy</p>
+              <p class="caja pz" data-tag="<caja>" style="--d:4"><small>Vendido hoy</small><strong data-caja>$ 184.300</strong></p>
+            </div>
+            <ol class="pedidos pz" data-tag="<pedidos>" style="--d:5">
+              <li class="pedido pedido--wa"><span>#0128</span><span>Muzza grande</span><em class="chip chip--wa">por WhatsApp</em></li>
+              <li class="pedido pedido--nuevo"><span>#0127</span><span>2 pizzas, retira</span><em class="chip chip--nuevo"><span class="c1">Nuevo</span><span class="c2">En cocina</span></em></li>
+              <li class="pedido"><span>#0126</span><span>Retira 21:10</span><em class="chip">Listo</em></li>
+              <li class="pedido"><span>#0125</span><span>Delivery</span><em class="chip">Entregado</em></li>
+              <li class="pedido"><span>#0124</span><span>Retira 20:40</span><em class="chip">Entregado</em></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <p class="ticket__titulo">COMANDA #0127</p>
+        <p><span>1 Muzzarella</span><span>$ 9.800</span></p>
+        <p><span>1 Fugazzeta</span><span>$ 11.600</span></p>
+        <p class="ticket__total"><span>TOTAL</span><span>$ 21.400</span></p>
+      </div>
+
+      <div class="cel pz" style="--d:1">
+        <span class="cota"><span>390 px</span></span>
+        <div class="cel__pantalla">
+          <div class="web">
+            <div class="web__cabeza pz" data-tag="<header>" style="--d:6"><b>TN</b><span>Tu negocio</span></div>
+            <div class="web__portada pz" data-tag="<portada>" style="--d:7"><strong>Pedí sin llamar</strong><span class="web__boton">Hacé tu pedido</span></div>
+            <ul class="web__carta pz" data-tag="<carta>" style="--d:8">
+              {carta.map((c, i) => (
+                <li class:list={['pz', { elegido: i === 1 }]} style={`--d:${9 + i}`}>
+                  <span class={`foto foto--${i + 1}`}></span>
+                  <span>{c.nombre}</span>
+                  <b>{c.precio}</b>
+                  {i === 1 && <span class="dedo"></span>}
+                </li>
+              ))}
+            </ul>
+            <p class="web__pie"><span>Tu pedido</span><b>2</b><span>$ 21.400</span></p>
+          </div>
+          <div class="wa">
+            <p class="wa__cabeza"><b>TN</b><span>Tu negocio<small>en línea</small></span></p>
+            <ol class="wa__chat">
+              <li class="wa__cli" style="--i:0">Hola! Una muzza grande para las 21:30</li>
+              <li class="wa__bot" style="--i:1">¡Hola! Te anoto 1 muzzarella grande, $ 16.000. ¿Retirás o te la llevamos?</li>
+              <li class="wa__cli wa__audio" style="--i:2"><i></i><span></span>0:04</li>
+              <li class="wa__bot" style="--i:3">Listo, te la llevamos a las 21:30. Ya está en el local.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <span class="vuelo">#0127</span>
+    </div>
+
+    <div class="relato">
+      <div class="relato__paso" data-n="0">
+        <p class="relato__ante">ZulloStack</p>
+        <h1 class="relato__titulo" id="t-escena">Que tu negocio venda más y te dé menos laburo.</h1>
+        <p class="relato__texto">Te armo a medida tu web, tu panel, tu sistema y un agente que gestione todo. Bajá y mirá cómo trabajan juntos.</p>
+        <div class="relato__botones">
+          <a class="boton" href={pedir} {...afuera}>Pedí tu presupuesto</a>
+          <a class="boton boton--linea" href="/trabajos">Ver lo que ya hice</a>
+        </div>
+      </div>
+      <div class="relato__paso" data-n="1">
+        <p class="relato__n">01</p>
+        <h2 class="relato__titulo">Tu web</h2>
+        <p class="relato__texto">Tus clientes te ven, eligen y te piden desde el celular, a la hora que sea. No atendés el teléfono: el pedido te llega armado.</p>
+      </div>
+      <div class="relato__paso" data-n="2">
+        <p class="relato__n">02</p>
+        <h2 class="relato__titulo">Tu panel</h2>
+        <p class="relato__texto">El pedido te cae solo en la pantalla del local. Lo confirmás con un toque, y desde ahí mismo cambiás precios, stock y fotos.</p>
+      </div>
+      <div class="relato__paso" data-n="3">
+        <p class="relato__n">03</p>
+        <h2 class="relato__titulo">Tu sistema</h2>
+        <p class="relato__texto">Sale la comanda impresa, la caja se suma sola y al cerrar sabés cuánto vendiste y cuánto ganaste. Sin cuaderno.</p>
+      </div>
+      <div class="relato__paso" data-n="4">
+        <p class="relato__n">04</p>
+        <h2 class="relato__titulo">Un agente que gestione todo</h2>
+        <p class="relato__texto">Mientras vos atendés, él contesta el WhatsApp, entiende los audios, toma el pedido y te lo deja en el panel para aprobar.</p>
+      </div>
+    </div>
+
+    <ol class="progreso" aria-label="Pasos">
+      {PASOS.map((p, i) => <li><button type="button" data-ir={i + 1}><i></i>{p}</button></li>)}
+    </ol>
+  </div>
+</section>
+
+<script>
+  const escena = document.querySelector<HTMLElement>('.escena');
+  if (escena) {
+    escena.classList.add('vivo');
+    const caja = escena.querySelector<HTMLElement>('[data-caja]');
+    const PASOS = 5;
+    let actual = -1;
+
+    // La caja suma el pedido nuevo contando, como un visor.
+    const contar = (desde: number, hasta: number) => {
+      const t0 = performance.now();
+      const paso = (t: number) => {
+        const k = Math.min(1, (t - t0) / 900);
+        const v = Math.round(desde + (hasta - desde) * (1 - (1 - k) ** 3));
+        if (caja) caja.textContent = '$ ' + v.toLocaleString('es-AR');
+        if (k < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    };
+
+    const medir = () => {
+      const recorrido = escena.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -escena.getBoundingClientRect().top / recorrido));
+      const n = Math.min(PASOS - 1, Math.floor(p * PASOS));
+      if (n === actual) return;
+      for (let i = 1; i < PASOS; i++) escena.classList.toggle('p' + i, n >= i);
+      escena.dataset.paso = String(n);
+      if (n >= 3 && actual < 3) contar(184300, 205700);
+      if (n < 3 && actual >= 3 && caja) caja.textContent = '$ 184.300';
+      actual = n;
+    };
+    let pendiente = false;
+    addEventListener('scroll', () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => { pendiente = false; medir(); });
+    }, { passive: true });
+    addEventListener('resize', medir);
+    medir();
+
+    escena.querySelectorAll<HTMLButtonElement>('[data-ir]').forEach((b) => b.addEventListener('click', () => {
+      const recorrido = escena.offsetHeight - innerHeight;
+      scrollTo({ top: escena.offsetTop + recorrido * ((Number(b.dataset.ir) + .5) / PASOS) });
+    }));
+  }
+</script>
+
+<style>
+  .escena { --clac: cubic-bezier(.2, .9, .25, 1.15); --tinta: #ece8df; position: relative; }
+  .escena__fija { display: grid; gap: 18px; padding: 18px var(--margen) 40px; max-width: var(--ancho); margin-inline: auto; }
+
+  /* ---------- Taller: el plano donde se arma ---------- */
+  .taller { position: relative; width: 100%; aspect-ratio: 10 / 9; container-type: inline-size; }
+  .plano {
+    position: absolute; inset: -6% -4%;
+    background-image: linear-gradient(var(--linea) 1px, transparent 1px), linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask: radial-gradient(closest-side, #000 55%, transparent);
+    opacity: .7;
+  }
+  .cota {
+    position: absolute; left: 0; right: 0; top: -14px; height: 9px;
+    border-inline: 1px solid var(--acento); opacity: .75; transform-origin: left;
+  }
+  .cel .cota { top: auto; bottom: -16px; }
+  .cel .cota span { top: 100%; }
+  .cota::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--acento); }
+  .cota span {
+    position: absolute; left: 50%; top: -1px; translate: -50% -50%; padding: 0 5px; background: var(--fondo);
+    font: 500 10px/1 ui-monospace, Consolas, monospace; color: var(--acento); white-space: nowrap;
+  }
+
+  /* Compu con el panel */
+  .compu {
+    position: absolute; left: 0; top: 6%; z-index: 1; width: 80%; aspect-ratio: 16 / 10;
+    display: grid; grid-template-rows: auto 1fr; border-radius: 9px; background: var(--capa-1);
+    box-shadow: 0 0 0 1px var(--linea-2), 0 30px 60px -20px #000;
+    font-size: 2.1cqw; line-height: 1.25;
+  }
+  .compu__barra { display: flex; align-items: center; gap: .5em; padding: .55em .8em; border-bottom: 1px solid var(--linea); }
+  .compu__barra i { width: .6em; height: .6em; border-radius: 50%; background: var(--capa-3); }
+  .compu__barra span { margin-left: .6em; padding: .2em .8em; border-radius: 4px; background: var(--capa-2); font: 500 .85em/1.2 ui-monospace, Consolas, monospace; color: var(--texto-2); }
+  .tablero { display: grid; grid-template-columns: 13% 1fr; min-height: 0; overflow: hidden; }
+  .tablero__lado { display: grid; align-content: start; gap: .9em; padding: 1em .9em; background: var(--fondo); border-right: 1px solid var(--linea); }
+  .tablero__lado b { width: 1.6em; height: 1.6em; border-radius: 5px; background: var(--acento); }
+  .tablero__lado i { height: .4em; border-radius: 2px; background: var(--capa-3); }
+  .tablero__lado i:nth-of-type(1) { background: var(--texto-2); }
+  .tablero__cuerpo { display: grid; align-content: start; gap: .9em; padding: 1em 1.1em; min-width: 0; }
+  .tablero__cabeza { display: flex; justify-content: space-between; align-items: end; gap: 1em; }
+  .tablero__cabeza > p:first-child { font-weight: 800; font-size: 1.35em; font-stretch: 112%; }
+  .caja { position: relative; display: grid; justify-items: end; padding: .45em .8em; border-radius: 6px; background: var(--capa-2); }
+  .caja small { font-size: .78em; color: var(--texto-2); }
+  .caja strong { font-weight: 800; font-size: 1.35em; font-variant-numeric: tabular-nums; }
+  .pedidos { position: relative; display: grid; border-radius: 6px; background: var(--capa-2); overflow: hidden; }
+  .pedido {
+    display: grid; grid-template-columns: 4.2em 1fr auto; align-items: center; gap: .6em;
+    height: 2.5em; padding: 0 .8em; border-top: 1px solid var(--linea); color: var(--texto-2);
+    transition: height .5s var(--salida), opacity .4s, background-color .6s;
+  }
+  .pedido:first-child { border-top: 0; }
+  .pedido span:first-child { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+  .chip { justify-self: end; position: relative; padding: .2em .6em; border-radius: 4px; background: var(--capa-3); font-style: normal; font-size: .85em; font-weight: 700; white-space: nowrap; }
+  .chip--nuevo { display: grid; background: var(--acento); color: #160805; }
+  .chip--nuevo span { grid-area: 1 / 1; transition: opacity .3s, translate .4s var(--clac); }
+  .chip--nuevo .c2 { opacity: 0; translate: 0 60%; }
+  .chip--wa { background: #1f7a4a; color: #eafff2; }
+  .pedido--nuevo, .pedido--wa { height: 0; opacity: 0; border-top-width: 0; }
+
+  /* Ticket que sale de abajo de la compu */
+  .ticket {
+    position: absolute; left: 7%; top: 60%; z-index: 0; width: 29%;
+    display: grid; gap: .35em; padding: .9em .8em 1.4em; background: #f4f1ea; color: #111;
+    font: 600 clamp(7px, 1.5vw, 12px)/1.25 ui-monospace, Consolas, monospace;
+    mask: radial-gradient(circle at 50% 100%, transparent 3px, #000 3.5px) bottom / 8px 100% repeat-x, linear-gradient(#000, #000) top / 100% calc(100% - 4px) no-repeat;
+    translate: 0 -100%; transition: translate 1.1s cubic-bezier(.3, .7, .2, 1);
+  }
+  .ticket p { display: flex; justify-content: space-between; gap: .5em; }
+  .ticket__titulo { justify-content: center !important; padding-bottom: .35em; border-bottom: 1px dashed #111; }
+  .ticket__total { margin-top: .2em; padding-top: .35em; border-top: 1px dashed #111; font-weight: 800; }
+
+  /* Celular con la web */
+  .cel {
+    position: absolute; right: 0; bottom: 0; z-index: 2; width: 34%; aspect-ratio: 9 / 18.5;
+    padding: 2.4%; border-radius: 13% / 6.5%; background: #050505;
+    box-shadow: 0 0 0 1px var(--linea-2), -20px 30px 60px -18px #000; container-type: inline-size;
+  }
+  .cel__pantalla { position: relative; height: 100%; overflow: hidden; border-radius: 11% / 5.3%; background: #f3eee4; color: #1a1612; container-type: inline-size; font-size: 5.7cqw; line-height: 1.2; }
+  .web { display: grid; align-content: start; gap: 4cqw; height: 100%; padding: 5cqw 5cqw 0; }
+  .web__cabeza { position: relative; display: flex; align-items: center; gap: 3cqw; padding-bottom: 3cqw; border-bottom: 1px solid #d8cfbf; font-weight: 800; }
+  .web__cabeza b, .wa__cabeza b { display: grid; place-items: center; width: 11cqw; height: 11cqw; border-radius: 50%; background: var(--acento); color: #fff; font-size: .8em; }
+  .web__portada { position: relative; display: grid; gap: 3cqw; padding: 5cqw; border-radius: 4cqw; background: #2a1d14; color: #f6ead8; }
+  .web__portada strong { font-size: 1.3em; font-stretch: 118%; line-height: 1; }
+  .web__boton { justify-self: start; padding: 1.6cqw 3.4cqw; border-radius: 2cqw; background: var(--acento); color: #fff; font-weight: 700; font-size: .85em; }
+  .web__carta { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+  .web__carta li { position: relative; display: grid; gap: 1cqw; padding: 2cqw; border-radius: 3cqw; background: #fffdf8; box-shadow: 0 0 0 1px #e3dacb; font-size: .78em; transition: box-shadow .4s, scale .4s var(--clac); }
+  .web__carta b { color: #b8371b; }
+  .foto { aspect-ratio: 4 / 3; border-radius: 2cqw; }
+  .foto--1 { background: radial-gradient(circle at 40% 45%, #f6d48a 0 30%, transparent 31%), radial-gradient(circle at 65% 60%, #e8b86a 0 22%, transparent 23%), #c9462b; }
+  .foto--2 { background: radial-gradient(circle at 50% 50%, #f1e1b8 0 42%, transparent 43%), #b4885a; }
+  .foto--3 { background: radial-gradient(circle at 35% 40%, #d8402a 0 14%, transparent 15%), radial-gradient(circle at 66% 62%, #d8402a 0 14%, transparent 15%), radial-gradient(circle at 50% 50%, #f6d48a 0 46%, transparent 47%), #a8642f; }
+  .foto--4 { background: radial-gradient(ellipse 30% 22% at 30% 45%, #d99a4a 0 98%, transparent), radial-gradient(ellipse 30% 22% at 70% 58%, #d99a4a 0 98%, transparent), #6b3f22; }
+  .web__pie {
+    position: absolute; left: 4cqw; right: 4cqw; bottom: 4cqw;
+    display: flex; align-items: center; gap: 2.5cqw; padding: 3cqw 4cqw; border-radius: 3cqw;
+    background: #1a1612; color: #fff; font-weight: 700; font-size: .85em;
+    translate: 0 160%; transition: translate .6s var(--clac) .35s;
+  }
+  .web__pie b { display: grid; place-items: center; width: 6.5cqw; height: 6.5cqw; border-radius: 50%; background: var(--acento); font-size: .9em; }
+  .web__pie span:last-child { margin-left: auto; }
+  .dedo {
+    position: absolute; left: 58%; top: 34%; width: 13cqw; height: 13cqw; border-radius: 50%;
+    background: rgb(26 22 18 / .28); box-shadow: 0 0 0 2px rgb(255 255 255 / .9);
+    opacity: 0; scale: 1.8; transition: opacity .3s, scale .45s var(--clac);
+  }
+
+  /* WhatsApp con el agente */
+  .wa { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; background: #e9e2d6; translate: 104% 0; transition: translate .7s var(--salida); }
+  .wa__cabeza { display: flex; align-items: center; gap: 3cqw; padding: 5cqw 5cqw 3cqw; background: #1f3b2e; color: #fff; font-weight: 700; }
+  .wa__cabeza small { display: block; font-weight: 500; font-size: .75em; color: #9fe0b8; }
+  .wa__chat { display: grid; align-content: start; gap: 3cqw; padding: 4cqw; font-size: .78em; line-height: 1.3; }
+  .wa__chat li { max-width: 86%; padding: 2.6cqw 3.4cqw; border-radius: 3cqw; opacity: 0; translate: 0 8px; transition: opacity .35s, translate .45s var(--clac); }
+  .wa__cli { justify-self: end; background: #d4f2c4; }
+  .wa__bot { justify-self: start; background: #fff; box-shadow: inset 3px 0 0 var(--acento); }
+  .wa__audio { display: flex; align-items: center; gap: 2cqw; }
+  .wa__audio i { width: 0; height: 0; border-left: 2.6cqw solid #1f3b2e; border-block: 1.6cqw solid transparent; }
+  .wa__audio span { width: 22cqw; height: 4cqw; background: repeating-linear-gradient(90deg, #1f3b2e 0 1.2cqw, transparent 1.2cqw 2.2cqw); mask: linear-gradient(#000, #000) center / 100% 40% no-repeat, radial-gradient(#000 60%, transparent 61%) 0 0 / 2.2cqw 100%; }
+
+  .vuelo {
+    position: absolute; left: 74%; top: 88%; z-index: 3; padding: 4px 9px; border-radius: 5px;
+    background: var(--acento); color: #160805; font: 700 11px/1.2 ui-monospace, Consolas, monospace;
+    opacity: 0; pointer-events: none;
+  }
+
+  /* ---------- Relato ---------- */
+  .relato__ante, .relato__n { font: 700 14px/1 ui-monospace, Consolas, monospace; color: var(--acento); letter-spacing: .04em; }
+  .relato__titulo { margin-top: 10px; font: 800 clamp(30px, 8.4vw, 64px)/.98 var(--f); font-stretch: 118%; letter-spacing: -.03em; text-wrap: balance; }
+  .relato__texto { margin-top: 12px; max-width: 36ch; font-size: 17px; line-height: 1.45; color: var(--texto-2); }
+  .relato__botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .relato__botones .boton { flex: 1 1 auto; }
+  .relato__paso + .relato__paso { margin-top: 32px; }
+
+  .progreso { display: none; }
+
+  /* ---------- Con JS: escena fija y pasos ---------- */
+  .vivo { height: 500svh; }
+  .vivo .escena__fija {
+    position: sticky; top: var(--alto-tope); height: calc(100svh - var(--alto-tope));
+    grid-template-rows: minmax(0, 1fr) auto auto; align-content: center; gap: 14px; padding-block: 26px 14px;
+  }
+  .vivo .taller { width: min(100%, 52svh); justify-self: center; align-self: center; }
+  .vivo .relato { display: grid; }
+  .vivo .relato__paso { grid-area: 1 / 1; margin: 0; opacity: 0; translate: 0 16px; visibility: hidden; transition: opacity .45s, translate .6s var(--salida), visibility 0s .45s; }
+  .vivo .relato__paso[data-n="0"] .relato__titulo { font-size: clamp(30px, 8.4vw, 72px); }
+  .escena[data-paso="0"] .relato__paso[data-n="0"],
+  .escena[data-paso="1"] .relato__paso[data-n="1"],
+  .escena[data-paso="2"] .relato__paso[data-n="2"],
+  .escena[data-paso="3"] .relato__paso[data-n="3"],
+  .escena[data-paso="4"] .relato__paso[data-n="4"] { opacity: 1; translate: 0 0; visibility: visible; transition: opacity .45s .1s, translate .6s var(--salida) .1s, visibility 0s; }
+
+  .vivo .progreso { display: flex; gap: 6px; }
+  .progreso li { flex: 1; }
+  .progreso button {
+    display: grid; gap: 6px; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; cursor: pointer;
+    font-size: 12px; font-weight: 700; color: var(--texto-2); text-align: left; transition: color .3s;
+  }
+  .progreso i { height: 3px; border-radius: 1px; background: var(--capa-3); transition: background-color .4s; }
+  .escena.p1 .progreso li:nth-child(1) button, .escena.p2 .progreso li:nth-child(2) button,
+  .escena.p3 .progreso li:nth-child(3) button, .escena.p4 .progreso li:nth-child(4) button { color: var(--texto); }
+  .escena.p1 .progreso li:nth-child(1) i, .escena.p2 .progreso li:nth-child(2) i,
+  .escena.p3 .progreso li:nth-child(3) i, .escena.p4 .progreso li:nth-child(4) i { background: var(--acento); }
+
+  /* Paso 1: el cliente elige y pide */
+  .p1 .dedo { opacity: 1; scale: 1; }
+  .p1 .elegido { box-shadow: 0 0 0 2px var(--acento); scale: 1.04; }
+  .p1 .web__pie { translate: 0 0; }
+  /* Paso 2: el pedido vuela al panel */
+  .p2 .vuelo { animation: volar 1s cubic-bezier(.5, 0, .2, 1) both; }
+  .p2 .pedido--nuevo { height: 2.5em; opacity: 1; border-top-width: 1px; background: rgb(255 85 51 / .12); color: var(--texto); transition-delay: .75s; }
+  .p2 .dedo { opacity: 0; }
+  @keyframes volar {
+    0% { left: 74%; top: 88%; opacity: 0; scale: .6; }
+    15% { opacity: 1; scale: 1; }
+    85% { opacity: 1; }
+    100% { left: 24%; top: 36%; opacity: 0; scale: .8; }
+  }
+  /* Paso 3: sale el ticket, cocina y caja */
+  .p3 .ticket { translate: 0 0; }
+  .p3 .chip--nuevo .c1 { opacity: 0; translate: 0 -60%; }
+  .p3 .chip--nuevo .c2 { opacity: 1; translate: 0 0; }
+  .p3 .pedido--nuevo { background: transparent; }
+  /* Paso 4: el agente contesta */
+  .p4 .wa { translate: 0 0; }
+  .p4 .wa__chat li { opacity: 1; translate: 0 0; transition-delay: calc(.35s + var(--i) * .55s); }
+  .p4 .pedido--wa { height: 2.5em; opacity: 1; border-top-width: 1px; background: rgb(31 122 74 / .18); color: var(--texto); transition-delay: 2.6s; }
+  .p4 .ticket { translate: 0 -100%; }
+
+  /* ---------- Al cargar: primero el plano, después se pinta ---------- */
+  .pz { outline: 1px dashed transparent; outline-offset: -1px; animation: pintar .75s var(--salida) both; animation-delay: calc(.55s + var(--d) * 85ms); }
+  .web__carta.pz { background: transparent; }
+  .foto { animation: aparecer .6s var(--clac) both; animation-delay: calc(1.5s + var(--d, 9) * 60ms); }
+  .web__carta li .foto { --d: inherit; }
+  .pz[data-tag]::after {
+    content: attr(data-tag); position: absolute; left: 4px; top: 3px; z-index: 1;
+    font: 500 max(8px, .7em)/1 ui-monospace, Consolas, monospace; color: var(--acento);
+    animation: etiqueta 2.6s both; animation-delay: calc(.2s + var(--d) * 85ms);
+  }
+  .cota { animation: medir .9s var(--salida) both .15s; }
+  .plano { animation: plano 1.2s ease-out both; }
+  @keyframes pintar {
+    0%, 35% { background-color: transparent; color: transparent; outline-color: var(--linea-2); box-shadow: none; }
+    100% { outline-color: transparent; }
+  }
+  @keyframes aparecer { from { opacity: 0; scale: .7; } }
+  @keyframes etiqueta { 0% { opacity: 0; } 12%, 60% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes medir { from { scale: 0 1; opacity: 0; } }
+  @keyframes plano { from { opacity: 0; } }
+  .web__cabeza.pz b, .web__boton { animation: aparecer .5s var(--clac) both; animation-delay: calc(1.3s + var(--d, 6) * 60ms); }
+
+  /* ---------- Compu grande ---------- */
+  @media (min-width: 960px) {
+    .vivo .escena__fija { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); grid-template-rows: 1fr auto; column-gap: 48px; padding-block: 32px 22px; }
+    .vivo .taller { grid-column: 2; grid-row: 1 / span 2; width: min(100%, 88svh); }
+    .vivo .relato__paso[data-n="0"] .relato__titulo { font-size: clamp(40px, 4.6vw, 64px); }
+    .vivo .relato { grid-column: 1; grid-row: 1; align-self: center; }
+    .vivo .progreso { grid-column: 1; grid-row: 2; max-width: 420px; }
+    .relato__texto { font-size: 19px; }
+    .cota span { font-size: 11px; }
+  }
+</style>
