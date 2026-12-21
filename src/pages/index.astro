@@ -26,6 +26,10 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
     <Escena pedir={pedir} afuera={afuera} />
 
     <div class="capas">
+      <header class="capas__intro columna">
+        <p class="antetitulo">Qué incluye cada parte</p>
+        <h2 class="titulo">Lo que viste, en detalle.</h2>
+      </header>
       <nav class="indice" aria-label="Lo que hago">
         <ol class="indice__lista columna">
           {INDICE.map((c) => <li><a href={`#${c.id}`}>{c.texto}</a></li>)}
@@ -90,35 +94,6 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
           <p class="capa__bajada">Mientras vos atendés el local, él contesta el WhatsApp, toma los pedidos y te los deja listos para aprobar. Usa los mismos precios que tu web y habla como hablás vos.</p>
         </header>
         <div class="agentes">
-          <figure class="chat">
-            <div class="chat__pantalla">
-              <p class="chat__cabeza"><span class="chat__avatar" aria-hidden="true">P</span><span><strong>Tu pizzería</strong><small>en línea</small></span></p>
-              <ol class="chat__mensajes">
-                <li class="msj msj--cliente"><span class="oculto">Cliente: </span>Hola! Quiero una muzza grande y 6 empanadas de carne para las 21:30</li>
-                <li class="msj msj--agente">
-                  <span class="msj__quien">Agente</span>
-                  ¡Hola! Te anoto:
-                  <span class="msj__linea"><span>1 muzzarella grande</span><span>$16.000</span></span>
-                  <span class="msj__linea"><span>6 empanadas de carne</span><span>$15.600</span></span>
-                  <span class="msj__linea msj__total"><span>Total</span><span>$31.600</span></span>
-                  ¿Retirás o te lo llevamos?
-                </li>
-                <li class="msj msj--cliente">
-                  <span class="oculto">Cliente, audio: </span>
-                  <span class="audio" aria-hidden="true">
-                    <svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" /></svg>
-                    <svg class="audio__onda" viewBox="0 0 92 20" preserveAspectRatio="none"><path d="M1 8h2v4H1zM5 5h2v10H5zM9 7h2v6H9zM13 2h2v16h-2zM17 6h2v8h-2zM21 4h2v12h-2zM25 8h2v4h-2zM29 5h2v10h-2zM33 1h2v18h-2zM37 6h2v8h-2zM41 3h2v14h-2zM45 7h2v6h-2zM49 4h2v12h-2zM53 8h2v4h-2zM57 5h2v10h-2zM61 2h2v16h-2zM65 6h2v8h-2zM69 8h2v4h-2zM73 5h2v10h-2zM77 7h2v6h-2zM81 4h2v12h-2zM85 8h2v4h-2zM89 7h2v6h-2z" /></svg>
-                    <span>0:06</span>
-                  </span>
-                  <span class="msj__transcripto">Llevámelo a Belgrano 1250, timbre 3</span>
-                </li>
-                <li class="msj msj--agente"><span class="msj__quien">Agente</span>Listo: Belgrano 1250, timbre 3, a las 21:30. Apenas el local lo confirma te paso el alias.</li>
-              </ol>
-              <p class="chat__aviso"><span class="estado estado--vivo">Pedido nuevo en la pantalla del local</span></p>
-            </div>
-            <figcaption>Ejemplo de un pedido. El agente entiende el audio, arma el pedido y el local lo aprueba.</figcaption>
-          </figure>
-
           <div class="agentes__info">
             <div class="como-agente">
               <h3 class="como-agente__titulo">Cómo funciona</h3>
@@ -144,12 +119,22 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
               <ul>{garantias.map((g) => <li>{g}</li>)}</ul>
             </div>
             <p class="auto auto--alma"><strong>Alma, la app de chats, se contrata aparte.</strong> Tus chats de WhatsApp se ven en una app y contestás desde ahí: lo que escribís le llega al cliente por WhatsApp. El agente mira cómo respondés y va aprendiendo a hablar como vos.</p>
-            <p class="auto"><strong>Y si algo se cae, me entero antes que vos.</strong> Un revisor entra cada 3 días a las webs de mis clientes y me avisa por mail si alguna falla.</p>
           </div>
         </div>
       </section>
 
     </div>
+
+    <section class="dudas columna" aria-labelledby="t-dudas">
+      <h2 class="titulo" id="t-dudas">Lo que me preguntan siempre.</h2>
+      <dl class="dudas__lista">
+        <div><dt>No sé nada de computadoras.</dt><dd>No hace falta. Te lo dejo andando, te enseño a usarlo desde tu celular y si te trabás me escribís.</dd></div>
+        <div><dt>¿Tengo que comprar todo junto?</dt><dd>No. Arrancás por lo que más te complica hoy y sumás el resto cuando tu negocio lo pida.</dd></div>
+        <div><dt>¿Y si algo deja de andar?</dt><dd>Me entero antes que vos. Un revisor entra cada 3 días a las webs de mis clientes y me avisa si alguna falla.</dd></div>
+        <div><dt>¿El agente puede decir cualquier cosa?</dt><dd>No. Contesta solo con lo que cargaste: carta, precios, horarios y zonas. La cuenta la hace el sistema con tus precios, no la IA.</dd></div>
+        <div><dt>¿Hablo con una empresa?</dt><dd>Hablás conmigo. Lo armo yo y me escribís directo a mi WhatsApp.</dd></div>
+      </dl>
+    </section>
 
     <section class="combos columna" id="combos" aria-labelledby="t-combos">
       <h2 class="titulo" id="t-combos">Se arma a tu medida.</h2>
@@ -259,37 +244,6 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
 
   /* Agentes */
   .agentes { display: grid; gap: 34px; }
-  .chat { display: grid; gap: 12px; width: 100%; max-width: 380px; }
-  .chat__pantalla { overflow: hidden; padding: 0 12px 14px; border-radius: 18px; background: var(--capa-1); box-shadow: 0 0 0 1px var(--linea-2); }
-  .chat__cabeza { display: flex; align-items: center; gap: 10px; margin: 0 -12px 14px; padding: 12px 14px; background: var(--capa-2); border-bottom: 1px solid var(--linea); }
-  .chat__avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--acento); color: #160805; font-weight: 800; }
-  .chat__cabeza strong { display: block; font-size: 15px; line-height: 1.2; }
-  .chat__cabeza small { font-size: 12px; color: var(--vivo); }
-  .chat__mensajes { display: grid; gap: 8px; }
-  .msj { max-width: 86%; padding: 9px 12px; border-radius: 14px; font-size: 14.5px; line-height: 1.4; }
-  .msj--cliente { justify-self: end; background: var(--capa-3); border-bottom-right-radius: 4px; }
-  .msj--agente { justify-self: start; background: rgb(255 85 51 / .13); box-shadow: inset 0 0 0 1px rgb(255 85 51 / .22); border-bottom-left-radius: 4px; }
-  .msj__quien { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: var(--acento); }
-  .msj__linea { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
-  .msj__linea:first-of-type { margin-top: 4px; }
-  .msj__total { margin: 4px 0; padding-top: 4px; border-top: 1px dashed var(--linea-2); font-weight: 700; }
-  .audio { display: flex; align-items: center; gap: 8px; min-width: 170px; font-size: 12.5px; color: var(--texto-2); font-variant-numeric: tabular-nums; }
-  .audio svg { flex: none; width: 10px; height: 12px; fill: var(--texto); }
-  .audio .audio__onda { flex: 1; height: 20px; fill: var(--texto-2); }
-  .msj__transcripto { display: block; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--linea); font-size: 13px; font-style: italic; color: var(--texto-2); }
-  .msj__transcripto::before { content: 'Transcripto: '; font-style: normal; font-weight: 600; }
-  .chat__aviso { display: flex; justify-content: center; margin-top: 14px; font-size: 12.5px; color: var(--texto-2); }
-  .chat figcaption { font-size: 14px; line-height: 1.4; color: var(--texto-2); }
-
-  /* Los mensajes aparecen de a uno mientras el chat sube por la pantalla */
-  @supports (animation-timeline: view()) {
-    .msj, .chat__aviso {
-      animation: llegar linear both;
-      animation-timeline: view();
-      animation-range: entry 30% entry 100%;
-    }
-    @keyframes llegar { from { opacity: 0; translate: 0 14px; } }
-  }
 
   .agentes__info { display: grid; gap: 28px; align-content: start; }
   .agentes__lista { border-top: 1px solid var(--linea); }
@@ -322,8 +276,8 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
     .capa__titulo { font-size: 32px; }
     .capa__bajada { font-size: 17px; }
     .funciones { grid-template-columns: 1fr 1fr; column-gap: 36px; }
-    .agentes { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; align-items: start; }
-    .chat { position: sticky; top: calc(var(--alto-tope) + 76px); }
+    .agentes { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px 48px; align-items: start; }
+    .agentes__lista { grid-column: 2; grid-row: 1 / span 3; }
   }
 
   @media (min-width: 960px) {
@@ -331,7 +285,19 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
     .panel { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
     .panel__foto { order: -1; position: sticky; top: calc(var(--alto-tope) + 76px); }
     .funciones { grid-template-columns: 1fr; }
-    .agentes { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 64px; }
+    .agentes { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px 64px; }
+  }
+  .capas__intro { display: grid; gap: 10px; padding-top: 72px; padding-bottom: 28px; }
+  .antetitulo { font: 700 13px/1 ui-monospace, Consolas, monospace; color: var(--acento); letter-spacing: .06em; text-transform: uppercase; }
+  .agentes__info { display: contents; }
+  .dudas { display: grid; gap: 22px; padding-top: 96px; padding-bottom: 40px; }
+  .dudas__lista { display: grid; border-top: 1px solid var(--linea-2); }
+  .dudas__lista div { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--linea); }
+  .dudas__lista dt { font: 700 19px/1.25 var(--f); font-stretch: 112%; letter-spacing: -.01em; }
+  .dudas__lista dd { margin: 0; max-width: 58ch; font-size: 16px; line-height: 1.5; color: var(--texto-2); }
+  @media (min-width: 960px) {
+    .dudas { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: 48px; align-items: start; }
+    .dudas__lista div { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: 32px; }
   }
   .ver-trabajos {
     position: relative; display: grid; gap: 8px; align-content: end; min-height: 190px; padding: 20px;
