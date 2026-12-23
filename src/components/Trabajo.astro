@@ -1,0 +1,62 @@
+---
+// Cómo hago crecer un negocio y cómo trabajo. Está en el inicio y en /perfil (que se imprime).
+interface Props { titulo: string }
+const { titulo } = Astro.props;
+
+const busco = [
+  { que: 'Vender más', como: 'Que te conozca más gente, que te elija y que gaste un poco más cada vez.' },
+  { que: 'Pedidos ágiles', como: 'Que tu cliente vea el precio, arme el pedido y pague sin esperar a que contestes.' },
+  { que: 'Cuentas claras', como: 'Que sepas cuánto entra, cuánto sale y qué te deja plata, sin sacar la calculadora a la noche.' },
+  { que: 'Redes con movimiento', como: 'Hoy la gente te conoce ahí. Videos cortos de tu laburo, con un plan, para que el que te ve termine comprando.' },
+  { que: 'Clientes que vuelven', como: 'Puntos, avisos a tiempo o un juego con premio en tu web, para que entren, la usen y se acuerden de vos.' },
+];
+const camino = [
+  { que: 'Me contás cómo vendés hoy.', como: 'Te digo por dónde conviene arrancar y cuánto sale. Si algo no te hace falta, también te lo digo.' },
+  { que: 'Lo ves andando antes de cerrarlo.', como: 'Lo probás con tus productos y tus precios, y lo corregimos ahí.' },
+  { que: 'Lo usás vos.', como: 'Te enseño desde tu celular. Cambiar un precio no depende de mí.' },
+  { que: 'Todos los meses miramos los números.', como: 'Lo que funcionó se repite. Lo que no, se cambia.' },
+];
+---
+<section class="trabajo" id="crecer" aria-labelledby="t-trabajo">
+  <div class="columna">
+    <h2 class="trabajo__titulo" id="t-trabajo">{titulo}</h2>
+    <p class="trabajo__bajada">Hago el sistema y también me ocupo de la parte comercial. Busco que tu negocio facture más, que comprarte sea más ágil y que tengas las cuentas al día.</p>
+    <dl class="busco">{busco.map((b) => <div><dt>{b.que}</dt><dd>{b.como}</dd></div>)}</dl>
+    <h3 class="trabajo__sub">Así trabajo con vos</h3>
+    <ol class="camino">{camino.map((c) => <li><h4>{c.que}</h4><p>{c.como}</p></li>)}</ol>
+  </div>
+</section>
+
+<style>
+  .trabajo { padding-block: 76px; }
+  .trabajo__titulo { max-width: 12ch; font: 800 clamp(44px, 12vw, 132px)/.9 var(--f); font-stretch: 120%; letter-spacing: -.045em; text-wrap: balance; }
+  .trabajo__bajada { margin-top: 20px; max-width: 46ch; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.38; }
+  .busco { margin-top: 40px; }
+  .busco div { display: grid; gap: 6px 40px; padding: 18px 0 20px; border-top: 1px solid var(--linea-2); }
+  .busco dt { font: 800 clamp(29px, 7.6vw, 52px)/1 var(--f); font-stretch: 116%; letter-spacing: -.04em; }
+  .busco dd { max-width: 46ch; font-size: 18px; line-height: 1.42; }
+  .trabajo__sub { margin-top: 56px; font: 800 clamp(30px, 7.6vw, 52px)/1 var(--f); font-stretch: 116%; letter-spacing: -.035em; }
+  .camino { display: grid; gap: 28px; margin-top: 26px; }
+  .camino h4 { font: 800 25px/1.08 var(--f); font-stretch: 112%; letter-spacing: -.025em; text-wrap: balance; }
+  .camino p { margin-top: 8px; max-width: 38ch; line-height: 1.45; }
+  @media (min-width: 900px) {
+    .trabajo { padding-block: 120px 104px; }
+    .busco { margin-top: 64px; }
+    .busco div { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: baseline; }
+    .trabajo__sub { margin-top: 88px; }
+    .camino { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media print {
+    .trabajo { break-before: page; padding: 0; font-size: 9.5pt; }
+    .columna { max-width: none; padding: 0; }
+    .trabajo__titulo, .trabajo__sub { max-width: none; font-size: 16pt; }
+    .trabajo__sub { margin-top: 11pt; }
+    .trabajo__bajada, .busco dd, .camino p { max-width: none; margin-top: 2pt; font-size: 9.5pt; line-height: 1.32; }
+    .busco { margin-top: 5pt; }
+    .busco div { grid-template-columns: 130pt 1fr; padding: 3pt 0; break-inside: avoid; }
+    .busco dt { font-size: 11pt; letter-spacing: -.02em; }
+    .camino { grid-template-columns: repeat(4, 1fr); gap: 10pt; margin-top: 5pt; }
+    .camino li { break-inside: avoid; }
+    .camino h4 { font-size: 10.5pt; }
+  }
+</style>

@@ -3,21 +3,12 @@
 import Base from '../layouts/Base.astro';
 import Tope from '../components/Tope.astro';
 import Copiar from '../components/Copiar.astro';
+import Cuenta from '../components/Cuenta.astro';
+import Trabajo from '../components/Trabajo.astro';
 import { etapas } from '../data/etapas';
 import { trabajos, herramientas } from '../data/proyectos';
 import { contacto, escribir, url } from '../data/sitio';
 
-const camino = [
-  { que: 'Me contás cómo vendés hoy.', como: 'Te digo por dónde conviene arrancar y cuánto sale. Si algo no te hace falta, también te lo digo.' },
-  { que: 'Lo ves andando antes de cerrarlo.', como: 'Lo probás con tus productos y tus precios, y lo corregimos ahí.' },
-  { que: 'Lo usás vos.', como: 'Te enseño desde tu celular. Cambiar un precio no depende de mí.' },
-  { que: 'Todos los meses miramos los números.', como: 'Lo que funcionó se repite. Lo que no, se cambia.' },
-];
-const perillas = [
-  { id: 'gente', texto: 'Personas que te compran por mes', min: 20, max: 1000, paso: 10, valor: 200 },
-  { id: 'veces', texto: 'Veces que compra cada una en el mes', min: 1, max: 8, paso: 0.5, valor: 1.5 },
-  { id: 'gasto', texto: 'Cuánto gasta cada vez', min: 1000, max: 100000, paso: 1000, valor: 15000 },
-];
 const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.');
 ---
 <Base
@@ -55,34 +46,9 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
       </section>
     ))}
 
-    <section class="cuenta tono-papel no-imprimir" aria-labelledby="t-cuenta">
-      <div class="ancho cuenta__caja">
-        <div>
-          <h2 class="grande" id="t-cuenta">Un negocio crece por tres números.</h2>
-          <p class="cuenta__bajada">Cuánta gente te compra, cuántas veces y cuánto gasta. Poné los tuyos y fijate cuál conviene mover.</p>
-        </div>
-        <form class="cuenta__perillas" id="cuenta">
-          {perillas.map((p) => (
-            <label>
-              <span>{p.texto}</span><output data-de={p.id}></output>
-              <input type="range" name={p.id} min={p.min} max={p.max} step={p.paso} value={p.valor} />
-            </label>
-          ))}
-        </form>
-        <div class="cuenta__total" aria-live="polite">
-          <p>Hoy vendés por mes<strong data-hoy>$ 4.500.000</strong></p>
-          <p>Si cada número sube apenas un 10%<strong data-luego>$ 5.989.500</strong></p>
-          <p class="cuenta__nota">Son un 33% más. Es una cuenta, no una promesa: sirve para elegir por dónde empezar.</p>
-        </div>
-      </div>
-    </section>
+    <Cuenta />
 
-    <section class="trabajo" aria-labelledby="t-trabajo">
-      <div class="ancho">
-        <h2 class="grande" id="t-trabajo">Cómo trabajo</h2>
-        <ol class="camino">{camino.map((c) => <li><h3>{c.que}</h3><p>{c.como}</p></li>)}</ol>
-      </div>
-    </section>
+    <Trabajo titulo="Cómo trabajo" />
 
     <section class="hechos salto" aria-labelledby="t-hechos">
       <div class="ancho">
@@ -91,7 +57,7 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
         <ul>
           {trabajos.map((t) => (
             <li>
-              <h3>{t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer">{t.nombre}</a> : t.nombre}</h3>
+              <h3><a href={t.url} target="_blank" rel="noopener noreferrer">{t.nombre}</a></h3>
               <p>{t.que}</p>
             </li>
           ))}
@@ -119,22 +85,6 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
 
 <script>
   document.getElementById('imprimir')?.addEventListener('click', () => print());
-
-  // La cuenta: personas x veces x gasto. Un 10% más en cada número da 1,1 al cubo: 33% más.
-  const form = document.getElementById('cuenta') as HTMLFormElement;
-  const pesos = (n: number) => `$ ${Math.round(n).toLocaleString('es-AR')}`;
-  const poner = (sel: string, texto: string) => { document.querySelector(sel)!.textContent = texto; };
-  const sumar = () => {
-    const de = (id: string) => (form.elements.namedItem(id) as HTMLInputElement).valueAsNumber;
-    const hoy = de('gente') * de('veces') * de('gasto');
-    poner('[data-de=gente]', de('gente').toLocaleString('es-AR'));
-    poner('[data-de=veces]', de('veces').toLocaleString('es-AR'));
-    poner('[data-de=gasto]', pesos(de('gasto')));
-    poner('[data-hoy]', pesos(hoy));
-    poner('[data-luego]', pesos(hoy * 1.1 ** 3));
-  };
-  form.addEventListener('input', sumar);
-  sumar();
 </script>
 
 <style>
@@ -159,28 +109,13 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
   .etapa dt { font-weight: 750; }
   .etapa dd { max-width: 46ch; font-size: 18px; line-height: 1.42; }
 
-  .cuenta__caja { display: grid; gap: 34px; padding-block: 76px; }
-  .cuenta__bajada { margin-top: 16px; max-width: 42ch; font-size: 19px; line-height: 1.4; }
-  .cuenta__perillas { display: grid; gap: 24px; }
-  .cuenta label { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; font-weight: 650; }
-  .cuenta output { font: 800 26px/1 var(--f); font-stretch: 114%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .cuenta input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; accent-color: #1b1612; cursor: pointer; touch-action: pan-y; }
-  .cuenta__total { display: grid; gap: 18px; padding-top: 22px; border-top: 2px solid var(--texto); }
-  .cuenta__total p { font-size: 17px; }
-  .cuenta__total strong { display: block; margin-top: 4px; font: 800 clamp(36px, 10.4vw, 76px)/1 var(--f); font-stretch: 114%; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-  .cuenta .cuenta__nota { max-width: 44ch; font-size: 16px; }
-
-  .trabajo { padding-block: 76px; }
-  .camino { display: grid; gap: 28px; margin-top: 30px; }
-  .camino h3 { font: 800 25px/1.08 var(--f); font-stretch: 112%; letter-spacing: -.025em; text-wrap: balance; }
-  .camino p { margin-top: 8px; max-width: 38ch; line-height: 1.45; }
 
   .hechos { padding-block: 20px 84px; }
   .hechos__nota { margin-top: 14px; max-width: 48ch; font-size: 18px; }
   .hechos ul { margin-top: 28px; border-top: 1px solid var(--linea-2); }
   .hechos li { display: grid; gap: 4px 32px; padding: 16px 0; border-bottom: 1px solid var(--linea-2); }
   .hechos h3 { font: 800 clamp(27px, 7vw, 44px)/1 var(--f); font-stretch: 116%; letter-spacing: -.04em; }
-  .hechos h3 a { text-decoration-thickness: 2px; }
+  .hechos h3 a { display: inline-block; padding-block: 8px; text-decoration-thickness: 2px; }
   .hechos li p { max-width: 54ch; line-height: 1.42; }
   .tecnico { margin-top: 44px; }
   .tecnico summary { font: 800 24px/1.1 var(--f); font-stretch: 112%; letter-spacing: -.025em; cursor: pointer; }
@@ -200,10 +135,6 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
     .etapa img { width: calc(100% + 7vw); margin-inline: -7vw 0; }
     .etapa:nth-of-type(even) img { margin-inline: 0 -7vw; }
     .etapa h2 { font-size: clamp(42px, 4.7vw, 70px); }
-    .cuenta__caja { grid-template-columns: 1fr 1fr; gap: 48px 72px; padding-block: 112px; }
-    .cuenta__caja > :first-child { grid-column: 1 / -1; }
-    .trabajo { padding-block: 112px 88px; }
-    .camino { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .hechos li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; }
     .tecnico div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   }
@@ -212,25 +143,21 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
     @page { margin: 12mm 14mm; }
     :global(.tope), .etapa img { display: none; }
     .ancho { max-width: none; padding: 0; }
-    .arriba, .etapa, .fin, .trabajo, .hechos { --texto: #000; padding: 0; background: none; color: #000; font-size: 9.5pt; }
+    .arriba, .etapa, .fin, .hechos { --texto: #000; padding: 0; background: none; color: #000; font-size: 9.5pt; }
     .arriba h1 { font-size: 38pt; line-height: .9; }
     .arriba__texto { margin-top: 8pt; max-width: none; font-size: 12pt; }
     .etapa__caja { display: block; padding: 11pt 0 0; }
-    .etapa, .camino li, .hechos li { break-inside: avoid; }
+    .etapa, .hechos li { break-inside: avoid; }
     .grande, .etapa h2, .fin__titulo { font-size: 16pt; }
     .etapa dl { margin-top: 4pt; }
     .etapa dl div { grid-template-columns: 90pt 1fr; padding: 3pt 0; border-top: .5pt solid #999; }
-    .etapa dd, .hechos li p, .camino p, .hechos__nota, .tecnico > p { max-width: none; font-size: 9.5pt; line-height: 1.32; }
-    .trabajo { margin-top: 13pt; }
-    .camino { grid-template-columns: repeat(4, 1fr); gap: 10pt; margin-top: 5pt; }
-    .camino h3 { font-size: 10.5pt; }
-    .camino p { margin-top: 2pt; }
-    .salto { break-before: page; }
+    .etapa dd, .hechos li p, .hechos__nota, .tecnico > p { max-width: none; font-size: 9.5pt; line-height: 1.32; }
+    .salto { margin-top: 13pt; }
     .hechos__nota { margin-top: 3pt; }
     .hechos ul { margin-top: 7pt; }
     .hechos li { grid-template-columns: 130pt 1fr; padding: 4pt 0; }
     .hechos h3 { font-size: 11pt; letter-spacing: -.02em; }
-    .hechos a, .fin a { text-decoration: none; }
+    .hechos a, .fin a { padding: 0; text-decoration: none; }
     .tecnico { margin-top: 12pt; }
     .tecnico summary { font-size: 13pt; list-style: none; }
     .tecnico > p { margin: 2pt 0 5pt; }

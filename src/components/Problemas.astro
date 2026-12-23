@@ -1,0 +1,104 @@
+---
+// Segunda pantalla del inicio: elegís tu problema, el local cambia y abajo se explica cómo se arregla. Anda sin JavaScript (radios y :has).
+import Estado from './Estado.astro';
+import { etapas } from '../data/etapas';
+import { escribir } from '../data/sitio';
+---
+<section class="local" id="problemas" aria-labelledby="t-problemas">
+  <div class="local__caja">
+    <h2 class="local__titulo" id="t-problemas">¿Qué le falta a tu negocio?</h2>
+
+    <fieldset class="local__opciones">
+      <legend>Problemáticas comunes. Tocá la tuya.</legend>
+      {etapas.map((e) => <label><input type="radio" name="falta" id={`falta-${e.n}`} checked={e.n === 1} /><span><small>Problemática {e.n}</small>{e.dolor}</span></label>)}
+    </fieldset>
+
+    <div class="local__fotos">
+      {etapas.map((e) => <img class={`foto-${e.n}`} src={`/local/${e.n}.webp`} width="1300" height="858" alt={e.alt} loading="lazy" decoding="async" />)}
+    </div>
+
+    <div class="local__respuestas" aria-live="polite">
+      {etapas.map((e) => (
+        <div class={`respuesta-${e.n}`}>
+          <header>
+            <h3>{e.solucion}</h3>
+            <p>{e.resumen}</p>
+            <div class="local__botones">
+              <a class="boton" href={escribir(e.mensaje)} target="_blank" rel="noopener noreferrer">Contame tu caso</a>
+              {e.prueba && !e.prueba.foto && <a class="local__link" href={e.prueba.url} target="_blank" rel="noopener noreferrer">{e.prueba.texto}</a>}
+            </div>
+            {e.prueba?.foto && (
+              <a class="prueba" href={e.prueba.url} target="_blank" rel="noopener noreferrer">
+                <img src={e.prueba.foto} width="1280" height="800" alt="" loading="lazy" decoding="async" />
+                <strong>{e.prueba.texto}</strong><span>{e.prueba.nota}</span>
+              </a>
+            )}
+          </header>
+          <ul>
+            {e.piezas.map((p) => <li><h4>{p.titulo}{p.estado && <Fragment> <Estado estado={p.estado} /></Fragment>}</h4><p>{p.texto}</p></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // En el celular la respuesta queda abajo de las opciones: al tocar una, te lleva. Con el teclado no se mueve (detail es 0).
+  const fotos = document.querySelector<HTMLElement>('.local__fotos')!;
+  document.querySelector('.local__opciones')!.addEventListener('click', (ev) => {
+    if ((ev as MouseEvent).detail && (ev.target as HTMLElement).matches('input') && matchMedia('(max-width: 899px)').matches) fotos.scrollIntoView();
+  });
+</script>
+
+<style define:vars={{ c1: etapas[0].cielo, c2: etapas[1].cielo, c3: etapas[2].cielo, c4: etapas[3].cielo }}>
+  .local { overflow: clip; --tx: #160805; --inv: #f4efe4; --texto: var(--tx); --linea-2: var(--tx); --texto-2: var(--tx); background: var(--c1); color: var(--tx); color-scheme: light; transition: background-color .6s, color .4s; }
+  .local:has(#falta-2:checked) { background: var(--c2); }
+  .local:has(#falta-3:checked) { background: var(--c3); }
+  .local:has(#falta-4:checked) { --tx: #f4efe4; --inv: #160805; background: var(--c4); color-scheme: dark; }
+  .local__caja { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: var(--ancho); margin-inline: auto; padding: 64px var(--margen) 72px; }
+  .local__titulo { font: 800 clamp(44px, 12.4vw, 132px)/.9 var(--f); font-stretch: 120%; letter-spacing: -.045em; text-wrap: balance; }
+
+  .local__fotos { display: grid; margin-inline: calc(var(--margen) * -1); scroll-margin-top: -60px; }
+  .local__fotos img { grid-area: 1 / 1; width: 100%; opacity: 0; transition: opacity .5s; mask: linear-gradient(to right, transparent, #000 6%, #000 96%, transparent), linear-gradient(#000 94%, transparent); mask-composite: intersect; }
+  .local:has(#falta-1:checked) .foto-1, .local:has(#falta-2:checked) .foto-2, .local:has(#falta-3:checked) .foto-3, .local:has(#falta-4:checked) .foto-4 { opacity: 1; }
+
+  .local__opciones { display: grid; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .local__opciones legend { padding: 0 0 14px; font-size: 18px; font-weight: 650; }
+  .local__opciones label { position: relative; display: flex; min-height: 72px; border-top: 2px solid var(--tx); font: 800 clamp(22px, 6vw, 32px)/1.02 var(--f); font-stretch: 114%; letter-spacing: -.03em; cursor: pointer; }
+  .local__opciones label:last-child { border-bottom: 2px solid var(--tx); }
+  .local__opciones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .local__opciones span { flex: 1; display: grid; align-content: center; gap: 5px; padding: 10px 0; transition: padding .35s var(--salida), background-color .25s, color .25s; }
+  .local__opciones small { font: 600 15px/1.1 var(--f); letter-spacing: 0; }
+  .local__opciones label:hover span { padding-left: 10px; }
+  .local__opciones input:checked + span { padding-left: 16px; background: var(--tx); color: var(--inv); }
+  .local__opciones input:focus-visible + span { outline: 3px solid var(--tx); outline-offset: 4px; }
+
+  .local__respuestas > div { display: none; gap: 34px; }
+  .local:has(#falta-1:checked) .respuesta-1, .local:has(#falta-2:checked) .respuesta-2, .local:has(#falta-3:checked) .respuesta-3, .local:has(#falta-4:checked) .respuesta-4 { display: grid; }
+  .local__respuestas header { display: grid; align-content: start; gap: 16px; }
+  .local__respuestas h3 { font: 800 clamp(36px, 9.6vw, 62px)/.95 var(--f); font-stretch: 118%; letter-spacing: -.04em; text-wrap: balance; }
+  .local__respuestas header > p { max-width: 42ch; font-size: 20px; line-height: 1.36; }
+  .local__botones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+  .local__botones .boton { min-height: 56px; padding-inline: 26px; background: var(--tx); color: var(--inv); font-size: 18px; }
+  .local__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-decoration-thickness: 2px; }
+  .prueba { display: grid; gap: 4px; margin-top: 10px; text-decoration: none; }
+  .prueba img { width: 100%; margin-bottom: 8px; border-radius: 10px 10px 3px 10px; box-shadow: 0 0 0 2px var(--tx); transition: transform .35s var(--salida); }
+  .prueba:hover img { transform: translateY(-4px); }
+  .prueba strong { font: 800 23px/1.1 var(--f); font-stretch: 112%; letter-spacing: -.025em; text-decoration: underline 2px; text-underline-offset: 5px; }
+
+  .local__respuestas ul { display: grid; align-content: start; }
+  .local__respuestas li { padding: 15px 0 17px; border-top: 2px solid var(--tx); }
+  .local__respuestas h4 { font: 800 22px/1.12 var(--f); font-stretch: 112%; letter-spacing: -.02em; }
+  .local__respuestas li p { margin-top: 5px; max-width: 46ch; line-height: 1.42; }
+  .local :focus-visible { outline-color: var(--tx); }
+
+  @media (min-width: 900px) {
+    .local__caja { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 26px 40px; padding: 88px var(--margen) 104px; }
+    .local__titulo, .local__respuestas { grid-column: 1 / -1; }
+    .local__fotos { align-self: end; margin: -90px -9vw 0 -30px; }
+    .local__respuestas { margin-top: 34px; }
+    .local__respuestas > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+    .local__respuestas ul { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  }
+</style>

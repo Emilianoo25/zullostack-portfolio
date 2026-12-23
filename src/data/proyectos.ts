@@ -1,29 +1,23 @@
-// Datos del perfil (/perfil). Los proyectos de la portada están en src/content/proyectos.
+// Datos del perfil (/perfil). Los de la página de trabajos están en src/content/proyectos.
+// Van solo los que están a la venta: OliPizza, Mateo Sanitarios, Sanitarios Báez y el sistema de Forfai.
 
-export type Trabajo = { cuando: string; nombre: string; url?: string; que: string; con: string };
+export type Trabajo = { nombre: string; url: string; que: string };
+
+export const demoFerreteria = 'https://molde-ferreteria.emi-webs.workers.dev';
 
 export const trabajos: Trabajo[] = [
-  { cuando: 'Desde agosto 2026', nombre: 'AGARAPP', que: 'App para abogados de todo el país, en iOS, Android y web. En desarrollo.', con: 'TypeScript, Expo, Supabase, Unity y C#' },
-  { cuando: 'Desde mayo 2026', nombre: 'ZulloFin', que: 'App propia de finanzas personales con asistente por voz. La uso todos los días.', con: 'TypeScript, Expo, SQLite, Supabase' },
-  { cuando: 'Noviembre 2026', nombre: 'Los Chicos', url: 'https://los-chicos-pizzeria.vercel.app', que: 'Tienda de pizzería con pedidos, Mercado Pago y la caja del local.', con: 'Node, Postgres, Mercado Pago' },
-  { cuando: 'Noviembre 2026', nombre: 'Dulce Ruby', url: 'https://dulces-ruby.vercel.app', que: 'Catálogo de mini donas con pedido por WhatsApp y panel para la dueña.', con: 'Astro, Preact, Supabase' },
-  { cuando: 'Octubre 2026', nombre: 'OliPizza', url: 'https://olipizza.vercel.app', que: 'Carta para pedir desde el celular, panel del local, stock y tickets para la impresora de cocina.', con: 'Node, Postgres' },
-  { cuando: 'Abril a octubre 2026', nombre: 'Mateo Sanitarios', url: 'https://mateo-sanitarios.vercel.app', que: 'Catálogo de 371 productos y un panel donde el dueño cambia precios, stock y fotos.', con: 'Next.js, Postgres en Neon' },
-  { cuando: 'Septiembre a noviembre 2026', nombre: 'La carpeta de listas', que: '58.580 productos de 39 proveedores en una sola búsqueda, con ganancia por rubro, presupuestos para imprimir y lector de códigos.', con: 'JavaScript' },
-  { cuando: 'Septiembre 2026', nombre: 'El Goat Burger', url: 'https://el-goat-burger.vercel.app', que: 'Carta, pedidos y un panel con ventas, ranking de productos y horas pico.', con: 'Node, Postgres' },
-  { cuando: 'Agosto 2026', nombre: 'Hell’s Pizza', url: 'https://hells-pizza.vercel.app', que: 'Punto de venta con cobro por Mercado Pago.', con: 'Node, Mercado Pago' },
-  { cuando: 'Julio 2026', nombre: 'Mugi’s Pizzas', url: 'https://mugis-web.vercel.app', que: 'Carta donde cada botón abre WhatsApp con el pedido ya escrito.', con: 'Astro' },
-  { cuando: 'Mayo a julio 2026', nombre: 'Sanitarios Báez', url: 'https://sanitarios-baez.vercel.app', que: 'Tienda con carrito y un asesor que recomienda productos según lo que buscás.', con: 'Next.js, Claude API, Upstash' },
+  { nombre: 'OliPizza', url: 'https://olipizza.vercel.app', que: 'Carta para pedir desde el celular, panel del local, stock y tickets para la impresora de cocina.' },
+  { nombre: 'Mateo Sanitarios', url: 'https://mateo-sanitarios.vercel.app', que: 'Catálogo de 371 productos y un panel donde el dueño cambia precios, stock y fotos.' },
+  { nombre: 'Sanitarios Báez', url: 'https://sanitarios-baez.vercel.app', que: 'Tienda con carrito y un asesor que recomienda productos según lo que buscás.' },
+  { nombre: 'Sistema de Forfai', url: demoFerreteria, que: 'El mostrador de una ferretería: 58.580 productos de 39 proveedores en una sola búsqueda. Podés probar una copia con datos de ejemplo.' },
 ];
 
 export const herramientas: { que: string; donde: string }[] = [
   { que: 'TypeScript, React y Next.js', donde: 'Mateo Sanitarios, Sanitarios Báez' },
-  { que: 'Astro', donde: 'Mugi’s, Dulce Ruby y este sitio' },
-  { que: 'React Native y Expo', donde: 'ZulloFin, AGARAPP' },
-  { que: 'Node.js y Express', donde: 'OliPizza, El Goat, Hell’s Pizza, Los Chicos' },
-  { que: 'Postgres, Supabase con RLS, Neon, SQLite', donde: 'AGARAPP, Mateo Sanitarios, OliPizza, Dulce Ruby, ZulloFin' },
-  { que: 'Claude API, Groq Whisper, n8n, MCP', donde: 'Sanitarios Báez, control de webs, ZulloFin' },
-  { que: 'Mercado Pago y webhooks', donde: 'Hell’s Pizza, Los Chicos' },
-  { que: 'Unity y C#', donde: 'Juegos de AGARAPP' },
-  { que: 'Jest, Vercel, EAS, Git', donde: 'Pruebas, publicación y control de versiones' },
+  { que: 'Node.js', donde: 'OliPizza' },
+  { que: 'Postgres, Neon y Supabase', donde: 'Mateo Sanitarios, OliPizza, sistema de Forfai' },
+  { que: 'Lectura de Excel y PDF', donde: 'Sistema de Forfai' },
+  { que: 'Claude API', donde: 'Sanitarios Báez' },
+  { que: 'Astro y Blender', donde: 'Este sitio' },
+  { que: 'Vercel, Cloudflare y Git', donde: 'Publicación y control de versiones' },
 ];

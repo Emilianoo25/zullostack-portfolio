@@ -1,0 +1,29 @@
+---
+// Pie del inicio. La vereda termina y la página también: cordón y asfalto.
+import Copiar from './Copiar.astro';
+import { contacto } from '../data/sitio';
+const mail = `mailto:${contacto.email}?subject=${encodeURIComponent('Consulta desde la web de ZulloStack')}`;
+---
+<footer class="calle" id="contacto">
+  <div class="columna calle__caja">
+    <p class="calle__marca">Escribime por WhatsApp. El presupuesto es sin compromiso y podés arrancar por una sola parte.</p>
+    <a class="calle__tel" href={contacto.whatsapp} target="_blank" rel="noopener noreferrer"><span class="oculto">WhatsApp </span>{contacto.telefono}</a>
+    <ul>
+      <li><a href={mail}>Mandame un mail</a></li>
+      <li><Copiar valor={contacto.email} texto="Copiá el mail" /></li>
+      <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
+      <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
+      <li>ZulloStack, Buenos Aires</li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .calle { border-top: 12px solid #d8d2c4; background: #2f2e30; color: #f4efe4; }
+  .calle__caja { display: grid; gap: 14px; padding-block: 40px 48px; }
+  .calle__marca { max-width: 40ch; font-size: 19px; line-height: 1.4; }
+  .calle__tel { justify-self: start; padding-block: 4px; font: 800 clamp(36px, 11.6vw, 146px)/1 var(--f); font-stretch: 118%; letter-spacing: -.05em; text-decoration: none; white-space: nowrap; }
+  .calle__tel:hover { text-decoration: underline; text-decoration-thickness: .06em; }
+  .calle ul { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; }
+  .calle li > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: rgb(244 239 228 / .45); }
+</style>

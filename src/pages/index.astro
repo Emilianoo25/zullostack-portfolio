@@ -2,197 +2,30 @@
 import Base from '../layouts/Base.astro';
 import Tope from '../components/Tope.astro';
 import Portada from '../components/Portada.astro';
-import Crecer from '../components/Crecer.astro';
+import Problemas from '../components/Problemas.astro';
+import Trabajo from '../components/Trabajo.astro';
+import Cuenta from '../components/Cuenta.astro';
 import Casos from '../components/Casos.astro';
-import Estado from '../components/Estado.astro';
 import Afiches from '../components/Afiches.astro';
-import Local from '../components/Local.astro';
-import { contacto, escribir } from '../data/sitio';
-import { paneles, sistemas, crecimiento } from '../data/servicios';
+import Calle from '../components/Calle.astro';
+import { escribir } from '../data/sitio';
 
-const INDICE = [
-  { id: 'webs', texto: 'Web' },
-  { id: 'paneles', texto: 'Panel' },
-  { id: 'sistemas', texto: 'Sistema' },
-  { id: 'crecimiento', texto: 'Crecimiento' },
-];
-
-const mail = `mailto:${contacto.email}?subject=${encodeURIComponent('Consulta desde la web de ZulloStack')}`;
 const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.');
 ---
 <Base
   title="ZulloStack: hago crecer negocios con sistema propio"
-  description="Paso tu libreta a un sistema hecho para vos y te ayudo a conseguir más clientes: Google, videos y gente que vuelve a comprar. Buenos Aires, Argentina."
+  description="Paso tu libreta a un sistema hecho para vos y te ayudo a conseguir más clientes: Google, redes y gente que vuelve a comprar. Buenos Aires, Argentina."
 >
   <Tope />
 
   <main id="contenido">
     <Portada pedir={pedir} />
-
-    <Crecer />
-
-    <div class="capas tono-papel">
-      <header class="capas__intro columna">
-        <p class="antetitulo">Lo que armo</p>
-        <h2 class="titulo">Cuatro partes. Elegís cuáles.</h2>
-      </header>
-      <nav class="indice" aria-label="Lo que hago">
-        <ol class="indice__lista columna">
-          {INDICE.map((c) => <li><a href={`#${c.id}`}>{c.texto}</a></li>)}
-        </ol>
-      </nav>
-
-      <section class="capa columna" id="webs" aria-labelledby="t-webs" style="--n:1">
-        <header class="capa__cabeza">
-          <span class="capa__n" aria-hidden="true">01</span>
-          <h2 class="capa__titulo" id="t-webs">Tu web</h2>
-          <p class="capa__bajada">Tu carta o tu catálogo en internet, para que te pidan a cualquier hora sin tener que escribirte. La hago a medida de tu negocio, no con una plantilla.</p>
-        </header>
-        <div class="panel">
-          <ol class="funciones">
-            <li><h3>Tu carta siempre al día</h3><p>Fotos, precios y lo que no hay hoy. Lo cambiás vos desde el panel, sin llamarme.</p></li>
-            <li><h3>El pedido te llega armado</h3><p>Tu cliente elige, suma y manda. Te llega por WhatsApp o al panel, con el total hecho.</p></li>
-            <li><h3>Cobrás como quieras</h3><p>Efectivo, transferencia o Mercado Pago.</p></li>
-            <li><h3>Pensada para el celular</h3><p>Porque ahí es donde te buscan. Abre rápido y se usa con un dedo.</p></li>
-          </ol>
-          <a class="ver-trabajos" href="/trabajos"><strong>Mirá las webs que ya hice</strong><span>Las que están en línea las podés abrir y probar.</span><span class="ver-trabajos__flecha" aria-hidden="true">→</span></a>
-        </div>
-      </section>
-
-      <section class="capa columna" id="paneles" aria-labelledby="t-paneles" style="--n:2">
-        <header class="capa__cabeza">
-          <span class="capa__n" aria-hidden="true">02</span>
-          <h2 class="capa__titulo" id="t-paneles">Tu panel</h2>
-          <p class="capa__bajada">Lo que hoy anotás en un cuaderno o en el WhatsApp, en un solo lugar. Desde el celular o la compu manejás precios, stock, pedidos, ventas y tickets. Lo armo según cómo trabajás vos.</p>
-        </header>
-        <div class="panel">
-          <ol class="funciones">
-            {paneles.map((f) => <li><h3>{f.titulo}</h3><p>{f.texto}</p></li>)}
-          </ol>
-          <figure class="panel__foto panel__foto--ticket">
-            <img src="/obras/ticket-delivery.webp" width="480" height="981" alt="Comanda de delivery impresa por el panel" loading="lazy" decoding="async" />
-            <figcaption>Así sale la comanda de delivery, sola, apenas confirmás el pedido.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="capa columna" id="sistemas" aria-labelledby="t-sistemas" style="--n:3">
-        <header class="capa__cabeza">
-          <span class="capa__n" aria-hidden="true">03</span>
-          <h2 class="capa__titulo" id="t-sistemas">Tu sistema</h2>
-          <p class="capa__bajada">Para cuando tu negocio ya tiene mucho movimiento y necesitás más orden. Es tu mostrador completo: buscás precios, armás presupuestos, cobrás y sabés quién te debe.</p>
-        </header>
-        <div class="panel">
-          <ol class="funciones">
-            {sistemas.map((f) => <li><h3>{f.titulo}{f.estado && <Fragment> <Estado estado={f.estado} /></Fragment>}</h3><p>{f.texto}</p></li>)}
-          </ol>
-          <figure class="panel__foto">
-            <img src="/obras/carpeta.webp" width="1200" height="705" alt="Sistema con las listas de 39 proveedores en una sola búsqueda" loading="lazy" decoding="async" />
-            <figcaption>El sistema de una ferretería: 58.580 productos de 39 proveedores en una sola búsqueda.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="capa columna" id="crecimiento" aria-labelledby="t-crecimiento" style="--n:4">
-        <header class="capa__cabeza">
-          <span class="capa__n" aria-hidden="true">04</span>
-          <h2 class="capa__titulo" id="t-crecimiento">Tu crecimiento</h2>
-          <p class="capa__bajada">Con el negocio en orden, trabajamos en que te vea más gente, te compre y vuelva. Vos ponés el oficio y diez minutos de celular; yo pongo el plan y miro los números.</p>
-        </header>
-        <div class="panel">
-          <ol class="funciones">
-            {crecimiento.map((f) => <li><h3>{f.titulo}</h3><p>{f.texto}</p></li>)}
-          </ol>
-          <a class="ver-trabajos" href="#ideas"><strong>Mirá qué subirías esta semana</strong><span>Elegí tu rubro y llevate tres ideas gratis.</span><span class="ver-trabajos__flecha" aria-hidden="true">↑</span></a>
-        </div>
-      </section>
-
-    </div>
-
+    <Problemas />
+    <Trabajo titulo="Cómo hacer crecer tu negocio." />
+    <Cuenta />
     <Casos />
-
     <Afiches />
   </main>
 
-  <Local mail={mail} />
+  <Calle />
 </Base>
-
-<script>
-  // Marca en el índice la sección que se está mirando.
-  const lista = document.querySelector<HTMLElement>('.indice__lista');
-  const enlaces = new Map([...document.querySelectorAll<HTMLAnchorElement>('.indice a')].map((a) => [a.hash.slice(1), a]));
-  const vigia = new IntersectionObserver((entradas) => {
-    for (const e of entradas) {
-      if (!e.isIntersecting) continue;
-      enlaces.forEach((a) => a.removeAttribute('aria-current'));
-      const a = enlaces.get(e.target.id);
-      if (!a || !lista) continue;
-      a.setAttribute('aria-current', 'true');
-      lista.scrollTo({ left: a.offsetLeft - 18, behavior: 'smooth' });
-    }
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  document.querySelectorAll('.capa').forEach((s) => vigia.observe(s));
-</script>
-
-<style>
-  /* Web, panel, sistema y crecimiento */
-  .indice { position: sticky; top: var(--alto-tope); z-index: 5; background: var(--fondo); border-block: 1px solid var(--linea); }
-  .indice__lista { position: relative; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 10px; }
-  .indice__lista::-webkit-scrollbar { display: none; }
-  .indice a {
-    display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
-    border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linea-2);
-    font-size: 15px; font-weight: 600; white-space: nowrap; text-decoration: none;
-    transition: background-color .25s, color .25s;
-  }
-  .indice a[aria-current] { background: var(--texto); color: var(--fondo); box-shadow: none; }
-
-  .capa { padding-top: 56px; }
-  /* El borde de arriba son tantas hojas apiladas como el número de la capa */
-  .capa__cabeza { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: baseline; margin-bottom: 26px; padding-top: calc(var(--n) * 4px + 16px); }
-  .capa__cabeza::before {
-    content: '';
-    position: absolute; inset: 0 0 auto;
-    height: calc(var(--n) * 4px - 3px);
-    background: repeating-linear-gradient(to bottom, var(--linea-2) 0 1px, transparent 1px 4px);
-  }
-  .capa__n { grid-row: span 2; font: 800 24px/1.5 var(--f); font-stretch: 125%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .capa__titulo { font: 800 clamp(34px, 11vw, 112px)/.93 var(--f); font-stretch: 120%; letter-spacing: -.045em; text-wrap: balance; }
-  .capa__bajada { margin-top: 12px; font-size: 17px; line-height: 1.4; color: var(--texto-2); max-width: 60ch; }
-
-
-  /* Paneles */
-  .panel { display: grid; gap: 30px; }
-  .funciones { display: grid; border-top: 1px solid var(--linea); counter-reset: funcion; }
-  .funciones li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 8px; padding: 16px 0; border-bottom: 1px solid var(--linea); counter-increment: funcion; }
-  .funciones li::before { content: counter(funcion, decimal-leading-zero); grid-row: span 2; padding-top: 3px; font: 800 14px/1.3 var(--f); font-variant-numeric: tabular-nums; }
-  .funciones h3 { font: 700 19px/1.2 var(--f); font-stretch: 112%; letter-spacing: -.01em; }
-  .funciones p { font-size: 15px; line-height: 1.45; color: var(--texto-2); }
-  .panel__foto img { width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px var(--linea-2); }
-  .panel__foto figcaption { margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--texto-2); }
-  .panel__foto--ticket { max-width: 260px; }
-
-  @media (min-width: 720px) {
-    .capa__bajada { font-size: 21px; }
-    .funciones { grid-template-columns: 1fr 1fr; column-gap: 36px; }
-  }
-
-  @media (min-width: 960px) {
-    .capa { padding-top: 80px; }
-    .panel { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-    .panel__foto { order: -1; position: sticky; top: calc(var(--alto-tope) + 76px); }
-    .funciones { grid-template-columns: 1fr; }
-  }
-  .capas { padding-bottom: 88px; }
-  .capas__intro { display: grid; gap: 10px; padding-top: 72px; padding-bottom: 28px; }
-  .ver-trabajos {
-    position: relative; display: grid; gap: 8px; align-content: end; min-height: 190px; padding: 20px;
-    border-radius: 14px 14px 4px 14px; background: var(--fuerte); color: #160805; text-decoration: none;
-    transition: transform .3s var(--salida);
-  }
-  .ver-trabajos strong { max-width: 11ch; font: 800 28px/1.02 var(--f); font-stretch: 118%; letter-spacing: -.025em; }
-  .ver-trabajos span { font-size: 15px; line-height: 1.35; }
-  .ver-trabajos .ver-trabajos__flecha { position: absolute; right: 20px; top: 14px; font-size: 30px; transition: translate .35s var(--salida); }
-  .ver-trabajos:hover .ver-trabajos__flecha { translate: 6px 0; }
-  .ver-trabajos:active { transform: scale(.98); }
-</style>

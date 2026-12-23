@@ -6,7 +6,7 @@ const proyectos = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/proyectos' }),
   schema: z.object({
     nombre: z.string(),
-    tipo: z.enum(['web', 'app']),
+    tipo: z.enum(['web', 'app', 'sistema']),
     // Capas que tiene además de la web: incluye: [panel]
     incluye: z.array(z.enum(['panel'])).default([]),
     fecha: z.string().regex(/^\d{4}-\d{2}$/, 'La fecha va como "2026-11"'),

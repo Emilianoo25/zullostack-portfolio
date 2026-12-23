@@ -9,7 +9,7 @@ import { escribir } from '../data/sitio';
 
 const proyectos = await Promise.all((await getCollection('proyectos')).map(async ({ data: d, body }) => {
   const { width, height } = d.foto ? await sharp(`public/obras/${d.foto}`).metadata() : {};
-  const partes = [d.tipo === 'app' ? 'App' : 'Web', ...d.incluye];
+  const partes = [{ app: 'App', sistema: 'Sistema', web: 'Web' }[d.tipo], ...d.incluye];
   return {
     ...d,
     texto: body?.trim() ?? '',
@@ -21,22 +21,21 @@ const proyectos = await Promise.all((await getCollection('proyectos')).map(async
 
 // Primero el destacado, después lo que está en línea, y del más nuevo al más viejo. Las apps, al final.
 type P = (typeof proyectos)[number];
-const peso = (p: P) => Number(p.tipo === 'web') * 4 + Number(p.destacado) * 2 + Number(p.estado === 'En línea');
+const peso = (p: P) => Number(p.tipo !== 'app') * 4 + Number(p.destacado) * 2 + Number(p.estado === 'En línea');
 proyectos.sort((a, b) => peso(b) - peso(a) || b.fecha.localeCompare(a.fecha));
-const enLinea = proyectos.filter((p) => p.tipo === 'web' && p.estado === 'En línea').length;
 
 const pedir = escribir('Hola, vi tus trabajos y quiero consultarte por mi negocio.');
 ---
 <Base
-  title="Trabajos de ZulloStack: webs, paneles y apps"
-  description={`${enLinea} webs en línea que podés abrir y probar, con sus paneles, y las apps. Qué hace cada una y con qué está hecha.`}
+  title="Trabajos de ZulloStack: webs, paneles y sistemas"
+  description="Webs y un sistema que podés abrir y probar. Qué hace cada uno y con qué está hecho."
 >
   <Tope actual="/trabajos" />
 
   <main id="contenido">
     <header class="cabeza columna">
       <h1 class="cabeza__titulo">Abrilos. Tocá todo.</h1>
-      <p class="cabeza__texto">Hay {enLinea} webs en línea: entrá y pedí como si fueras un cliente, sin confirmar el pedido. Abajo de cada una dice con qué está hecha.</p>
+      <p class="cabeza__texto">Entrá y pedí como si fueras un cliente, sin confirmar el pedido. El sistema es una copia para probar. Abajo de cada uno dice con qué está hecho.</p>
     </header>
 
     <div class="vitrina columna">
@@ -63,7 +62,7 @@ const pedir = escribir('Hola, vi tus trabajos y quiero consultarte por mi negoci
 
     <section class="aparte columna" aria-labelledby="t-aparte">
       <h2 class="titulo" id="t-aparte">Lo que no se puede abrir.</h2>
-      <p>Los paneles y los sistemas tienen datos de cada negocio, así que no se muestran en público. En los casos técnicos cuento cómo funcionan por dentro, y si querés te muestro uno en una llamada.</p>
+      <p>Los paneles tienen datos de cada negocio, así que no se muestran en público. También tengo sistemas de prueba para comida, kioscos, carnicerías, panaderías, talleres y otros rubros: decime el tuyo y te lo muestro en una llamada.</p>
       <div class="aparte__botones">
         <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Pedime una demo</a>
         <a class="boton boton--linea" href="/#casos">Mirá los casos técnicos</a>
