@@ -1,6 +1,6 @@
 # ZulloStack
 
-Página de venta de ZulloStack: tu web, tu panel, tu sistema y un agente que gestione todo. Astro 5, sin frameworks de UI ni CSS.
+Página de venta de ZulloStack: tu web, tu panel, tu sistema y el plan para que tu negocio crezca. Astro 5, sin frameworks de UI ni CSS.
 
 ```bash
 npm install
@@ -17,8 +17,8 @@ npm run proyecto -- "Nombre del proyecto" https://la-web.com
 Eso crea `src/content/proyectos/nombre-del-proyecto.md` y saca sola la foto de la web en un celular (de arriba hacia abajo, hasta unas tres pantallas). Después abrís el archivo y completás:
 
 - `tipo`: `web` o `app`.
-- `incluye: [panel]` si la web tiene panel, `[panel, agente]` si también tiene agente: se ve en la tarjeta.
-- Los paneles y los agentes NO son proyectos: se venden por lo que hacen, sin marca de cliente. Se editan en `src/data/servicios.ts`.
+- `incluye: [panel]` si la web tiene panel: se ve en la tarjeta.
+- Los paneles y los sistemas NO son proyectos: se venden por lo que hacen, sin marca de cliente. Se editan en `src/data/servicios.ts`.
 - `stack`: con qué se hizo.
 - El texto de abajo: qué le resolvió al cliente, en una o dos frases.
 - `destacado: true` si es la mejor: va primero y más grande.
@@ -33,7 +33,7 @@ Para volver a sacar todas las fotos (por ejemplo, si cambió alguna web): `npm r
 | --- | --- |
 | Los proyectos | `src/content/proyectos/*.md` |
 | Cómo se ve un proyecto | `src/components/Obra.astro` |
-| La pila de la portada | `src/components/Pila.astro` |
+| El video de la portada | `scripts/portada-3d` (Blender) y `public/portada` |
 | La portada, el índice y el contacto | `src/pages/index.astro` |
 | El perfil para imprimir en PDF | `src/pages/perfil.astro` y `src/data/proyectos.ts` |
 | Colores y letra | `src/styles/global.css` |

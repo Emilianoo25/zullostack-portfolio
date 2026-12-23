@@ -10,19 +10,19 @@ const oferta = [
   { que: 'Web', para: 'Te encuentran y te piden desde el celular, a la hora que sea.' },
   { que: 'Panel', para: 'Pedidos, precios y stock en un solo lugar. Chau cuaderno.' },
   { que: 'Sistema', para: 'Cobrás, presupuestás, llevás el fiado y sabés cuánto te deja cada producto.' },
-  { que: 'Agente', para: 'Contesta tu WhatsApp, entiende audios, toma el pedido y te lo deja para aprobar.' },
+  { que: 'Crecimiento', para: 'Google, videos y clientes que vuelven. Un plan por mes y los números a la vista.' },
 ];
 const camino = [
   { que: 'Me contás cómo trabajás hoy.', como: 'Te digo por dónde conviene arrancar y cuánto sale. Si algo no te hace falta, también te lo digo.' },
   { que: 'Lo ves andando antes de cerrarlo.', como: 'Lo probás con tus productos y tus precios, y lo corregimos ahí.' },
   { que: 'Lo usás vos.', como: 'Te enseño desde tu celular. Cambiar un precio no depende de mí.' },
-  { que: 'Queda cuidado.', como: 'Cada 3 días corre un control. Si algo falla, un agente prepara el arreglo y yo decido si sale.' },
+  { que: 'Salimos a crecer.', como: 'Con todo en orden, armamos el plan del mes. Y cada 3 días un control revisa que tu web siga andando.' },
 ];
 const pedir = escribir('Hola, leí tu propuesta y quiero contarte cómo trabajo hoy.');
 ---
 <Base
   title="Cómo trabaja ZulloStack: la propuesta en una hoja"
-  description="Qué armo, cómo trabajo, qué hacen los agentes de IA y qué decido yo. La propuesta completa en una hoja, lista para imprimir o guardar en PDF."
+  description="Qué armo, cómo trabajo y cómo hago crecer un negocio. La propuesta completa en una hoja, lista para imprimir o guardar en PDF."
 >
   <Tope actual="/perfil" />
   <main class="mostrador" id="contenido">
@@ -32,8 +32,8 @@ const pedir = escribir('Hola, leí tu propuesta y quiero contarte cómo trabajo 
         <p>Buenos Aires<br />WhatsApp {contacto.telefono}</p>
       </header>
 
-      <h1 class="hoja__titulo">Tu negocio no necesita más horas. Necesita menos vueltas.</h1>
-      <p class="hoja__bajada">Armo webs, paneles y sistemas a medida, con agentes de IA que atienden y mantienen. Vos hablás conmigo de principio a fin.</p>
+      <h1 class="hoja__titulo">Primero ordeno tu negocio. Después lo hago crecer.</h1>
+      <p class="hoja__bajada">Paso tu libreta a un sistema hecho para vos y me ocupo de la parte comercial: que te encuentren, te compren y vuelvan. Hablás conmigo de principio a fin.</p>
 
       <section>
         <h2>Lo que armo</h2>
@@ -47,18 +47,18 @@ const pedir = escribir('Hola, leí tu propuesta y quiero contarte cómo trabajo 
       </section>
 
       <section class="trato">
-        <h2>El trato con la IA</h2>
+        <h2>Cómo crece un negocio</h2>
         <div>
-          <h3>Los agentes</h3>
-          <p>Contestan con lo que cargaste, buscan fallas, encuentran la causa y preparan el arreglo con sus pruebas.</p>
+          <h3>Te encuentran</h3>
+          <p>Ficha de Google completa y videos cortos de tu laburo real, filmados con tu celular.</p>
         </div>
         <div>
-          <h3>El código</h3>
-          <p>Hace las cuentas. Precios, totales, stock y caja nunca los calcula una IA.</p>
+          <h3>Te compran</h3>
+          <p>Del video a tu web o tu WhatsApp en un toque, con el precio a la vista.</p>
         </div>
         <div>
-          <h3>Yo</h3>
-          <p>Leo y publico. Ningún agente tiene permiso para subir un cambio ni para tocar claves.</p>
+          <h3>Vuelven</h3>
+          <p>El sistema sabe quién compró y hace cuánto. Cada mes miramos esos números, no los “me gusta”.</p>
         </div>
       </section>
 

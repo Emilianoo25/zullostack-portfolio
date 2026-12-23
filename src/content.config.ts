@@ -7,8 +7,8 @@ const proyectos = defineCollection({
   schema: z.object({
     nombre: z.string(),
     tipo: z.enum(['web', 'app']),
-    // Capas que tiene además de la web: incluye: [panel] o [panel, agente]
-    incluye: z.array(z.enum(['panel', 'agente'])).default([]),
+    // Capas que tiene además de la web: incluye: [panel]
+    incluye: z.array(z.enum(['panel'])).default([]),
     fecha: z.string().regex(/^\d{4}-\d{2}$/, 'La fecha va como "2026-11"'),
     stack: z.string(),
     lugar: z.string().optional(),

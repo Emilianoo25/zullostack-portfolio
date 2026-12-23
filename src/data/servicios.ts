@@ -1,7 +1,7 @@
-// Lo que se vende en la portada: web, panel, sistema y agente. Sin marcas de clientes: se explica qué hace, no para quién se hizo.
+// Lo que se vende en la portada: web, panel, sistema y crecimiento. Sin marcas de clientes: se explica qué hace, no para quién se hizo.
 // Las webs, en cambio, son proyectos con nombre: están en src/content/proyectos.
 
-import type { Estado } from './operacion';
+import type { Estado } from './casos';
 
 // El panel maneja lo que muestra la web.
 export const paneles: { titulo: string; texto: string }[] = [
@@ -22,18 +22,12 @@ export const sistemas: { titulo: string; texto: string; estado?: Estado }[] = [
   { titulo: 'Factura de ARCA', texto: 'Arma el comprobante con la letra y el IVA que corresponden. La conexión está hecha; falta emitir la primera con el certificado de un cliente.', estado: 'En desarrollo' },
 ];
 
-export const agentes: { nombre: string; para: string; texto: string; estado: Estado }[] = [
-  { nombre: 'Agente de pedidos', para: 'Pizzerías, hamburgueserías y rotiserías', texto: 'Toma pedidos por WhatsApp, escritos o en audio, y los manda a una pantalla con alarma donde el local los aprueba con un toque. También agenda los que son para más tarde.', estado: 'Piloto' },
-  { nombre: 'Agente mayorista y minorista', para: 'Distribuidoras y comercios que venden por mayor', texto: 'Le contesta a cada uno con su lista, la de mostrador o la mayorista. Lee los precios del mismo lugar que la web: si cambiás uno, el agente ya lo sabe.', estado: 'Piloto' },
-  { nombre: 'Asesor dentro de la web', para: 'Tiendas con muchos productos', texto: 'Está en tu página. El cliente le cuenta qué necesita y le recomienda productos de tu catálogo.', estado: 'Disponible' },
-  { nombre: 'Agente de consultas y recordatorios', para: 'Estudios y consultorios', texto: 'Contesta las preguntas de siempre por WhatsApp y les manda los recordatorios a tus clientes sin que te tengas que acordar vos.', estado: 'En desarrollo' },
-  { nombre: 'Alma, la app de chats', para: 'Negocios que quieren ver y contestar ellos mismos', texto: 'Todos tus chats de WhatsApp en una app, para contestar desde ahí. Se contrata aparte del agente.', estado: 'En desarrollo' },
-];
-
-// Lo que tienen todos los agentes de WhatsApp.
-export const garantias: string[] = [
-  'No inventan: dicen solo lo que está cargado, como la carta, los precios, los horarios y las zonas.',
-  'La cuenta la hace el sistema con tus precios, no la IA.',
-  'Entienden audios.',
-  'Si contestás vos, se callan. Si el cliente pide hablar con una persona, te pasan el chat.',
+// Crecimiento: lo que se hace cuando el negocio ya está ordenado. Es un servicio nuevo, sin resultados propios para mostrar todavía.
+export const crecimiento: { titulo: string; texto: string }[] = [
+  { titulo: 'Tu ficha de Google', texto: 'Horarios, fotos, rubro y reseñas al día, para aparecer cuando alguien cerca busca lo que vendés. Tenerla es gratis.' },
+  { titulo: 'Qué subir y cuándo', texto: 'Un plan por mes con ideas de tu rubro. Te paso el guion: qué filmar, qué decir y cómo cerrar. Lo filmás con tu celular.' },
+  { titulo: 'Del video al pedido', texto: 'Cada publicación lleva a tu web o a tu WhatsApp, con el precio a la vista.' },
+  { titulo: 'Clientes que vuelven', texto: 'El sistema te dice quién hace rato que no compra. Le escribimos con un motivo de verdad, no con una cadena.' },
+  { titulo: 'Publicidad, si hace falta', texto: 'Primero lo gratis. Si conviene pautar, la plata la ponés vos directo en Instagram o Google, y ves cada peso.' },
+  { titulo: 'Las cuentas del mes', texto: 'Cuántos escribieron, cuántos compraron y cuántos volvieron. Lo que no funcionó, se cambia.' },
 ];

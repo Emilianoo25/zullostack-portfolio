@@ -2,18 +2,18 @@
 import Base from '../layouts/Base.astro';
 import Tope from '../components/Tope.astro';
 import Portada from '../components/Portada.astro';
-import Operacion from '../components/Operacion.astro';
+import Crecer from '../components/Crecer.astro';
 import Casos from '../components/Casos.astro';
 import Estado from '../components/Estado.astro';
 import Copiar from '../components/Copiar.astro';
 import { contacto, escribir } from '../data/sitio';
-import { paneles, sistemas, agentes, garantias } from '../data/servicios';
+import { paneles, sistemas, crecimiento } from '../data/servicios';
 
 const INDICE = [
   { id: 'webs', texto: 'Web' },
   { id: 'paneles', texto: 'Panel' },
   { id: 'sistemas', texto: 'Sistema' },
-  { id: 'agentes', texto: 'Agente' },
+  { id: 'crecimiento', texto: 'Crecimiento' },
 ];
 
 // Cada combo es el anterior con una parte más encima.
@@ -21,22 +21,22 @@ const COMBOS = [
   { titulo: 'Tu web', texto: 'Para que te encuentren y te pidan desde el celular.' },
   { titulo: 'Web y panel', texto: 'Además manejás pedidos, precios y stock vos solo.' },
   { titulo: 'Web, panel y sistema', texto: 'Para negocios con mucho movimiento que quieren todo ordenado.' },
-  { titulo: 'Todo, con agente', texto: 'El agente atiende y gestiona. Alma, para ver los chats, se suma cuando esté lista.', estado: 'Piloto' as const },
+  { titulo: 'Todo, y a crecer', texto: 'Con el negocio en orden, salimos a buscar clientes todos los meses.' },
 ];
 
 const mail = `mailto:${contacto.email}?subject=${encodeURIComponent('Consulta desde la web de ZulloStack')}`;
 const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.');
 ---
 <Base
-  title="ZulloStack: webs, sistemas y agentes de IA"
-  description="Agencia técnica de Buenos Aires. Webs, paneles y sistemas a medida, con agentes de IA que los atienden y los mantienen. Cada cambio lo firma una persona."
+  title="ZulloStack: hago crecer negocios con sistema propio"
+  description="Paso tu libreta a un sistema hecho para vos y te ayudo a conseguir más clientes: Google, videos y gente que vuelve a comprar. Buenos Aires, Argentina."
 >
   <Tope />
 
   <main id="contenido">
     <Portada pedir={pedir} />
 
-    <Operacion />
+    <Crecer />
 
     <div class="capas tono-papel">
       <header class="capas__intro columna">
@@ -100,38 +100,17 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
         </div>
       </section>
 
-      <section class="capa columna" id="agentes" aria-labelledby="t-agentes" style="--n:4">
+      <section class="capa columna" id="crecimiento" aria-labelledby="t-crecimiento" style="--n:4">
         <header class="capa__cabeza">
           <span class="capa__n" aria-hidden="true">04</span>
-          <h2 class="capa__titulo" id="t-agentes">Un agente que gestione todo</h2>
-          <p class="capa__bajada">Mientras vos atendés el local, él contesta el WhatsApp, toma los pedidos y te los deja listos para aprobar. Usa los mismos precios que tu web y habla como hablás vos.</p>
+          <h2 class="capa__titulo" id="t-crecimiento">Tu crecimiento</h2>
+          <p class="capa__bajada">Con el negocio en orden, trabajamos en que te vea más gente, te compre y vuelva. Vos ponés el oficio y diez minutos de celular; yo pongo el plan y miro los números.</p>
         </header>
-        <div class="agentes">
-          <div class="agentes__info">
-            <div class="como-agente">
-              <h3 class="como-agente__titulo">Cómo funciona</h3>
-              <ol>
-                <li>Tu cliente te escribe por WhatsApp, con texto o con un audio.</li>
-                <li>El agente le contesta con lo que vos cargaste: carta, precios, horarios y zonas.</li>
-                <li>El pedido te llega a una pantalla y lo aprobás con un toque.</li>
-                <li>Si el cliente pide hablar con una persona, o contestás vos, el agente se hace a un lado.</li>
-              </ol>
-            </div>
-            <ul class="agentes__lista">
-              {agentes.map((a) => (
-                <li class="agente">
-                  <h3 class="agente__nombre">{a.nombre} <Estado estado={a.estado} /></h3>
-                  <p class="agente__para">{a.para}</p>
-                  <p class="agente__texto">{a.texto}</p>
-                </li>
-              ))}
-            </ul>
-            <div class="garantias">
-              <h3 class="garantias__titulo">Los agentes de WhatsApp, además:</h3>
-              <ul>{garantias.map((g) => <li>{g}</li>)}</ul>
-            </div>
-            <p class="auto auto--alma"><strong>Alma, la app de chats, se contrata aparte.</strong> <Estado estado="En desarrollo" /> Tus chats de WhatsApp se ven en una app y contestás desde ahí: lo que escribís le llega al cliente por WhatsApp. El agente mira cómo respondés y va aprendiendo a hablar como vos.</p>
-          </div>
+        <div class="panel">
+          <ol class="funciones">
+            {crecimiento.map((f) => <li><h3>{f.titulo}</h3><p>{f.texto}</p></li>)}
+          </ol>
+          <a class="ver-trabajos" href="#ideas"><strong>Mirá qué subirías esta semana</strong><span>Elegí tu rubro y llevate tres ideas gratis.</span><span class="ver-trabajos__flecha" aria-hidden="true">↑</span></a>
         </div>
       </section>
 
@@ -145,10 +124,11 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
       <dl class="dudas__lista">
         <div><dt>No sé nada de computadoras.</dt><dd>No hace falta. Te lo dejo andando, te enseño a usarlo desde tu celular y si te trabás me escribís.</dd></div>
         <div><dt>¿Tengo que comprar todo junto?</dt><dd>No. Arrancás por lo que más te complica hoy y sumás el resto cuando tu negocio lo pida.</dd></div>
-        <div><dt>¿Y si algo deja de andar?</dt><dd>Cada 3 días un control automático revisa las webs que cuido. Si encuentra una falla, un agente prepara el arreglo y yo lo reviso antes de publicarlo. Si la ves vos primero, me escribís.</dd></div>
-        <div><dt>¿El agente puede decir cualquier cosa?</dt><dd>No. Contesta solo con lo que cargaste: carta, precios, horarios y zonas. La cuenta la hace el sistema con tus precios, no la IA.</dd></div>
-        <div><dt>¿Quién está del otro lado?</dt><dd>Una persona. Los agentes hacen la parte repetitiva; hablar con vos, decidir y firmar lo hago yo, desde mi WhatsApp.</dd></div>
-        <div><dt>¿Qué cosas no le dejás a la IA?</dt><dd>Los precios, la caja, las claves y lo que se publica. Eso lo resuelve el código o lo decido yo.</dd></div>
+        <div><dt>¿Y si algo deja de andar?</dt><dd>Cada 3 días un control automático revisa las webs que cuido. Si encuentra una falla, la arreglo. Si la ves vos primero, me escribís.</dd></div>
+        <div><dt>¿Cuántos seguidores me vas a traer?</dt><dd>No te prometo un número, y desconfiá del que te lo prometa. Lo que miramos cada mes es cuánta gente te escribió, cuánta compró y cuánta volvió.</dd></div>
+        <div><dt>Me da vergüenza salir en los videos.</dt><dd>No hace falta que salgas. Tus manos trabajando, el producto y el antes y después también venden.</dd></div>
+        <div><dt>¿Ya hiciste crecer otros negocios?</dt><dd>Los sistemas y las webs ya están andando: los podés abrir en Trabajos. El plan de crecimiento es nuevo y lo arranco con pocos negocios, para seguirlos de cerca.</dd></div>
+        <div><dt>¿Con quién hablo?</dt><dd>Siempre conmigo, por WhatsApp. El que arma tu sistema es el mismo que mira tus ventas.</dd></div>
       </dl>
     </section>
 
@@ -159,7 +139,7 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
         {COMBOS.map((c, i) => (
           <li>
             <div class="combos__pila" aria-hidden="true">{INDICE.slice(0, i + 1).map((p) => <span>{p.texto}</span>)}</div>
-            <strong>{c.titulo}{c.estado && <Fragment> <Estado estado={c.estado} /></Fragment>}</strong>
+            <strong>{c.titulo}</strong>
             <p>{c.texto}</p>
           </li>
         ))}
@@ -211,12 +191,6 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
 </script>
 
 <style>
-  .como-agente { display: grid; gap: 10px; padding: 18px; border-radius: 12px; background: var(--capa-2); box-shadow: 0 0 0 1px var(--linea); }
-  .como-agente__titulo { font: 800 18px/1.2 var(--f); font-stretch: 112%; }
-  .como-agente ol { display: grid; gap: 8px; counter-reset: paso; }
-  .como-agente li { counter-increment: paso; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; font-size: 15px; line-height: 1.4; color: var(--texto-2); }
-  .como-agente li::before { content: counter(paso); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: var(--capa-3); color: var(--texto); font: 800 12px/1 var(--f); }
-  .auto--alma { padding: 14px 16px; border-radius: 10px; box-shadow: 0 0 0 1px var(--linea-2); }
   .combos { display: grid; gap: 14px; padding-block: 24px 72px; }
   .combos__intro, .combos__nota { max-width: 50ch; font-size: 17px; line-height: 1.45; color: var(--texto-2); }
   .combos__nota { color: var(--texto); font-weight: 600; }
@@ -232,7 +206,7 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
   .combos__pila span:nth-child(4) { background: #1c6b3d; color: #fff; }
   @media (min-width: 720px) { .combos__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; } .combos__lista li { grid-row: span 3; grid-template-rows: subgrid; } .combos__pila { justify-content: start; align-self: end; } .combos__pila span { height: 84px; } }
 
-  /* Webs, paneles, agentes y apps */
+  /* Web, panel, sistema y crecimiento */
   .indice { position: sticky; top: var(--alto-tope); z-index: 5; background: var(--fondo); border-block: 1px solid var(--linea); }
   .indice__lista { position: relative; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 10px; }
   .indice__lista::-webkit-scrollbar { display: none; }
@@ -269,22 +243,6 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
   .panel__foto figcaption { margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--texto-2); }
   .panel__foto--ticket { max-width: 260px; }
 
-  /* Agentes */
-  .agentes { display: grid; gap: 34px; }
-
-  .agentes__info { display: grid; gap: 28px; align-content: start; }
-  .agentes__lista { border-top: 1px solid var(--linea); }
-  .agente { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--linea); }
-  .agente__nombre { font: 700 20px/1.15 var(--f); font-stretch: 114%; letter-spacing: -.01em; }
-  .agente__para { font-size: 13px; font-weight: 650; color: var(--acento); }
-  .agente__texto { font-size: 15.5px; line-height: 1.45; color: var(--texto-2); max-width: 60ch; }
-  .garantias { padding: 18px; border-radius: 12px; background: var(--capa-1); box-shadow: inset 0 0 0 1px var(--linea); }
-  .garantias__titulo { margin-bottom: 10px; font: 700 17px/1.25 var(--f); font-stretch: 110%; }
-  .garantias li { position: relative; padding: 5px 0 5px 22px; font-size: 15px; line-height: 1.4; color: var(--texto-2); }
-  .garantias li::before { content: ''; position: absolute; left: 2px; top: 11px; width: 9px; height: 5px; border: solid var(--vivo); border-width: 0 0 2px 2px; rotate: -45deg; }
-  .auto { font-size: 15px; line-height: 1.45; color: var(--texto-2); max-width: 60ch; }
-  .auto strong { color: var(--texto); }
-
   /* Contacto */
   .contacto { display: grid; gap: 20px; padding-top: 88px; padding-bottom: 64px; }
   .contacto__titulo { max-width: 11ch; font: 800 clamp(46px, 13vw, 150px)/.9 var(--f); font-stretch: 120%; letter-spacing: -.04em; text-wrap: balance; }
@@ -300,8 +258,6 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
   @media (min-width: 720px) {
     .capa__bajada { font-size: 21px; }
     .funciones { grid-template-columns: 1fr 1fr; column-gap: 36px; }
-    .agentes { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px 48px; align-items: start; }
-    .agentes__lista { grid-column: 2; grid-row: 1 / span 3; }
   }
 
   @media (min-width: 960px) {
@@ -309,11 +265,9 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
     .panel { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
     .panel__foto { order: -1; position: sticky; top: calc(var(--alto-tope) + 76px); }
     .funciones { grid-template-columns: 1fr; }
-    .agentes { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px 64px; }
   }
   .capas { padding-bottom: 88px; }
   .capas__intro { display: grid; gap: 10px; padding-top: 72px; padding-bottom: 28px; }
-  .agentes__info { display: contents; }
   .dudas { display: grid; gap: 22px; padding-top: 96px; padding-bottom: 40px; }
   .dudas__lista { display: grid; border-top: 1px solid var(--linea-2); }
   .dudas__lista div { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--linea); }

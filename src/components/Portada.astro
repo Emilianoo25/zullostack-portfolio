@@ -1,74 +1,58 @@
 ---
-// Portada: título a la izquierda y los papeles en 3D, que arma src/scripts/portada.ts. El scroll no la mueve.
+// Portada: título a la izquierda y un video corto hecho en Blender (scripts/portada-3d). Se ve una vez y queda en el sistema.
 interface Props { pedir: string }
 const { pedir } = Astro.props;
-const PARTES = [
-  { nombre: 'Tu web', frase: 'Te piden sin llamarte: eligen, suman y te mandan el pedido armado.' },
-  { nombre: 'Tu panel', frase: 'El pedido te cae en la pantalla y el stock se descuenta solo.' },
-  { nombre: 'Tu sistema', frase: 'La caja se hace sola: cuánto vendiste, cuánto ganaste y quién te debe.' },
-  { nombre: 'Tu agente', frase: 'Tu WhatsApp contesta solo y te deja el pedido para aprobar.' },
-];
 ---
-<section class="portada" id="como" data-portada>
-  <canvas class="portada__lienzo" aria-hidden="true"></canvas>
-  <div class="portada__fila">
-    <div class="portada__texto">
-      <h1>Que tu negocio venda más y te dé menos laburo.</h1>
-      <p class="portada__bajada">Webs, paneles y sistemas a medida, con agentes de IA que los atienden y los cuidan.</p>
-      <div class="portada__botones">
-        <a class="boton portada__principal" href={pedir} target="_blank" rel="noopener noreferrer">Contame tu caso</a>
-        <a class="boton boton--linea" href="/trabajos">Ver trabajos</a>
-      </div>
+<section class="portada" id="como">
+  <div class="portada__texto">
+    <h1>Que tu negocio venda más y te dé menos laburo.</h1>
+    <p class="portada__bajada">Paso tu libreta a un sistema hecho para vos. Después trabajamos en que te conozca más gente y te vuelva a comprar.</p>
+    <div class="portada__botones">
+      <a class="boton portada__principal" href={pedir} target="_blank" rel="noopener noreferrer">Contame tu caso</a>
+      <a class="boton boton--linea" href="/trabajos">Ver trabajos</a>
     </div>
-    <div class="portada__mesa" data-mesa></div>
-    <div class="portada__pie">
-      <ol class="portada__partes">
-        {PARTES.map((p, i) => <li><button type="button" data-ir={i} data-frase={p.frase} aria-pressed={i === 0 ? 'true' : 'false'}>{p.nombre}</button></li>)}
-      </ol>
-      <p class="portada__frase" data-frase>{PARTES[0].frase}</p>
-      <button class="portada__pausa" type="button" data-pausa>Pausá</button>
-    </div>
+  </div>
+  <div class="portada__escena">
+    <video class="portada__video" width="960" height="960" muted playsinline preload="auto" poster="/portada/libreta.webp" aria-label="Una mano anota precios y fiado en una libreta de papel. La libreta se transforma en una computadora con el sistema del negocio." data-video>
+      <source src="/portada/libreta.mp4" type="video/mp4" />
+    </video>
+    <button class="portada__control" type="button" data-control hidden>Pausá</button>
   </div>
 </section>
 
-<script>import '../scripts/portada';</script>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-video]')!;
+  const control = document.querySelector<HTMLButtonElement>('[data-control]')!;
+  const nombrar = () => { control.hidden = false; control.textContent = video.ended ? 'Ver de nuevo' : video.paused ? 'Seguí' : 'Pausá'; };
+  for (const e of ['play', 'pause', 'ended']) video.addEventListener(e, nombrar);
+  control.addEventListener('click', () => { if (video.paused) void video.play(); else video.pause(); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Sin movimiento: se muestra directo el final, con el sistema en la compu.
+    video.poster = '/portada/sistema.webp';
+  } else video.play().catch(nombrar);
+</script>
 
 <style>
-  .portada { position: relative; overflow: hidden; background: #ff5533; color: #160805; --linea-2: #160805; --texto: #160805; }
+  .portada { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: calc(100svh - var(--alto-tope)); padding: 26px var(--margen) 0; background: #ff5533; color: #160805; --linea-2: #160805; --texto: #160805; }
   .portada :focus-visible { outline-color: #160805; }
-  .portada__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
-  .lista .portada__lienzo { opacity: 1; }
-  .sin-3d .portada__lienzo, .sin-3d .portada__mesa, .sin-3d .portada__pausa { display: none; }
-  .portada__fila { position: relative; display: grid; grid-template-rows: auto minmax(300px, 1fr) auto; min-height: calc(100svh - var(--alto-tope)); max-width: 1500px; margin-inline: auto; padding: 26px var(--margen) 18px; pointer-events: none; }
-  .portada__fila :is(a, button), .portada__mesa { pointer-events: auto; }
+  .portada__texto { position: relative; z-index: 1; }
   .portada h1 { max-width: 11.5ch; font: 800 clamp(41px, 11.6vw, 72px)/.93 var(--f); font-stretch: 118%; letter-spacing: -.045em; text-wrap: balance; }
   .portada__bajada { max-width: 36ch; margin-top: 14px; font-size: 17px; font-weight: 550; line-height: 1.35; }
   .portada__botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
   .portada__principal, .portada__principal:hover { background: #160805; color: #f4efe4; }
   .portada .boton--linea { box-shadow: inset 0 0 0 2px #160805; }
   .portada .boton--linea:hover { background: rgb(22 8 5 / .1); }
-  .portada__mesa { cursor: pointer; touch-action: pan-y; }
-  .portada__pie { position: relative; }
-  .portada__partes { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 6px; }
-  .portada__partes button { position: relative; min-height: 46px; padding: 0; border: 0; background: none; color: #160805; font: 700 clamp(14px, 3.9vw, 20px)/1 var(--f); font-stretch: 108%; letter-spacing: -.02em; white-space: nowrap; cursor: pointer; }
-  .portada__partes button::before, .portada__partes button::after { content: ''; position: absolute; inset: auto 0 4px; height: 4px; background: #160805; transform-origin: left; }
-  .portada__partes button::before { opacity: .22; }
-  .portada__partes button::after { scale: 0 1; transition: scale .4s var(--salida); }
-  .portada__partes button[aria-pressed='true']::after { scale: 1 1; }
-  .sola .portada__partes button[aria-pressed='true']::after { animation: pasa var(--dura, 7s) linear both; }
-  .dormida .portada__partes button::after { animation-play-state: paused; }
-  @keyframes pasa { from { scale: 0 1; } }
-  .portada__frase { min-height: 2.7em; margin-top: 8px; padding-right: 76px; max-width: 52ch; font-size: 16px; font-weight: 600; line-height: 1.35; }
-  .portada__pausa { position: absolute; right: 0; bottom: 0; min-width: 60px; min-height: 44px; padding: 0; border: 0; background: none; color: #160805; font-size: 15px; font-weight: 650; text-align: right; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  /* El video llega al borde derecho y al de abajo: por ahí entra el brazo. Los otros dos se funden con el naranja. */
+  .portada__escena { position: relative; align-self: flex-end; width: min(100vw, 620px); margin: auto calc(var(--margen) * -1) 0 0; }
+  .portada__video { display: block; width: 100%; height: auto; aspect-ratio: 1; mask: linear-gradient(to right, transparent, #000 7%), linear-gradient(transparent, #000 7%); mask-composite: intersect; }
+  .portada__control { position: absolute; left: var(--margen); bottom: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: #160805; font: 650 15px/1 var(--f); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   @media (min-width: 960px) {
-    .portada__fila { grid-template: 1fr auto / minmax(0, .8fr) minmax(0, 1fr); column-gap: 24px; min-height: max(600px, calc(100svh - var(--alto-tope))); padding: 24px 32px 22px max(32px, calc((100% - var(--ancho)) / 2 + 32px)); max-width: none; }
-    .portada__texto { align-self: center; }
+    .portada { justify-content: center; min-height: max(600px, calc(100svh - var(--alto-tope))); padding: 24px 32px 24px max(32px, calc((100% - var(--ancho)) / 2 + 32px)); }
+    .portada__texto { width: 47%; }
     .portada h1 { max-width: none; font-size: clamp(50px, min(5.3vw, 9.4vh), 100px); }
     .portada__bajada { margin-top: 24px; font-size: clamp(18px, 1.5vw, 22px); }
     .portada__botones { margin-top: 28px; }
-    .portada__pie { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 36px; align-items: center; margin-top: 16px; }
-    .portada__partes { gap: 32px; }
-    .portada__frase { min-height: 0; margin: 0; padding: 0; font-size: 18px; }
-    .portada__pausa { position: static; }
+    .portada__escena { position: absolute; right: 0; bottom: 0; width: min(56vw, 860px, max(600px, 100svh - var(--alto-tope))); margin: 0; }
+    .portada__control { left: 14%; bottom: 14px; }
   }
 </style>

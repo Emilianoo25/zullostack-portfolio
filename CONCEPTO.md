@@ -1,21 +1,22 @@
-# Concepto: las capas de un negocio
+# Concepto: de la libreta al sistema
 
-ZulloStack arma las tres capas que un negocio necesita: **la web que ve el cliente, el panel que usa el dueño y el agente que contesta solo**. El nombre ya lo dice (stack: capas apiladas), y el sitio lo muestra:
+ZulloStack ordena negocios que anotan todo en papel y después los hace crecer: **la web, el panel, el sistema y el crecimiento**. No se venden agentes (decidido el 23/12/2026: no servían como venta).
 
-- **La portada:** los papeles sueltos del negocio (comandas, fiados, mensajes) vuelan y se ordenan solos en una web, un panel, una caja y un chat. Es WebGL propio, sin librerías (`src/scripts/portada.ts`); los números salen de `src/data/demo.ts`. El scroll nunca mueve la escena: a él no le gusta. Reacciona al mouse y al toque, y tiene pausa.
-- **Tres tonos que se alternan:** naranja (portada y contacto), papel (lo que armo, dudas y combos) y mesa oscura (operación y casos). Se cambian con `.tono-papel` y `.tono-fuerte` en `global.css`.
+- **La portada tiene una sola animación:** una mano 3D anota precios y fiado en una libreta de espiral; el papel se rompe y la libreta se vuelve una compu con el sistema, con los mismos nombres y precios. Se ve una vez y queda en el sistema. Nada de robots, formas ni botones extra (pedido suyo, 23/12/2026). El scroll nunca la mueve. Es un video hecho en Blender: `scripts/portada-3d`.
+- **Crecer:** el camino en cuatro pasos y tres ideas de video por rubro (`Crecer.astro`, textos en `src/data/ideas.ts`).
+- **Tres tonos que se alternan:** naranja (portada y contacto), papel (lo que armo, dudas y combos) y mesa oscura (crecer y casos). Se cambian con `.tono-papel` y `.tono-fuerte` en `global.css`.
 - **Los combos crecen:** cada uno es el anterior con una parte más encima.
-- **La firma:** los agentes arreglan y una persona firma. En la portada el visitante firma un arreglo real (`Operacion.astro`). Lo de papel color hueso es siempre lo que se imprime o se firma: tickets, acta y perfil.
 - **Los casos se prueban:** cada caso técnico trae su mecanismo con un botón (`Casos.astro`). Sin nombre de cliente.
 - **Los trabajos son una vitrina:** en compu, un teléfono fijo cambia de web y la recorre mientras bajás; en celular cada trabajo lleva su captura.
 - **El perfil es la propuesta en papel:** lo que se lee es lo que se imprime, en dos carillas.
 - **Hojas apiladas:** el borde de arriba de cada capa tiene tantas líneas como su número.
 
-## Qué se puede decir de los agentes
+## Qué se puede decir
 
-- El control corre cada 3 días, no todo el tiempo. El de cada 30 minutos es solo de la pizzería.
-- El agente prepara el arreglo en una rama; no tiene permiso para publicar.
-- Cada producto lleva su estado: Disponible, Piloto o En desarrollo. Se cambian en `src/data/servicios.ts` y `src/data/operacion.ts`.
+- Crecimiento es un servicio nuevo: sin casos ni números propios hasta tenerlos. No se prometen seguidores.
+- No usar "ingeniero" ni "ingeniero comercial" como título: es un título profesional. Se dice "me ocupo de la parte comercial".
+- El control de las webs corre cada 3 días, no todo el tiempo.
+- Los estados (Disponible, Piloto, En desarrollo) se cambian en `src/data/servicios.ts` y `src/data/casos.ts`.
 - Dominio y correo propios: se completan en `src/data/sitio.ts`.
 
 ## Sistema

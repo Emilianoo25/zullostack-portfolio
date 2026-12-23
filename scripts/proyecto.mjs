@@ -80,7 +80,7 @@ const lineas = [
   '---',
   `nombre: ${JSON.stringify(nombre)}`,
   'tipo: web  # web o app',
-  '# incluye: [panel]  # sacale el numeral si tiene panel; [panel, agente] si también tiene agente',
+  '# incluye: [panel]  # sacale el numeral si tiene panel',
   `fecha: "${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}"`,
   'stack: "Con qué se hizo"',
   url ? `url: ${JSON.stringify(url)}` : null,

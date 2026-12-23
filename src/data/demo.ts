@@ -9,7 +9,7 @@ export const carta = {
 } as const;
 type Producto = keyof typeof carta;
 
-// El primero entra por la web; el segundo lo toma el agente por WhatsApp.
+// El primero entra por la web; el segundo, por WhatsApp.
 export const pedidos: { n: string; items: Producto[] }[] = [
   { n: '#0127', items: ['muzza', 'fuga'] },
   { n: '#0128', items: ['muzza'] },
