@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Tope from '../components/Tope.astro';
-import Escena from '../components/Escena.astro';
+import Portada from '../components/Portada.astro';
 import Operacion from '../components/Operacion.astro';
 import Casos from '../components/Casos.astro';
 import Estado from '../components/Estado.astro';
@@ -16,6 +16,14 @@ const INDICE = [
   { id: 'agentes', texto: 'Agente' },
 ];
 
+// Cada combo es el anterior con una parte más encima.
+const COMBOS = [
+  { titulo: 'Tu web', texto: 'Para que te encuentren y te pidan desde el celular.' },
+  { titulo: 'Web y panel', texto: 'Además manejás pedidos, precios y stock vos solo.' },
+  { titulo: 'Web, panel y sistema', texto: 'Para negocios con mucho movimiento que quieren todo ordenado.' },
+  { titulo: 'Todo, con agente', texto: 'El agente atiende y gestiona. Alma, para ver los chats, se suma cuando esté lista.', estado: 'Piloto' as const },
+];
+
 const mail = `mailto:${contacto.email}?subject=${encodeURIComponent('Consulta desde la web de ZulloStack')}`;
 const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.');
 ---
@@ -26,11 +34,11 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
   <Tope />
 
   <main id="contenido">
-    <Escena pedir={pedir} />
+    <Portada pedir={pedir} />
 
     <Operacion />
 
-    <div class="capas">
+    <div class="capas tono-papel">
       <header class="capas__intro columna">
         <p class="antetitulo">Lo que armo</p>
         <h2 class="titulo">Cuatro partes. Elegís cuáles.</h2>
@@ -131,6 +139,7 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
 
     <Casos />
 
+    <div class="tono-papel">
     <section class="dudas columna" aria-labelledby="t-dudas">
       <h2 class="titulo" id="t-dudas">Lo que me preguntan siempre.</h2>
       <dl class="dudas__lista">
@@ -147,14 +156,20 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
       <h2 class="titulo" id="t-combos">Se arma a tu medida.</h2>
       <p class="combos__intro">Elegís una parte o varias juntas. Cada combo se puede ampliar después.</p>
       <ol class="combos__lista">
-        <li><strong>Tu web</strong><span>Para que te encuentren y te pidan desde el celular.</span></li>
-        <li><strong>Web y panel</strong><span>Además manejás pedidos, precios y stock vos solo.</span></li>
-        <li><strong>Web, panel y sistema</strong><span>Para negocios con mucho movimiento que quieren todo ordenado.</span></li>
-        <li><strong>Todo, con agente <Estado estado="Piloto" /></strong><span>El agente atiende y gestiona. Alma, para ver los chats, se suma cuando esté lista.</span></li>
+        {COMBOS.map((c, i) => (
+          <li>
+            <div class="combos__pila" aria-hidden="true">{INDICE.slice(0, i + 1).map((p) => <span>{p.texto}</span>)}</div>
+            <strong>{c.titulo}{c.estado && <Fragment> <Estado estado={c.estado} /></Fragment>}</strong>
+            <p>{c.texto}</p>
+          </li>
+        ))}
       </ol>
       <p class="combos__nota">El precio depende de tu negocio. Escribime y te paso el presupuesto.</p>
     </section>
 
+    </div>
+
+    <div class="tono-fuerte">
     <section class="contacto columna" id="contacto" aria-labelledby="t-contacto">
       <h2 class="contacto__titulo" id="t-contacto">¿Qué le falta a tu negocio?</h2>
       <p class="contacto__texto">Contame qué vendés y cómo atendés hoy. Te digo por dónde arrancar y cuánto sale, sin compromiso.</p>
@@ -170,6 +185,7 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
         <li><a href="/perfil">Cómo trabajo, para imprimir</a></li>
       </ul>
     </section>
+    </div>
   </main>
 
   <footer class="pie columna">
@@ -204,12 +220,17 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
   .combos { display: grid; gap: 14px; padding-block: 24px 72px; }
   .combos__intro, .combos__nota { max-width: 50ch; font-size: 17px; line-height: 1.45; color: var(--texto-2); }
   .combos__nota { color: var(--texto); font-weight: 600; }
-  .combos__lista { display: grid; gap: 10px; counter-reset: combo; }
-  .combos__lista li { counter-increment: combo; display: grid; gap: 4px; align-content: start; padding: 16px 16px 16px 52px; position: relative; border-radius: 12px; background: var(--capa-2); box-shadow: 0 0 0 1px var(--linea); }
-  .combos__lista li::before { content: counter(combo); position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; background: var(--acento); color: #160805; font: 800 13px/1 var(--f); }
-  .combos__lista strong { font: 800 18px/1.2 var(--f); font-stretch: 112%; }
-  .combos__lista span { font-size: 15px; line-height: 1.4; color: var(--texto-2); }
-  @media (min-width: 720px) { .combos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .combos__lista { display: grid; gap: 34px 14px; margin-top: 18px; }
+  .combos__lista li { display: grid; gap: 6px; align-content: end; }
+  .combos__lista strong { font: 800 20px/1.15 var(--f); font-stretch: 112%; }
+  .combos__lista p { font-size: 16px; line-height: 1.4; color: var(--texto-2); }
+  .combos__pila { display: flex; flex-direction: column-reverse; margin-bottom: 8px; }
+  .combos__pila span { display: flex; align-items: center; height: 54px; padding: 0 16px; font: 800 20px/1 var(--f); font-stretch: 116%; letter-spacing: -.02em; }
+  .combos__pila span:nth-child(1) { background: var(--tinta); color: var(--papel); }
+  .combos__pila span:nth-child(2) { background: #ff5533; color: #160805; }
+  .combos__pila span:nth-child(3) { background: #cfc2a8; color: var(--tinta); }
+  .combos__pila span:nth-child(4) { background: #1c6b3d; color: #fff; }
+  @media (min-width: 720px) { .combos__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; } .combos__lista li { grid-row: span 3; grid-template-rows: subgrid; } .combos__pila { justify-content: start; align-self: end; } .combos__pila span { height: 84px; } }
 
   /* Webs, paneles, agentes y apps */
   .indice { position: sticky; top: var(--alto-tope); z-index: 5; background: var(--fondo); border-block: 1px solid var(--linea); }
@@ -232,9 +253,9 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
     height: calc(var(--n) * 4px - 3px);
     background: repeating-linear-gradient(to bottom, var(--linea-2) 0 1px, transparent 1px 4px);
   }
-  .capa__n { grid-row: span 2; font: 800 42px/.9 var(--f); font-stretch: 125%; letter-spacing: -.03em; color: var(--acento); font-variant-numeric: tabular-nums; }
-  .capa__titulo { font: 800 24px/1.1 var(--f); font-stretch: 116%; letter-spacing: -.02em; text-wrap: balance; }
-  .capa__bajada { font-size: 15px; line-height: 1.4; color: var(--texto-2); max-width: 60ch; }
+  .capa__n { grid-row: span 2; font: 800 24px/1.5 var(--f); font-stretch: 125%; letter-spacing: -.03em; color: var(--acento); font-variant-numeric: tabular-nums; }
+  .capa__titulo { font: 800 clamp(42px, 11vw, 112px)/.93 var(--f); font-stretch: 120%; letter-spacing: -.045em; text-wrap: balance; }
+  .capa__bajada { margin-top: 12px; font-size: 17px; line-height: 1.4; color: var(--texto-2); max-width: 60ch; }
 
 
   /* Paneles */
@@ -265,8 +286,8 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
   .auto strong { color: var(--texto); }
 
   /* Contacto */
-  .contacto { display: grid; gap: 20px; padding-top: 120px; padding-bottom: 72px; }
-  .contacto__titulo { max-width: 13ch; font: 800 clamp(38px, 10.5vw, 92px)/.96 var(--f); font-stretch: 120%; letter-spacing: -.04em; text-wrap: balance; }
+  .contacto { display: grid; gap: 20px; padding-top: 88px; padding-bottom: 64px; }
+  .contacto__titulo { max-width: 11ch; font: 800 clamp(46px, 13vw, 150px)/.9 var(--f); font-stretch: 120%; letter-spacing: -.04em; text-wrap: balance; }
   .contacto__texto { max-width: 38ch; font-size: 19px; line-height: 1.4; color: var(--texto-2); }
   .contacto__botones { display: flex; flex-wrap: wrap; gap: 10px; }
   .contacto__tel { font-size: 17px; color: var(--texto-2); }
@@ -277,9 +298,7 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
   .pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-block: 22px 40px; border-top: 1px solid var(--linea); font-size: 14px; color: var(--texto-2); }
 
   @media (min-width: 720px) {
-    .capa__n { font-size: 56px; }
-    .capa__titulo { font-size: 32px; }
-    .capa__bajada { font-size: 17px; }
+    .capa__bajada { font-size: 21px; }
     .funciones { grid-template-columns: 1fr 1fr; column-gap: 36px; }
     .agentes { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px 48px; align-items: start; }
     .agentes__lista { grid-column: 2; grid-row: 1 / span 3; }
@@ -292,6 +311,7 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
     .funciones { grid-template-columns: 1fr; }
     .agentes { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px 64px; }
   }
+  .capas { padding-bottom: 88px; }
   .capas__intro { display: grid; gap: 10px; padding-top: 72px; padding-bottom: 28px; }
   .agentes__info { display: contents; }
   .dudas { display: grid; gap: 22px; padding-top: 96px; padding-bottom: 40px; }
@@ -305,7 +325,7 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
   }
   .ver-trabajos {
     position: relative; display: grid; gap: 8px; align-content: end; min-height: 190px; padding: 20px;
-    border-radius: 14px 14px 4px 14px; background: var(--acento); color: #160805; text-decoration: none;
+    border-radius: 14px 14px 4px 14px; background: var(--fuerte); color: #160805; text-decoration: none;
     transition: transform .3s var(--salida);
   }
   .ver-trabajos strong { max-width: 11ch; font: 800 28px/1.02 var(--f); font-stretch: 118%; letter-spacing: -.025em; }
