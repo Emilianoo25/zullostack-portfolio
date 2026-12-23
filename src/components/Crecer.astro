@@ -12,7 +12,7 @@ const camino = [
 <section class="crecer" id="crecer" aria-labelledby="t-crecer">
   <header class="columna crecer__cabeza">
     <p class="antetitulo">Cómo crece un negocio</p>
-    <h2 class="crecer__titulo" id="t-crecer">Primero ordeno. <span>Después te ven.</span></h2>
+    <h2 class="crecer__titulo" id="t-crecer">Primero ordeno. Después te ven.</h2>
     <p class="crecer__bajada">Traer gente a un negocio desordenado es perderla. Por eso empiezo por el sistema, y recién ahí salimos a buscar clientes.</p>
   </header>
 
@@ -56,14 +56,13 @@ const camino = [
   .crecer { padding-block: 72px 80px; }
   .crecer__cabeza { display: grid; gap: 14px; }
   .crecer__titulo { font: 800 clamp(42px, 11.4vw, 124px)/.92 var(--f); font-stretch: 120%; letter-spacing: -.045em; text-wrap: balance; }
-  .crecer__titulo span { color: var(--acento); }
   .crecer__bajada { max-width: 46ch; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.4; color: var(--texto-2); }
 
   /* Cada paso sube un escalón */
   .camino { display: grid; gap: 0; margin-top: 44px; counter-reset: paso; }
   .camino li { display: grid; gap: 6px; padding: 18px 0 22px; border-top: 3px solid var(--acento); counter-increment: paso; }
   .camino h3 { font: 800 25px/1.1 var(--f); font-stretch: 116%; letter-spacing: -.025em; }
-  .camino h3::before { content: counter(paso) ' '; color: var(--acento); }
+  .camino h3::before { content: counter(paso) ' '; }
   .camino p { max-width: 40ch; font-size: 16px; line-height: 1.45; color: var(--texto-2); }
 
   .ideas { margin-top: 56px; scroll-margin-top: 80px; }

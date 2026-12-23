@@ -1,202 +1,241 @@
 ---
-// La propuesta en una hoja: el papel que se lee en pantalla es el mismo que sale por la impresora.
+// Perfil comercial: el mismo local, de la mañana a la noche, mientras el negocio crece. Impreso sale en dos carillas, sin fotos.
 import Base from '../layouts/Base.astro';
 import Tope from '../components/Tope.astro';
 import Copiar from '../components/Copiar.astro';
+import { etapas } from '../data/etapas';
 import { trabajos, herramientas } from '../data/proyectos';
 import { contacto, escribir, url } from '../data/sitio';
 
-const oferta = [
-  { que: 'Web', para: 'Te encuentran y te piden desde el celular, a la hora que sea.' },
-  { que: 'Panel', para: 'Pedidos, precios y stock en un solo lugar. Chau cuaderno.' },
-  { que: 'Sistema', para: 'Cobrás, presupuestás, llevás el fiado y sabés cuánto te deja cada producto.' },
-  { que: 'Crecimiento', para: 'Google, videos y clientes que vuelven. Un plan por mes y los números a la vista.' },
-];
 const camino = [
-  { que: 'Me contás cómo trabajás hoy.', como: 'Te digo por dónde conviene arrancar y cuánto sale. Si algo no te hace falta, también te lo digo.' },
+  { que: 'Me contás cómo vendés hoy.', como: 'Te digo por dónde conviene arrancar y cuánto sale. Si algo no te hace falta, también te lo digo.' },
   { que: 'Lo ves andando antes de cerrarlo.', como: 'Lo probás con tus productos y tus precios, y lo corregimos ahí.' },
   { que: 'Lo usás vos.', como: 'Te enseño desde tu celular. Cambiar un precio no depende de mí.' },
-  { que: 'Salimos a crecer.', como: 'Con todo en orden, armamos el plan del mes. Y cada 3 días un control revisa que tu web siga andando.' },
+  { que: 'Todos los meses miramos los números.', como: 'Lo que funcionó se repite. Lo que no, se cambia.' },
 ];
-const pedir = escribir('Hola, leí tu propuesta y quiero contarte cómo trabajo hoy.');
+const perillas = [
+  { id: 'gente', texto: 'Personas que te compran por mes', min: 20, max: 1000, paso: 10, valor: 200 },
+  { id: 'veces', texto: 'Veces que compra cada una en el mes', min: 1, max: 8, paso: 0.5, valor: 1.5 },
+  { id: 'gasto', texto: 'Cuánto gasta cada vez', min: 1000, max: 100000, paso: 1000, valor: 15000 },
+];
+const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.');
 ---
 <Base
-  title="Cómo trabaja ZulloStack: la propuesta en una hoja"
-  description="Qué armo, cómo trabajo y cómo hago crecer un negocio. La propuesta completa en una hoja, lista para imprimir o guardar en PDF."
+  title="Cómo hacer crecer tu negocio, por ZulloStack"
+  description="Ordenar, que te encuentren, que te compren y que vuelvan: cómo trabajo la parte comercial de un negocio, con el sistema hecho para vos. Buenos Aires."
 >
   <Tope actual="/perfil" />
-  <main class="mostrador" id="contenido">
-    <article class="hoja">
-      <header class="hoja__tope">
-        <p class="hoja__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v4H3zM14 9h7L10 15H3zM3 17h18v4H3z" /></svg>ZulloStack</p>
-        <p>Buenos Aires<br />WhatsApp {contacto.telefono}</p>
-      </header>
-
-      <h1 class="hoja__titulo">Primero ordeno tu negocio. Después lo hago crecer.</h1>
-      <p class="hoja__bajada">Paso tu libreta a un sistema hecho para vos y me ocupo de la parte comercial: que te encuentren, te compren y vuelvan. Hablás conmigo de principio a fin.</p>
-
-      <section>
-        <h2>Lo que armo</h2>
-        <dl class="oferta">{oferta.map((o) => <div><dt>{o.que}</dt><dd>{o.para}</dd></div>)}</dl>
-        <p class="hoja__nota">Se compra por partes. Arrancás por una y sumás el resto cuando lo pida el negocio.</p>
-      </section>
-
-      <section>
-        <h2>Cómo trabajo</h2>
-        <ol class="camino">{camino.map((c) => <li><strong>{c.que}</strong> {c.como}</li>)}</ol>
-      </section>
-
-      <section class="trato">
-        <h2>Cómo crece un negocio</h2>
-        <div>
-          <h3>Te encuentran</h3>
-          <p>Ficha de Google completa y videos cortos de tu laburo real, filmados con tu celular.</p>
+  <main id="contenido">
+    <header class="arriba" style={`--cielo:${etapas[0].cielo}`}>
+      <div class="ancho">
+        <h1>Cómo hacer crecer tu negocio.</h1>
+        <div class="arriba__texto">
+          <p>Soy ZulloStack. Armo el sistema de tu negocio y me ocupo de la parte comercial: que te encuentren, te compren y vuelvan. Hablás conmigo de principio a fin.</p>
+          <div class="botones no-imprimir">
+            <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Contame tu caso</a>
+            <button class="boton boton--linea" type="button" id="imprimir">Guardar en PDF</button>
+          </div>
         </div>
-        <div>
-          <h3>Te compran</h3>
-          <p>Del video a tu web o tu WhatsApp en un toque, con el precio a la vista.</p>
-        </div>
-        <div>
-          <h3>Vuelven</h3>
-          <p>El sistema sabe quién compró y hace cuánto. Cada mes miramos esos números, no los “me gusta”.</p>
+      </div>
+    </header>
+
+    {etapas.map((e) => (
+      <section class:list={['etapa', { 'etapa--noche': e.noche }]} style={`--cielo:${e.cielo}`} aria-labelledby={`e-${e.n}`}>
+        <div class="ancho etapa__caja">
+          <img src={`/local/${e.n}.webp`} width="1300" height="858" alt={e.alt} loading={e.n === 1 ? 'eager' : 'lazy'} decoding="async" />
+          <div class="etapa__texto">
+            <h2 id={`e-${e.n}`}>{e.titulo}</h2>
+            <dl>
+              <div><dt>Lo que pasa hoy</dt><dd>{e.hoy}</dd></div>
+              <div><dt>Lo que hago</dt><dd>{e.hago}</dd></div>
+              <div><dt>Lo que miramos</dt><dd>{e.miramos}</dd></div>
+            </dl>
+          </div>
         </div>
       </section>
+    ))}
 
-      <section class="salto">
-        <h2>Lo que ya hice</h2>
-        <ul class="hechos">
-          {trabajos.map((t) => <li><h3>{t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer">{t.nombre}</a> : t.nombre}</h3><p>{t.que}</p></li>)}
+    <section class="cuenta tono-papel no-imprimir" aria-labelledby="t-cuenta">
+      <div class="ancho cuenta__caja">
+        <div>
+          <h2 class="grande" id="t-cuenta">Un negocio crece por tres números.</h2>
+          <p class="cuenta__bajada">Cuánta gente te compra, cuántas veces y cuánto gasta. Poné los tuyos y fijate cuál conviene mover.</p>
+        </div>
+        <form class="cuenta__perillas" id="cuenta">
+          {perillas.map((p) => (
+            <label>
+              <span>{p.texto}</span><output data-de={p.id}></output>
+              <input type="range" name={p.id} min={p.min} max={p.max} step={p.paso} value={p.valor} />
+            </label>
+          ))}
+        </form>
+        <div class="cuenta__total" aria-live="polite">
+          <p>Hoy vendés por mes<strong data-hoy>$ 4.500.000</strong></p>
+          <p>Si cada número sube apenas un 10%<strong data-luego>$ 5.989.500</strong></p>
+          <p class="cuenta__nota">Son un 33% más. Es una cuenta, no una promesa: sirve para elegir por dónde empezar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="trabajo" aria-labelledby="t-trabajo">
+      <div class="ancho">
+        <h2 class="grande" id="t-trabajo">Cómo trabajo</h2>
+        <ol class="camino">{camino.map((c) => <li><h3>{c.que}</h3><p>{c.como}</p></li>)}</ol>
+      </div>
+    </section>
+
+    <section class="hechos salto" aria-labelledby="t-hechos">
+      <div class="ancho">
+        <h2 class="grande" id="t-hechos">Lo que ya hice</h2>
+        <p class="hechos__nota">Webs y sistemas que hice. El plan de crecimiento es un servicio nuevo y lo arranco con pocos negocios.</p>
+        <ul>
+          {trabajos.map((t) => (
+            <li>
+              <h3>{t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer">{t.nombre}</a> : t.nombre}</h3>
+              <p>{t.que}</p>
+            </li>
+          ))}
         </ul>
-      </section>
-
-      <section>
-        <h2>Si sos técnico o tenés una agencia</h2>
-        <p class="hoja__cuerpo">Puedo sumarme a tu equipo por una parte del trabajo. Esto es lo que uso y dónde está puesto.</p>
-        <dl class="caja-h">{herramientas.map((h) => <div><dt>{h.que}</dt><dd>{h.donde}</dd></div>)}</dl>
-      </section>
-
-      <footer class="hoja__pie">
-        <div>
-          <p class="hoja__cierre">Contame cómo vendés hoy.</p>
-          <p>WhatsApp <a href={pedir} target="_blank" rel="noopener noreferrer">{contacto.telefono}</a><br /><a href={`mailto:${contacto.email}`}>{contacto.email}</a><br /><a href={url}>{url.replace('https://', '')}</a></p>
-        </div>
-        <div class="firma" aria-hidden="true">
-          <svg viewBox="0 0 300 90"><path pathLength="100" d="M22 60c14-34 34-46 40-38s-24 42-14 46 30-36 40-34-8 28 2 30 20-24 30-22-6 20 4 22 26-40 40-40-16 38-4 40 30-22 44-24 44 4 76-10" /></svg>
-          <span>ZulloStack</span>
-        </div>
-      </footer>
-    </article>
-
-    <aside class="acciones no-imprimir" aria-label="Contacto">
-      <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Contame tu caso</a>
-      <button class="boton boton--linea" type="button" id="imprimir">Guardar en PDF</button>
-      <Copiar valor={contacto.email} texto="Copiá el mail" />
-      <a class="acciones__link" href="/trabajos">Mirá los trabajos</a>
-    </aside>
+        <details class="tecnico" open>
+          <summary>Si sos técnico o tenés una agencia</summary>
+          <p>Puedo sumarme a tu equipo por una parte del trabajo. Esto es lo que uso y dónde está puesto.</p>
+          <dl>{herramientas.map((h) => <div><dt>{h.que}</dt><dd>{h.donde}</dd></div>)}</dl>
+        </details>
+      </div>
+    </section>
   </main>
+
+  <footer class="fin tono-fuerte">
+    <div class="ancho">
+      <p class="fin__titulo">Contame cómo vendés hoy.</p>
+      <div class="botones no-imprimir">
+        <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Escribime por WhatsApp</a>
+        <Copiar valor={contacto.email} texto="Copiá el mail" />
+      </div>
+      <p class="fin__datos">WhatsApp <a href={pedir} target="_blank" rel="noopener noreferrer">{contacto.telefono}</a><br /><a href={`mailto:${contacto.email}`}>{contacto.email}</a><br /><a href={url}>{url.replace('https://', '')}</a></p>
+    </div>
+  </footer>
 </Base>
 
 <script>
   document.getElementById('imprimir')?.addEventListener('click', () => print());
-  // La firma se dibuja cuando llegás al pie de la hoja.
-  const firma = document.querySelector('.firma');
-  if (firma) {
-    firma.classList.add('espera');
-    new IntersectionObserver(([e], vigia) => {
-      if (!e.isIntersecting) return;
-      vigia.disconnect();
-      firma.classList.remove('espera');
-    }, { threshold: 0.6 }).observe(firma);
-  }
+
+  // La cuenta: personas x veces x gasto. Un 10% más en cada número da 1,1 al cubo: 33% más.
+  const form = document.getElementById('cuenta') as HTMLFormElement;
+  const pesos = (n: number) => `$ ${Math.round(n).toLocaleString('es-AR')}`;
+  const poner = (sel: string, texto: string) => { document.querySelector(sel)!.textContent = texto; };
+  const sumar = () => {
+    const de = (id: string) => (form.elements.namedItem(id) as HTMLInputElement).valueAsNumber;
+    const hoy = de('gente') * de('veces') * de('gasto');
+    poner('[data-de=gente]', de('gente').toLocaleString('es-AR'));
+    poner('[data-de=veces]', de('veces').toLocaleString('es-AR'));
+    poner('[data-de=gasto]', pesos(de('gasto')));
+    poner('[data-hoy]', pesos(hoy));
+    poner('[data-luego]', pesos(hoy * 1.1 ** 3));
+  };
+  form.addEventListener('input', sumar);
+  sumar();
 </script>
 
 <style>
-  .mostrador { display: grid; gap: 20px; justify-content: center; padding: 24px 10px 88px; }
-  .hoja { display: grid; gap: 44px; width: 100%; max-width: 860px; padding: 26px 20px 34px; background: var(--papel); color: var(--tinta); border-radius: 2px; box-shadow: 0 40px 80px -30px #000; }
-  .hoja > * { min-width: 0; }
-  .hoja__tope { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 14px; border-bottom: 2px solid var(--tinta); font-size: 14px; line-height: 1.4; }
-  .hoja__tope > :last-child { text-align: right; }
-  .hoja__marca { display: flex; align-items: center; gap: 8px; font: 800 19px/1 var(--f); font-stretch: 120%; }
-  .hoja__marca svg { width: 21px; fill: #d8391a; }
-  .hoja__titulo { font: 800 clamp(36px, 9.6vw, 78px)/.95 var(--f); font-stretch: 116%; letter-spacing: -.045em; text-wrap: balance; }
-  .hoja__bajada { margin-top: -20px; max-width: 40ch; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.35; }
-  .hoja h2 { margin-bottom: 12px; font: 800 24px/1.05 var(--f); font-stretch: 114%; letter-spacing: -.025em; }
-  .hoja h3 { font-size: 17px; font-weight: 750; }
-  .hoja p, .hoja dd, .hoja li { line-height: 1.45; }
-  .hoja__nota { margin-top: 14px; font-weight: 650; }
-  .hoja__cuerpo { max-width: 56ch; }
+  .ancho { width: 100%; max-width: var(--ancho); margin-inline: auto; padding-inline: var(--margen); }
+  .grande, .etapa h2, .fin__titulo { font: 800 clamp(38px, 10vw, 104px)/.92 var(--f); font-stretch: 120%; letter-spacing: -.045em; text-wrap: balance; }
+  .botones { display: flex; flex-wrap: wrap; gap: 10px; }
 
-  .oferta div { display: grid; gap: 2px 20px; padding: 12px 0; border-top: 1px solid rgb(27 22 18 / .22); }
-  .oferta dt { font: 800 26px/1.05 var(--f); font-stretch: 116%; letter-spacing: -.03em; }
-  .camino { display: grid; gap: 14px; counter-reset: c; }
-  .camino li { position: relative; padding-left: 40px; max-width: 62ch; counter-increment: c; }
-  .camino li::before { content: counter(c); position: absolute; left: 0; top: 1px; font: 800 30px/.9 var(--f); font-stretch: 120%; color: #c5330f; }
-  .trato { display: grid; gap: 14px; padding: 18px; background: #e6decd; }
-  .trato h2 { margin: 0; }
-  .hechos { display: grid; gap: 14px 32px; }
-  .hechos p { color: var(--tinta-2); font-size: 16px; }
-  .caja-h { margin-top: 14px; }
-  .caja-h div { display: grid; gap: 0 24px; padding: 9px 0; border-top: 1px solid rgb(27 22 18 / .22); font-size: 16px; }
-  .caja-h dt { font-weight: 700; }
-  .caja-h dd { color: var(--tinta-2); }
+  /* El cielo cambia con la hora: mañana, mediodía, tarde y noche */
+  .arriba, .etapa { --linea-2: #160805; --texto: #160805; --capa-2: rgb(22 8 5 / .1); background: var(--cielo); color: var(--texto); }
+  .arriba .boton:not(.boton--linea) { background: #160805; color: #f4efe4; }
+  .arriba :focus-visible { outline-color: #160805; }
+  .arriba { padding-top: 48px; }
+  .arriba h1 { font: 800 clamp(54px, min(15.4vw, 17vh), 200px)/.84 var(--f); font-stretch: 122%; letter-spacing: -.055em; text-wrap: balance; }
+  .arriba__texto { display: grid; gap: 22px; margin-top: 26px; max-width: 620px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.36; }
 
-  .hoja__pie { display: grid; gap: 24px; padding-top: 22px; border-top: 2px solid var(--tinta); }
-  .hoja__pie p { overflow-wrap: anywhere; line-height: 1.75; }
-  .hoja__pie .hoja__cierre { font: 800 28px/1.05 var(--f); font-stretch: 114%; letter-spacing: -.03em; }
-  .firma { width: 230px; }
-  .firma svg { display: block; border-bottom: 1px solid var(--tinta); }
-  .firma path { fill: none; stroke: #1d3f8f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 101; transition: stroke-dashoffset 1.5s cubic-bezier(.5, 0, .3, 1); }
-  .firma.espera path { stroke-dashoffset: 100.5; }
-  .firma span { font-size: 14px; }
-  .hoja :focus-visible { outline-color: var(--tinta); }
+  .etapa { overflow: clip; }
+  .etapa__caja { display: grid; gap: 10px; padding-block: 20px 60px; }
+  .etapa img { width: calc(100% + 2 * var(--margen)); max-width: none; margin-inline: calc(var(--margen) * -1); mask: linear-gradient(to right, transparent, #000 6%, #000 96%, transparent), linear-gradient(#000 94%, transparent); mask-composite: intersect; }
+  .etapa--noche { --texto: #f4efe4; }
+  .etapa dl { display: grid; margin-top: 22px; }
+  .etapa dl div { display: grid; gap: 3px; padding: 14px 0; border-top: 2px solid var(--texto); }
+  .etapa dt { font-weight: 750; }
+  .etapa dd { max-width: 46ch; font-size: 18px; line-height: 1.42; }
 
-  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .acciones__link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; font-weight: 650; }
+  .cuenta__caja { display: grid; gap: 34px; padding-block: 76px; }
+  .cuenta__bajada { margin-top: 16px; max-width: 42ch; font-size: 19px; line-height: 1.4; }
+  .cuenta__perillas { display: grid; gap: 24px; }
+  .cuenta label { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; font-weight: 650; }
+  .cuenta output { font: 800 26px/1 var(--f); font-stretch: 114%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .cuenta input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; accent-color: #1b1612; cursor: pointer; touch-action: pan-y; }
+  .cuenta__total { display: grid; gap: 18px; padding-top: 22px; border-top: 2px solid var(--texto); }
+  .cuenta__total p { font-size: 17px; }
+  .cuenta__total strong { display: block; margin-top: 4px; font: 800 clamp(36px, 10.4vw, 76px)/1 var(--f); font-stretch: 114%; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .cuenta .cuenta__nota { max-width: 44ch; font-size: 16px; }
 
-  @media (min-width: 720px) {
-    .hoja { gap: 60px; padding: 48px 60px 56px; }
-    .hoja__bajada { margin-top: -30px; }
-    .oferta div { grid-template-columns: 190px minmax(0, 1fr); align-items: baseline; }
-    .trato { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 28px; margin-inline: -28px; padding: 28px; }
-    .trato h2 { grid-column: 1 / -1; }
-    .hechos { grid-template-columns: 1fr 1fr; }
-    .caja-h div { grid-template-columns: 1fr 1.2fr; }
-    .hoja__pie { grid-template-columns: 1fr auto; align-items: end; }
-  }
-  @media (min-width: 960px) {
-    .mostrador { grid-template-columns: minmax(0, 860px) 210px; gap: 44px; padding: 48px var(--margen) 120px; }
-    .acciones { position: sticky; top: calc(var(--alto-tope) + 40px); flex-direction: column; align-items: stretch; align-self: start; }
+  .trabajo { padding-block: 76px; }
+  .camino { display: grid; gap: 28px; margin-top: 30px; }
+  .camino h3 { font: 800 25px/1.08 var(--f); font-stretch: 112%; letter-spacing: -.025em; text-wrap: balance; }
+  .camino p { margin-top: 8px; max-width: 38ch; line-height: 1.45; }
+
+  .hechos { padding-block: 20px 84px; }
+  .hechos__nota { margin-top: 14px; max-width: 48ch; font-size: 18px; }
+  .hechos ul { margin-top: 28px; border-top: 1px solid var(--linea-2); }
+  .hechos li { display: grid; gap: 4px 32px; padding: 16px 0; border-bottom: 1px solid var(--linea-2); }
+  .hechos h3 { font: 800 clamp(27px, 7vw, 44px)/1 var(--f); font-stretch: 116%; letter-spacing: -.04em; }
+  .hechos h3 a { text-decoration-thickness: 2px; }
+  .hechos li p { max-width: 54ch; line-height: 1.42; }
+  .tecnico { margin-top: 44px; }
+  .tecnico summary { font: 800 24px/1.1 var(--f); font-stretch: 112%; letter-spacing: -.025em; cursor: pointer; }
+  .tecnico > p { margin: 10px 0 14px; max-width: 56ch; }
+  .tecnico div { display: grid; gap: 0 24px; padding: 9px 0; border-top: 1px solid var(--linea); font-size: 16px; }
+  .tecnico dt { font-weight: 700; }
+
+  .fin .ancho { display: grid; gap: 24px; padding-block: 76px 60px; }
+  .fin__datos { font-size: 18px; line-height: 1.75; overflow-wrap: anywhere; }
+
+  @media (min-width: 900px) {
+    .arriba { padding-top: 64px; }
+    .arriba__texto { margin-top: 34px; }
+    .etapa__caja { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; padding-block: 48px 88px; }
+    .etapa:nth-of-type(even) .etapa__caja { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .etapa:nth-of-type(even) img { order: 1; }
+    .etapa img { width: calc(100% + 7vw); margin-inline: -7vw 0; }
+    .etapa:nth-of-type(even) img { margin-inline: 0 -7vw; }
+    .etapa h2 { font-size: clamp(42px, 4.7vw, 70px); }
+    .cuenta__caja { grid-template-columns: 1fr 1fr; gap: 48px 72px; padding-block: 112px; }
+    .cuenta__caja > :first-child { grid-column: 1 / -1; }
+    .trabajo { padding-block: 112px 88px; }
+    .camino { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hechos li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; }
+    .tecnico div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   }
 
   @media print {
     @page { margin: 12mm 14mm; }
-    :global(.tope) { display: none; }
-    .mostrador { display: block; padding: 0; }
-    .hoja { display: block; max-width: none; padding: 0; background: none; color: #000; box-shadow: none; font-size: 10pt; }
-    .hoja > * + * { margin-top: 13pt; }
-    .hoja__tope { font-size: 9pt; padding-bottom: 6pt; }
-    .hoja__titulo { font-size: 32pt; }
-    .hoja__bajada { margin-top: 8pt; font-size: 13pt; }
-    .hoja h2 { margin-bottom: 5pt; font-size: 14pt; break-after: avoid; }
-    .hoja h3 { font-size: 10.5pt; }
-    .oferta div { grid-template-columns: 90pt 1fr; padding: 4pt 0; }
-    .oferta dt { font-size: 14pt; }
-    .camino { gap: 5pt; }
-    .camino li { padding-left: 24pt; }
-    .camino li::before { font-size: 17pt; }
-    .trato { grid-template-columns: repeat(3, 1fr); margin-inline: 0; padding: 10pt; background: #eee; print-color-adjust: exact; }
+    :global(.tope), .etapa img { display: none; }
+    .ancho { max-width: none; padding: 0; }
+    .arriba, .etapa, .fin, .trabajo, .hechos { --texto: #000; padding: 0; background: none; color: #000; font-size: 9.5pt; }
+    .arriba h1 { font-size: 38pt; line-height: .9; }
+    .arriba__texto { margin-top: 8pt; max-width: none; font-size: 12pt; }
+    .etapa__caja { display: block; padding: 11pt 0 0; }
+    .etapa, .camino li, .hechos li { break-inside: avoid; }
+    .grande, .etapa h2, .fin__titulo { font-size: 16pt; }
+    .etapa dl { margin-top: 4pt; }
+    .etapa dl div { grid-template-columns: 90pt 1fr; padding: 3pt 0; border-top: .5pt solid #999; }
+    .etapa dd, .hechos li p, .camino p, .hechos__nota, .tecnico > p { max-width: none; font-size: 9.5pt; line-height: 1.32; }
+    .trabajo { margin-top: 13pt; }
+    .camino { grid-template-columns: repeat(4, 1fr); gap: 10pt; margin-top: 5pt; }
+    .camino h3 { font-size: 10.5pt; }
+    .camino p { margin-top: 2pt; }
     .salto { break-before: page; }
-    .hechos { grid-template-columns: 1fr 1fr; gap: 5pt 20pt; }
-    .hechos li { break-inside: avoid; }
-    .hechos p, .caja-h div { font-size: 9.5pt; }
-    .hechos p, .caja-h dd { color: #333; }
-    .hechos a { text-decoration: none; }
-    .caja-h div { grid-template-columns: 1fr 1.2fr; padding: 2pt 0; }
-    .hoja__pie { grid-template-columns: 1fr auto; padding-top: 8pt; break-inside: avoid; }
-    .hoja__pie .hoja__cierre { font-size: 15pt; }
-    .hoja__pie p { line-height: 1.5; }
-    .hoja__cuerpo, .hechos p { max-width: none; line-height: 1.32; }
-    .caja-h { margin-top: 5pt; }
-    .firma.espera path { stroke-dashoffset: 0; }
+    .hechos__nota { margin-top: 3pt; }
+    .hechos ul { margin-top: 7pt; }
+    .hechos li { grid-template-columns: 130pt 1fr; padding: 4pt 0; }
+    .hechos h3 { font-size: 11pt; letter-spacing: -.02em; }
+    .hechos a, .fin a { text-decoration: none; }
+    .tecnico { margin-top: 12pt; }
+    .tecnico summary { font-size: 13pt; list-style: none; }
+    .tecnico > p { margin: 2pt 0 5pt; }
+    .tecnico div { grid-template-columns: 1fr 1.2fr; padding: 2pt 0; font-size: 9pt; }
+    .fin .ancho { gap: 4pt; padding: 12pt 0 0; }
+    .fin__datos { font-size: 10pt; line-height: 1.5; }
   }
 </style>

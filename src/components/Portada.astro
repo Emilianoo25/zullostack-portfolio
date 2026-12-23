@@ -23,7 +23,7 @@ const { pedir } = Astro.props;
 <script>
   const video = document.querySelector<HTMLVideoElement>('[data-video]')!;
   const control = document.querySelector<HTMLButtonElement>('[data-control]')!;
-  const nombrar = () => { control.hidden = false; control.textContent = video.ended ? 'Ver de nuevo' : video.paused ? 'Seguí' : 'Pausá'; };
+  const nombrar = () => { control.hidden = false; control.textContent = video.ended ? 'Repetir' : video.paused ? 'Seguí' : 'Pausá'; };
   for (const e of ['play', 'pause', 'ended']) video.addEventListener(e, nombrar);
   control.addEventListener('click', () => { if (video.paused) void video.play(); else video.pause(); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {

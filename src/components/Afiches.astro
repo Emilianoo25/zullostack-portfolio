@@ -1,0 +1,47 @@
+---
+// Las preguntas de siempre, como afiches pegados uno al lado del otro en una pared.
+const afiches = [
+  { p: 'No sé nada de computadoras.', r: 'No hace falta. Te lo dejo andando, te enseño a usarlo desde tu celular y si te trabás me escribís.' },
+  { p: '¿Tengo que comprar todo junto?', r: 'No. Arrancás por lo que más te complica hoy y sumás el resto cuando tu negocio lo pida.' },
+  { p: '¿Y si algo deja de andar?', r: 'Cada 3 días un control automático revisa las webs que cuido. Si encuentra una falla, la arreglo. Si la ves vos primero, me escribís.' },
+  { p: '¿Cuántos seguidores me vas a traer?', r: 'No te prometo un número, y desconfiá del que te lo prometa. Lo que miramos cada mes es cuánta gente te escribió, cuánta compró y cuánta volvió.' },
+  { p: 'Me da vergüenza salir en los videos.', r: 'No hace falta que salgas. Tus manos trabajando, el producto y el antes y después también venden.' },
+  { p: '¿Ya hiciste crecer otros negocios?', r: 'Los sistemas y las webs ya están andando: los podés abrir en Trabajos. El plan de crecimiento es nuevo y lo arranco con pocos negocios, para seguirlos de cerca.' },
+  { p: '¿Con quién hablo?', r: 'Siempre conmigo, por WhatsApp. El que arma tu sistema es el mismo que mira tus ventas.' },
+];
+---
+<section class="pared" aria-labelledby="t-dudas">
+  <h2 id="t-dudas">Lo que me preguntan siempre.</h2>
+  {afiches.map((a) => <article><h3>{a.p}</h3><p>{a.r}</p></article>)}
+</section>
+
+<style>
+  .pared { display: grid; }
+  .pared > * { display: grid; align-content: space-between; gap: 30px; padding: 26px var(--margen) 28px; }
+  .pared h2 { background: #ff5533; color: #160805; font: 800 clamp(46px, 13vw, 92px)/.9 var(--f); font-stretch: 120%; letter-spacing: -.045em; }
+  .pared h3 { font: 800 clamp(31px, 8.6vw, 46px)/.98 var(--f); font-stretch: 114%; letter-spacing: -.035em; text-wrap: balance; }
+  .pared p { max-width: 44ch; font-size: 17px; line-height: 1.42; }
+  .pared article:nth-of-type(1) { background: #17563a; color: #f4efe4; }
+  .pared article:nth-of-type(2) { background: #f4efe4; color: #160805; }
+  .pared article:nth-of-type(3) { background: #b9d3e0; color: #160805; }
+  .pared article:nth-of-type(4) { background: #2b3563; color: #f4efe4; }
+  .pared article:nth-of-type(5) { background: #f3b8a5; color: #160805; }
+  .pared article:nth-of-type(6) { background: #1b1612; color: #f4efe4; }
+  .pared article:nth-of-type(7) { background: #cdbf9f; color: #160805; }
+  @media (min-width: 720px) and (max-width: 1099px) {
+    .pared { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pared h2, .pared article:last-child { grid-column: 1 / -1; }
+    .pared > * { min-height: 300px; }
+  }
+  @media (min-width: 1100px) {
+    .pared { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .pared > * { min-height: 350px; padding: 32px; }
+    .pared h2 { grid-column: span 7; }
+    .pared article:nth-of-type(1) { grid-column: span 5; }
+    .pared article:nth-of-type(2), .pared article:nth-of-type(6) { grid-column: span 4; }
+    .pared article:nth-of-type(3) { grid-column: span 3; }
+    .pared article:nth-of-type(4) { grid-column: span 5; }
+    .pared article:nth-of-type(5) { grid-column: span 4; }
+    .pared article:nth-of-type(7) { grid-column: span 4; }
+  }
+</style>

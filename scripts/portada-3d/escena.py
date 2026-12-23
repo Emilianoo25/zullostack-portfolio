@@ -86,21 +86,21 @@ def hoja(n,mat,y0,z,padre,rulo):
     return o
 # ---------- escritura: recorrido de la birome y orden en que aparece la tinta
 cajas=json.load(open('tex/cajas.json')); im=bpy.data.images.load(os.path.abspath('tex/tinta_inf.png')); iw,ih=im.size; al=np.array(im.pixels[:],dtype=np.float32).reshape(ih,iw,4)[::-1,:,3]
-orden=np.zeros((ih,iw),np.float32); tramos=[]; T=.35
-for (k,x0,y0,x1,y1),dur in zip(cajas,(.62,.72,.55,.72,1.55)):
+orden=np.zeros((ih,iw),np.float32); tramos=[]; T=.25
+for (k,x0,y0,x1,y1),dur in zip(cajas,(.6,.66,1.5)):
     x0,x1,y0,y1=int(x0),int(x1)+8,int(y0)-6,int(y1)+6; zona=al[y0:y1,x0:x1]>.3; cx=np.where(zona.any(0))[0]; a,b=x0+cx[0],x0+cx[-1]
     xs=np.arange(iw); orden[y0:y1,x0-10:x1+10]=(T+dur*np.clip((xs[x0-10:x1+10]-a)/(b-a),0,1))[None,:]
     cen=[]
     for x in range(a,b+1):
         q=np.where(al[y0:y1,max(0,x-9):x+10].max(1)>.3)[0]; cen.append((y0+q[0],y0+q[-1]) if len(q) else (cen[-1] if cen else (y0+90,y0+110)))
-    tramos.append((T,T+dur,a,b,cen)); T+=dur+.2
-FIN=T-.2
+    tramos.append((T,T+dur,a,b,cen)); T+=dur+.14
+FIN=T-.14
 def birome_en(t):
     def p(tr,t):
         a,b=tr[2],tr[3]; f=min(1,max(0,(t-tr[0])/(tr[1]-tr[0]))); x=a+f*(b-a); lo,hi=tr[4][int(f*(b-a))]; fase=(x-a)/62*2*math.pi
         return Vector((x+7*math.cos(fase),(lo+hi)/2+(hi-lo)*.42*math.sin(fase),0))
     z=0
-    if t<=tramos[0][0]: q=p(tramos[0],0); z=.1*min(1,(tramos[0][0]-t)/.35)
+    if t<=tramos[0][0]: q=p(tramos[0],0); z=.1*min(1,(tramos[0][0]-t)/.25)
     else:
         for i,tr in enumerate(tramos):
             if t<=tr[1]: q=p(tr,t); break
@@ -131,20 +131,44 @@ for i in range(nl):
         for p in o.data.polygons: p.use_smooth=True
         marca(o)
 # ---------- compu
-alu=material('alu',(.62,.61,.6),.32,.9); alu2=material('alu2',(.5,.49,.48),.4,.9); negro=material('negro',(.012,.012,.013),.3); tecla=material('tecla',(.022,.021,.021),.5)
-LW,LD=AN/2-.02,AL-.02
-base=caja('base',-LW,LW,-LD,-.03,.02,ZB,alu,.018,esq=.1)
-caja('pozo',-LW+.16,LW-.16,-1.12,-.2,ZB-.004,ZB+.001,negro,0,esq=.03)
-caja('panel',-.46,.46,-1.83,-1.24,ZB-.004,ZB+.0022,alu2,.001,esq=.04)
-teclas=[]; an=(2*LW-.36)/14; al_=.92/5
-for f in range(5):
-    cols=[(1,)]*14 if f<4 else [(1,),(1,),(1,),(1.25,),(5.5,),(1.25,),(1,),(1,),(1,)]; x=-LW+.18
-    for (w,) in cols:
-        k=caja('t',-w*an/2+.011,w*an/2-.011,-al_/2+.012,al_/2-.012,-.02,.016,tecla,.007,seg=2,esq=.02); k.location=(x+w*an/2,-.2-al_*(f+.5),ZB); x+=w*an; teclas.append(k)
-tapa=caja('tapa',-LW,LW,.03,LD,-.055,0,alu,.014,tapa_sup,esq=.1); caja('marco',-LW+.012,LW-.012,.04,LD-.012,-.004,.003,negro,.001,tapa_sup,esq=.09)
-pant=material('pantalla',(0,0,0),.25); t=pant.node_tree; x=t.nodes.new('ShaderNodeTexImage'); x.image=img('ui'); b=t.nodes['Principled BSDF']; b.inputs['Specular IOR Level'].default_value=.12; t.links.new(x.outputs[0],b.inputs['Emission Color']); brillo=b.inputs['Emission Strength']
-me=bpy.data.meshes.new('pant'); a,b_,c,d=-LW+.07,LW-.07,.13,LD-.075; me.from_pydata([(a,c,.0045),(b_,c,.0045),(b_,d,.0045),(a,d,.0045)],[],[(0,1,2,3)]); u=me.uv_layers.new(); [setattr(u.data[i],'uv',q) for i,q in enumerate([(0,0),(1,0),(1,1),(0,1)])]; me.materials.append(pant); liga(bpy.data.objects.new('pant',me),tapa_sup)
-bis=caja('bisagraM',-1.05,1.05,-.035,.035,ZB-.06,ZB+.004,negro,.02)
+alu=material('alu',(.86,.855,.84),.3,1); alu2=material('alu2',(.66,.655,.64),.27,1); canto=material('canto',(.9,.89,.87),.16,1); negro=material('negro',(.006,.006,.007),.38); goma=material('goma',(.01,.01,.011),.7); tecla=material('tecla',(.013,.013,.014),.42)
+t=alu.node_tree; N=t.nodes; L=t.links; tc=N.new('ShaderNodeTexCoord'); no=N.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=420; no.inputs['Detail'].default_value=2; L.new(tc.outputs['Object'],no.inputs['Vector']); bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.05; bu.inputs['Distance'].default_value=.002; L.new(no.outputs['Fac'],bu.inputs['Height']); L.new(bu.outputs[0],N['Principled BSDF'].inputs['Normal']) # arenado del aluminio
+LW,LD=1.31,1.83; Z0=.042 # la base flota sobre cuatro patas de goma
+base=caja('base',-LW,LW,-LD,-.045,Z0,ZB,alu,.0,esq=.115); m=base.modifiers.new('filo','BEVEL'); m.width=.012; m.segments=4; m.limit_method='ANGLE'; m.angle_limit=1
+caja('fondo',-LW+.05,LW-.05,-LD+.05,-.09,Z0-.02,Z0+.002,goma,.008,esq=.09)
+for sx in(-1,1):
+    for y in(-LD+.2,-.25): caja('pata',sx*(LW-.22)-.07,sx*(LW-.22)+.07,y-.03,y+.03,0,Z0,goma,.01,esq=.025)
+KX,KY0,KY1=1.02,-.17,-1.0 # teclado
+caja('pozo',-KX-.012,KX+.012,KY1-.012,KY0+.012,ZB-.004,ZB+.0008,negro,0,esq=.035)
+caja('surco',-.5,.5,-1.745,-1.09,ZB-.004,ZB+.0008,negro,0,esq=.045); caja('panel',-.494,.494,-1.739,-1.096,ZB-.004,ZB+.0018,alu2,.001,esq=.042)
+caja('muesca',-.17,.17,-LD-.004,-LD+.02,ZB-.016,ZB+.003,negro,.004,esq=.0) # donde se apoya el dedo para abrirla
+# parlantes: puntitos a los costados del teclado
+par=material('parlante',(.03,.03,.03),.8)
+import bmesh; bm=bmesh.new()
+for sx in(-1,1):
+    for i in range(7):
+        for j in range(38):
+            x=sx*(KX+.085+i*.022); y=KY0-.012-j*.022; bmesh.ops.create_circle(bm,cap_ends=True,radius=.0066,segments=8,matrix=Matrix.Translation((x,y,ZB+.0012)))
+me=bpy.data.meshes.new('parl'); bm.to_mesh(me); bm.free(); me.materials.append(par); liga(bpy.data.objects.new('parl',me))
+le=material('letras',(.8,.78,.74),.6); t=le.node_tree; x=t.nodes.new('ShaderNodeTexImage'); x.image=img('letras'); t.links.new(x.outputs[1],t.nodes['Principled BSDF'].inputs['Alpha']); b=t.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value=(.8,.78,.74,1); b.inputs['Emission Strength'].default_value=.25; le.surface_render_method='BLENDED'
+teclas=[]; filas=json.load(open('tex/teclas.json')); an=2*KX/14.5; alto=(KY0-KY1)/5.6; n=0; y=KY0
+for f,anchos in enumerate(filas):
+    h=alto*(.6 if f==0 else 1); x=-KX
+    for w in anchos:
+        k=caja('t',-w*an/2+.0085,w*an/2-.0085,-h/2+.0085,h/2-.0085,-.02,.011,tecla,.004,seg=2,esq=.016); k.location=(x+w*an/2,y-h/2,ZB); x+=w*an; teclas.append(k)
+        q=.5*h*.94; r_=q*1.25; me=bpy.data.meshes.new('l'); me.from_pydata([(-r_,-q,.0116),(r_,-q,.0116),(r_,q,.0116),(-r_,q,.0116)],[],[(0,1,2,3)]); u=me.uv_layers.new(); cx,cy=n%10/10,1-(n//10+1)*144/1300
+        for i,(a,b_) in enumerate([(0,0),(1,0),(1,1),(0,1)]): u.data[i].uv=(cx+a*.1,cy+b_*144/1300)
+        me.materials.append(le); liga(bpy.data.objects.new('l',me),k); n+=1
+    y-=h
+# tapa: aluminio, vidrio negro de borde a borde, junta de goma y cámara
+tapa=caja('tapa',-LW,LW,.035,LD,-.04,0,alu,0,tapa_sup,esq=.115); m=tapa.modifiers.new('filo','BEVEL'); m.width=.011; m.segments=4; m.limit_method='ANGLE'; m.angle_limit=1
+caja('junta',-LW+.012,LW-.012,.047,LD-.012,-.004,.0035,goma,.001,tapa_sup,esq=.104); vid=material('vidrio',(.004,.004,.005),.1); caja('marco',-LW+.02,LW-.02,.055,LD-.02,-.004,.0045,vid,.0,tapa_sup,esq=.097)
+bpy.ops.mesh.primitive_circle_add(vertices=20,radius=.011,fill_type='NGON',location=(0,LD-.045,.0052)); o=bpy.context.object; o.data.materials.append(material('camara',(.02,.03,.06),.08)); o.parent=tapa_sup
+pant=material('pantalla',(0,0,0),.22); t=pant.node_tree; x=t.nodes.new('ShaderNodeTexImage'); x.image=img('ui'); b=t.nodes['Principled BSDF']; b.inputs['Specular IOR Level'].default_value=.25; t.links.new(x.outputs[0],b.inputs['Emission Color']); brillo=b.inputs['Emission Strength']
+me=bpy.data.meshes.new('pant'); a,b_,c,d=-LW+.055,LW-.055,.135,LD-.07; me.from_pydata([(a,c,.0056),(b_,c,.0056),(b_,d,.0056),(a,d,.0056)],[],[(0,1,2,3)]); u=me.uv_layers.new(); [setattr(u.data[i],'uv',q) for i,q in enumerate([(0,0),(1,0),(1,1),(0,1)])]; me.materials.append(pant); liga(bpy.data.objects.new('pant',me),tapa_sup); print('pantalla',(b_-a)/(d-c))
+bpy.ops.mesh.primitive_cylinder_add(vertices=40,radius=.034,depth=2.1,location=(0,-.005,ZB-.03),rotation=(0,math.pi/2,0)); o=bpy.context.object; o.data.materials.append(goma); [setattr(p,'use_smooth',True) for p in o.data.polygons]
+for sx in(-1,1):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=40,radius=.036,depth=.05,location=(sx*1.075,-.005,ZB-.03),rotation=(0,math.pi/2,0)); o=bpy.context.object; o.data.materials.append(canto); [setattr(p,'use_smooth',True) for p in o.data.polygons]
 # ---------- mano, birome y manga
 raiz,mano,eje,radio=rig.crear(); rig.birome(raiz,eje,radio)
 piel=material('piel',(.6,.33,.21),.47,**{'Subsurface Weight':.18,'Subsurface Radius':(.12,.045,.02),'Subsurface Scale':.6,'Specular IOR Level':.4}); t=piel.node_tree; N=t.nodes; L=t.links; b=N['Principled BSDF']; tc=N.new('ShaderNodeTexCoord')
@@ -168,29 +192,31 @@ ini=fin-dr*.62; tubo('puno',ini,.34,.41,.42,tela,0); tubo('manga',ini+dr*.26,6,.
 # ---------- piso naranja, luz y cámara
 bpy.ops.mesh.primitive_plane_add(size=200); piso=bpy.context.object; mp=material('piso',(.5,.5,.5),1); mp.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=0; piso.data.materials.append(mp)
 sol=bpy.data.objects.new('sol',bpy.data.lights.new('sol','SUN')); sol.data.energy=2.6; sol.data.angle=math.radians(9); sol.data.color=(1,.95,.88); sol.rotation_euler=(Vector((-.62,.55,1))).to_track_quat('Z','Y').to_euler(); liga(sol)
-w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; t=w.node_tree; N=t.nodes; L=t.links; tc=N.new('ShaderNodeTexCoord'); g=N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'],g.inputs[0]); r=N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.0; r.color_ramp.elements[0].color=(.75,.3,.18,1); r.color_ramp.elements[1].position=.9; r.color_ramp.elements[1].color=(1,1,1,1); e=r.color_ramp.elements.new(.3); e.color=(.5,.48,.47,1); L.new(g.outputs[2],r.inputs[0]); L.new(r.outputs[0],N['Background'].inputs[0]); N['Background'].inputs[1].default_value=.75
+w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; t=w.node_tree; N=t.nodes; L=t.links; tc=N.new('ShaderNodeTexCoord'); g=N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'],g.inputs[0]); r=N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.0; r.color_ramp.elements[0].color=(.75,.3,.18,1); r.color_ramp.elements[1].position=.9; r.color_ramp.elements[1].color=(1,1,1,1); e=r.color_ramp.elements.new(.3); e.color=(.5,.48,.47,1); L.new(g.outputs[2],r.inputs[0]); # una ventana al fondo: es lo que barre el aluminio con luz
+vd=N.new('ShaderNodeVectorMath'); vd.operation='DOT_PRODUCT'; L.new(tc.outputs['Generated'],vd.inputs[0]); vd.inputs[1].default_value=Vector((-.12,.88,.46)).normalized(); rv=N.new('ShaderNodeValToRGB'); rv.color_ramp.interpolation='EASE'; rv.color_ramp.elements[0].position=.9; rv.color_ramp.elements[0].color=(0,0,0,1); rv.color_ramp.elements[1].position=1; rv.color_ramp.elements[1].color=(.95,.9,.84,1); L.new(vd.outputs['Value'],rv.inputs[0])
+mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='ADD'; mx.inputs[0].default_value=1; L.new(r.outputs[0],mx.inputs[6]); L.new(rv.outputs[0],mx.inputs[7]); L.new(mx.outputs[2],N['Background'].inputs[0]); N['Background'].inputs[1].default_value=.75
 cam=liga(bpy.data.objects.new('cam',bpy.data.cameras.new('cam'))); S.camera=cam; cam.data.lens=70
 S.render.engine='BLENDER_EEVEE_NEXT'; S.view_settings.view_transform='Standard'; S.render.image_settings.file_format='PNG'
-S.eevee.taa_render_samples=int(os.environ.get('M','24')); S.eevee.use_raytracing=False; S.eevee.shadow_ray_count=1; S.eevee.shadow_step_count=8; S.eevee.use_shadow_jitter_viewport=False
+S.eevee.taa_render_samples=int(os.environ.get('M','24')); S.eevee.use_raytracing=os.environ.get('RT')=='1'; S.eevee.shadow_ray_count=1; S.eevee.shadow_step_count=8; S.eevee.use_shadow_jitter_viewport=False
 S.render.resolution_x=S.render.resolution_y=int(os.environ.get('R','960'))
 NARANJA=[((c/255+.055)/1.055)**2.4 for c in (255,85,51)]
 def ss(a,b,t): f=min(1,max(0,(t-a)/(b-a))); return f*f*f*(f*(6*f-15)+10)
-OLA0=FIN+.55; DUR=OLA0+4.0
+OLA0=FIN+.42; DUR=OLA0+3.6
 def estado(t):
     tinta_t[0].default_value=min(t,FIN+.1) if t<FIN else 99
     if t<=0: tinta_t[0].default_value=.001
-    p=birome_en(t); s=ss(FIN+.05,FIN+1.15,t); base_=birome_en(0)
+    p=birome_en(t); s=ss(FIN+.03,FIN+.9,t); base_=birome_en(0)
     giro=math.radians(27+4*(p.x-base_.x)/.8*0+3*math.sin(t*1.7)*(1-s)); raiz.location=(p.x*1.0,p.y,p.z)
     raiz.location+=Vector((3.6*s,-4.2*s,1.1*math.sin(math.pi*min(1,s*1.2))*.6+.2*s)); raiz.rotation_euler=(-.12*s,0,giro)
-    bpy.data.objects['hojaInf'].data.shape_keys.key_blocks['plana'].value=1-ss(FIN+.25,FIN+.8,t)
+    bpy.data.objects['hojaInf'].data.shape_keys.key_blocks['plana'].value=1-ss(FIN+.2,FIN+.62,t)
     for o in [raiz]+list(raiz.children): o.hide_render=s>=.999
     w_=-.25+2.5*ss(OLA0,OLA0+2.0,t)*1.0
     for x in olas: x.default_value=w_
     tapa_sup.rotation_euler=(math.radians(72)*(ss(OLA0+.55,OLA0+2.5,t)+.02*math.sin(math.pi*ss(OLA0+2.3,OLA0+2.9,t))),0,0)
-    for k in teclas: k.location.z=ZB-.03+.03*ss(-.02,.35,w_-(1+k.location.y/AL)-.05)
+    for k in teclas: k.location.z=ZB-.03+.0305*ss(-.02,.35,w_-(1+k.location.y/AL)-.05)
     brillo.default_value=ss(OLA0+1.0,OLA0+2.2,t)*1.0
-    c=ss(OLA0+.1,OLA0+2.9,t); el=math.radians(56+(24-56)*c); az=math.radians(-9-9*c-1.5*ss(OLA0+2.6,DUR,t)); d=9.2+(8.35-9.2)*c-.25*ss(0,FIN,t)
-    m=Vector((.16,-.3,.1)).lerp(Vector((.02,-.42,.74)),c); cam.location=m+d*Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el))); cam.rotation_euler=(m-cam.location).to_track_quat('-Z','Y').to_euler()
+    c=ss(OLA0+.1,OLA0+2.9,t); el=math.radians(56+(24-56)*c); az=math.radians(-9-5*c-1.5*ss(OLA0+2.6,DUR,t)); d=9.2+(7.85-9.2)*c-.25*ss(0,FIN,t)
+    m=Vector((.16,-.3,.1)).lerp(Vector((.0,-.36,.74)),c); cam.location=m+d*Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el))); cam.rotation_euler=(m-cam.location).to_track_quat('-Z','Y').to_euler()
 def render(t,f): estado(t); S.render.filepath=os.path.abspath(f); bpy.ops.render.render(write_still=True)
 def calibra():
     fuera=[o for o in S.objects if o.type=='MESH' and o!=piso]; est=[o.hide_render for o in fuera]

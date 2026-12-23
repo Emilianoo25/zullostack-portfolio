@@ -1,0 +1,92 @@
+---
+// Cierre del inicio: elegís qué le falta a tu negocio y el local cambia. Funciona sin JavaScript (radios y :has).
+import Copiar from './Copiar.astro';
+import { etapas } from '../data/etapas';
+import { contacto, escribir } from '../data/sitio';
+interface Props { mail: string }
+const { mail } = Astro.props;
+---
+<section class="local" id="contacto" aria-labelledby="t-contacto">
+  <div class="local__caja">
+    <h2 class="local__titulo" id="t-contacto">¿Qué le falta a tu negocio?</h2>
+
+    <div class="local__fotos">
+      {etapas.map((e) => <img class={`foto-${e.n}`} src={`/local/${e.n}.webp`} width="1300" height="858" alt={e.alt} loading="lazy" decoding="async" />)}
+    </div>
+
+    <fieldset class="local__opciones">
+      <legend class="oculto">Elegí lo que más te complica hoy</legend>
+      {etapas.map((e) => <label><input type="radio" name="falta" id={`falta-${e.n}`} checked={e.n === 2} /><span>{e.dolor}</span></label>)}
+    </fieldset>
+
+    <div class="local__respuestas" aria-live="polite">
+      {etapas.map((e) => (
+        <div class={`respuesta-${e.n}`}>
+          <p>{e.respuesta}</p>
+          <a class="boton" href={escribir(e.mensaje)} target="_blank" rel="noopener noreferrer">Contame tu caso</a>
+        </div>
+      ))}
+      <p class="local__precio">El presupuesto es sin compromiso y podés arrancar por una sola parte.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="calle">
+  <div class="columna calle__caja">
+    <p class="calle__marca">ZulloStack, Buenos Aires</p>
+    <a class="calle__tel" href={contacto.whatsapp} target="_blank" rel="noopener noreferrer"><span class="oculto">WhatsApp </span>{contacto.telefono}</a>
+    <ul>
+      <li><a href={mail}>Mandame un mail</a></li>
+      <li><Copiar valor={contacto.email} texto="Copiá el mail" /></li>
+      <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
+      <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="/perfil">Cómo hago crecer un negocio</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style define:vars={{ c1: etapas[0].cielo, c2: etapas[1].cielo, c3: etapas[2].cielo, c4: etapas[3].cielo }}>
+  .local { overflow: clip; --tx: #160805; --inv: #f4efe4; background: var(--c2); color: var(--tx); color-scheme: light; transition: background-color .6s, color .4s; }
+  .local:has(#falta-1:checked) { background: var(--c1); }
+  .local:has(#falta-3:checked) { background: var(--c3); }
+  .local:has(#falta-4:checked) { --tx: #f4efe4; --inv: #160805; background: var(--c4); color-scheme: dark; }
+  .local__caja { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: var(--ancho); margin-inline: auto; padding: 72px var(--margen) 44px; }
+  .local__titulo { font: 800 clamp(44px, 12.4vw, 132px)/.9 var(--f); font-stretch: 120%; letter-spacing: -.045em; text-wrap: balance; }
+
+  .local__fotos { display: grid; margin-inline: calc(var(--margen) * -1); }
+  .local__fotos img { grid-area: 1 / 1; width: 100%; opacity: 0; transition: opacity .5s; mask: linear-gradient(to right, transparent, #000 6%, #000 96%, transparent), linear-gradient(#000 94%, transparent); mask-composite: intersect; }
+  .local:has(#falta-1:checked) .foto-1, .local:has(#falta-2:checked) .foto-2, .local:has(#falta-3:checked) .foto-3, .local:has(#falta-4:checked) .foto-4 { opacity: 1; }
+
+  .local__opciones { display: grid; margin: 0; padding: 0; border: 0; border-top: 2px solid var(--tx); min-width: 0; }
+  .local__opciones label { position: relative; display: flex; align-items: center; min-height: 58px; border-bottom: 2px solid var(--tx); font: 800 clamp(20px, 5.6vw, 30px)/1.05 var(--f); font-stretch: 114%; letter-spacing: -.03em; cursor: pointer; }
+  .local__opciones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .local__opciones span { flex: 1; display: flex; align-items: center; align-self: stretch; padding: 8px 0; transition: padding .35s var(--salida), background-color .25s, color .25s; }
+  .local__opciones label:hover span { padding-left: 10px; }
+  .local__opciones input:checked + span { padding-left: 16px; background: var(--tx); color: var(--inv); }
+  .local__opciones input:focus-visible + span { outline: 3px solid var(--tx); outline-offset: 4px; }
+
+  .local__respuestas { min-height: 200px; }
+  .local__respuestas > div { display: none; justify-items: start; gap: 18px; }
+  .local:has(#falta-1:checked) .respuesta-1, .local:has(#falta-2:checked) .respuesta-2, .local:has(#falta-3:checked) .respuesta-3, .local:has(#falta-4:checked) .respuesta-4 { display: grid; }
+  .local__respuestas p { max-width: 40ch; font-size: 20px; line-height: 1.35; }
+  .local__respuestas .boton { min-height: 56px; padding-inline: 26px; background: var(--tx); color: var(--inv); font-size: 18px; }
+  .local__respuestas .local__precio { margin-top: 16px; font-size: 16px; }
+  .local :focus-visible { outline-color: var(--tx); }
+
+  /* La vereda termina y la página también: cordón y asfalto */
+  .calle { border-top: 12px solid #d8d2c4; background: #2f2e30; color: #f4efe4; }
+  .calle__caja { display: grid; gap: 14px; padding-block: 34px 48px; }
+  .calle__marca { font-weight: 650; }
+  .calle__tel { justify-self: start; font: 800 clamp(36px, 11.6vw, 146px)/1 var(--f); font-stretch: 118%; letter-spacing: -.05em; text-decoration: none; white-space: nowrap; }
+  .calle__tel:hover { text-decoration: underline; text-decoration-thickness: .06em; }
+  .calle ul { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; }
+  .calle li > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: rgb(244 239 228 / .45); }
+
+  @media (min-width: 900px) {
+    .local__caja { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-rows: auto auto 1fr; gap: 26px 40px; padding: 88px var(--margen) 56px; }
+    .local__titulo { grid-column: 1 / -1; }
+    .local__fotos { grid-area: 2 / 2 / 4 / 3; align-self: end; margin: -90px -9vw 0 -30px; }
+    .local__opciones { grid-area: 2 / 1; }
+    .local__respuestas { grid-area: 3 / 1; min-height: 230px; }
+  }
+</style>

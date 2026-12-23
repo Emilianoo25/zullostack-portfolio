@@ -5,7 +5,8 @@ import Portada from '../components/Portada.astro';
 import Crecer from '../components/Crecer.astro';
 import Casos from '../components/Casos.astro';
 import Estado from '../components/Estado.astro';
-import Copiar from '../components/Copiar.astro';
+import Afiches from '../components/Afiches.astro';
+import Local from '../components/Local.astro';
 import { contacto, escribir } from '../data/sitio';
 import { paneles, sistemas, crecimiento } from '../data/servicios';
 
@@ -14,14 +15,6 @@ const INDICE = [
   { id: 'paneles', texto: 'Panel' },
   { id: 'sistemas', texto: 'Sistema' },
   { id: 'crecimiento', texto: 'Crecimiento' },
-];
-
-// Cada combo es el anterior con una parte más encima.
-const COMBOS = [
-  { titulo: 'Tu web', texto: 'Para que te encuentren y te pidan desde el celular.' },
-  { titulo: 'Web y panel', texto: 'Además manejás pedidos, precios y stock vos solo.' },
-  { titulo: 'Web, panel y sistema', texto: 'Para negocios con mucho movimiento que quieren todo ordenado.' },
-  { titulo: 'Todo, y a crecer', texto: 'Con el negocio en orden, salimos a buscar clientes todos los meses.' },
 ];
 
 const mail = `mailto:${contacto.email}?subject=${encodeURIComponent('Consulta desde la web de ZulloStack')}`;
@@ -118,59 +111,10 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
 
     <Casos />
 
-    <div class="tono-papel">
-    <section class="dudas columna" aria-labelledby="t-dudas">
-      <h2 class="titulo" id="t-dudas">Lo que me preguntan siempre.</h2>
-      <dl class="dudas__lista">
-        <div><dt>No sé nada de computadoras.</dt><dd>No hace falta. Te lo dejo andando, te enseño a usarlo desde tu celular y si te trabás me escribís.</dd></div>
-        <div><dt>¿Tengo que comprar todo junto?</dt><dd>No. Arrancás por lo que más te complica hoy y sumás el resto cuando tu negocio lo pida.</dd></div>
-        <div><dt>¿Y si algo deja de andar?</dt><dd>Cada 3 días un control automático revisa las webs que cuido. Si encuentra una falla, la arreglo. Si la ves vos primero, me escribís.</dd></div>
-        <div><dt>¿Cuántos seguidores me vas a traer?</dt><dd>No te prometo un número, y desconfiá del que te lo prometa. Lo que miramos cada mes es cuánta gente te escribió, cuánta compró y cuánta volvió.</dd></div>
-        <div><dt>Me da vergüenza salir en los videos.</dt><dd>No hace falta que salgas. Tus manos trabajando, el producto y el antes y después también venden.</dd></div>
-        <div><dt>¿Ya hiciste crecer otros negocios?</dt><dd>Los sistemas y las webs ya están andando: los podés abrir en Trabajos. El plan de crecimiento es nuevo y lo arranco con pocos negocios, para seguirlos de cerca.</dd></div>
-        <div><dt>¿Con quién hablo?</dt><dd>Siempre conmigo, por WhatsApp. El que arma tu sistema es el mismo que mira tus ventas.</dd></div>
-      </dl>
-    </section>
-
-    <section class="combos columna" id="combos" aria-labelledby="t-combos">
-      <h2 class="titulo" id="t-combos">Se arma a tu medida.</h2>
-      <p class="combos__intro">Elegís una parte o varias juntas. Cada combo se puede ampliar después.</p>
-      <ol class="combos__lista">
-        {COMBOS.map((c, i) => (
-          <li>
-            <div class="combos__pila" aria-hidden="true">{INDICE.slice(0, i + 1).map((p) => <span>{p.texto}</span>)}</div>
-            <strong>{c.titulo}</strong>
-            <p>{c.texto}</p>
-          </li>
-        ))}
-      </ol>
-      <p class="combos__nota">El precio depende de tu negocio. Escribime y te paso el presupuesto.</p>
-    </section>
-
-    </div>
-
-    <div class="tono-fuerte">
-    <section class="contacto columna" id="contacto" aria-labelledby="t-contacto">
-      <h2 class="contacto__titulo" id="t-contacto">¿Qué le falta a tu negocio?</h2>
-      <p class="contacto__texto">Contame qué vendés y cómo atendés hoy. Te digo por dónde arrancar y cuánto sale, sin compromiso.</p>
-      <div class="contacto__botones">
-        <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Escribime por WhatsApp</a>
-        <a class="boton boton--linea" href={mail}>Mandame un mail</a>
-        <Copiar valor={contacto.email} texto="Copiá el mail" />
-      </div>
-      <p class="contacto__tel">O agendame: <a href={pedir} target="_blank" rel="noopener noreferrer">{contacto.telefono}</a></p>
-      <ul class="redes">
-        <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
-        <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="/perfil">Cómo trabajo, para imprimir</a></li>
-      </ul>
-    </section>
-    </div>
+    <Afiches />
   </main>
 
-  <footer class="pie columna">
-    <p>ZulloStack, Buenos Aires.</p>
-  </footer>
+  <Local mail={mail} />
 </Base>
 
 <script>
@@ -191,21 +135,6 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
 </script>
 
 <style>
-  .combos { display: grid; gap: 14px; padding-block: 24px 72px; }
-  .combos__intro, .combos__nota { max-width: 50ch; font-size: 17px; line-height: 1.45; color: var(--texto-2); }
-  .combos__nota { color: var(--texto); font-weight: 600; }
-  .combos__lista { display: grid; gap: 34px 14px; margin-top: 18px; }
-  .combos__lista li { display: grid; gap: 6px; align-content: end; }
-  .combos__lista strong { font: 800 20px/1.15 var(--f); font-stretch: 112%; }
-  .combos__lista p { font-size: 16px; line-height: 1.4; color: var(--texto-2); }
-  .combos__pila { display: flex; flex-direction: column-reverse; margin-bottom: 8px; }
-  .combos__pila span { display: flex; align-items: center; height: 54px; padding: 0 16px; font: 800 20px/1 var(--f); font-stretch: 116%; letter-spacing: -.02em; }
-  .combos__pila span:nth-child(1) { background: var(--tinta); color: var(--papel); }
-  .combos__pila span:nth-child(2) { background: #ff5533; color: #160805; }
-  .combos__pila span:nth-child(3) { background: #cfc2a8; color: var(--tinta); }
-  .combos__pila span:nth-child(4) { background: #1c6b3d; color: #fff; }
-  @media (min-width: 720px) { .combos__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; } .combos__lista li { grid-row: span 3; grid-template-rows: subgrid; } .combos__pila { justify-content: start; align-self: end; } .combos__pila span { height: 84px; } }
-
   /* Web, panel, sistema y crecimiento */
   .indice { position: sticky; top: var(--alto-tope); z-index: 5; background: var(--fondo); border-block: 1px solid var(--linea); }
   .indice__lista { position: relative; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 10px; }
@@ -227,8 +156,8 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
     height: calc(var(--n) * 4px - 3px);
     background: repeating-linear-gradient(to bottom, var(--linea-2) 0 1px, transparent 1px 4px);
   }
-  .capa__n { grid-row: span 2; font: 800 24px/1.5 var(--f); font-stretch: 125%; letter-spacing: -.03em; color: var(--acento); font-variant-numeric: tabular-nums; }
-  .capa__titulo { font: 800 clamp(42px, 11vw, 112px)/.93 var(--f); font-stretch: 120%; letter-spacing: -.045em; text-wrap: balance; }
+  .capa__n { grid-row: span 2; font: 800 24px/1.5 var(--f); font-stretch: 125%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .capa__titulo { font: 800 clamp(34px, 11vw, 112px)/.93 var(--f); font-stretch: 120%; letter-spacing: -.045em; text-wrap: balance; }
   .capa__bajada { margin-top: 12px; font-size: 17px; line-height: 1.4; color: var(--texto-2); max-width: 60ch; }
 
 
@@ -236,24 +165,12 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
   .panel { display: grid; gap: 30px; }
   .funciones { display: grid; border-top: 1px solid var(--linea); counter-reset: funcion; }
   .funciones li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 8px; padding: 16px 0; border-bottom: 1px solid var(--linea); counter-increment: funcion; }
-  .funciones li::before { content: counter(funcion, decimal-leading-zero); grid-row: span 2; padding-top: 3px; font: 800 14px/1.3 var(--f); color: var(--acento); font-variant-numeric: tabular-nums; }
+  .funciones li::before { content: counter(funcion, decimal-leading-zero); grid-row: span 2; padding-top: 3px; font: 800 14px/1.3 var(--f); font-variant-numeric: tabular-nums; }
   .funciones h3 { font: 700 19px/1.2 var(--f); font-stretch: 112%; letter-spacing: -.01em; }
   .funciones p { font-size: 15px; line-height: 1.45; color: var(--texto-2); }
   .panel__foto img { width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px var(--linea-2); }
   .panel__foto figcaption { margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--texto-2); }
   .panel__foto--ticket { max-width: 260px; }
-
-  /* Contacto */
-  .contacto { display: grid; gap: 20px; padding-top: 88px; padding-bottom: 64px; }
-  .contacto__titulo { max-width: 11ch; font: 800 clamp(46px, 13vw, 150px)/.9 var(--f); font-stretch: 120%; letter-spacing: -.04em; text-wrap: balance; }
-  .contacto__texto { max-width: 38ch; font-size: 19px; line-height: 1.4; color: var(--texto-2); }
-  .contacto__botones { display: flex; flex-wrap: wrap; gap: 10px; }
-  .contacto__tel { font-size: 17px; color: var(--texto-2); }
-  .contacto__tel a { font-weight: 700; color: var(--texto); white-space: nowrap; }
-  .redes { display: flex; flex-wrap: wrap; gap: 0 22px; }
-  .redes a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: var(--linea-2); }
-  .redes a:hover { text-decoration-color: var(--acento); }
-  .pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-block: 22px 40px; border-top: 1px solid var(--linea); font-size: 14px; color: var(--texto-2); }
 
   @media (min-width: 720px) {
     .capa__bajada { font-size: 21px; }
@@ -268,15 +185,6 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
   }
   .capas { padding-bottom: 88px; }
   .capas__intro { display: grid; gap: 10px; padding-top: 72px; padding-bottom: 28px; }
-  .dudas { display: grid; gap: 22px; padding-top: 96px; padding-bottom: 40px; }
-  .dudas__lista { display: grid; border-top: 1px solid var(--linea-2); }
-  .dudas__lista div { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--linea); }
-  .dudas__lista dt { font: 700 19px/1.25 var(--f); font-stretch: 112%; letter-spacing: -.01em; }
-  .dudas__lista dd { margin: 0; max-width: 58ch; font-size: 16px; line-height: 1.5; color: var(--texto-2); }
-  @media (min-width: 960px) {
-    .dudas { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: 48px; align-items: start; }
-    .dudas__lista div { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: 32px; }
-  }
   .ver-trabajos {
     position: relative; display: grid; gap: 8px; align-content: end; min-height: 190px; padding: 20px;
     border-radius: 14px 14px 4px 14px; background: var(--fuerte); color: #160805; text-decoration: none;

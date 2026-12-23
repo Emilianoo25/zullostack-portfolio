@@ -34,8 +34,9 @@ Para volver a sacar todas las fotos (por ejemplo, si cambió alguna web): `npm r
 | Los proyectos | `src/content/proyectos/*.md` |
 | Cómo se ve un proyecto | `src/components/Obra.astro` |
 | El video de la portada | `scripts/portada-3d` (Blender) y `public/portada` |
-| La portada, el índice y el contacto | `src/pages/index.astro` |
-| El perfil para imprimir en PDF | `src/pages/perfil.astro` y `src/data/proyectos.ts` |
+| La portada y el índice | `src/pages/index.astro` |
+| Las preguntas y el cierre con el local | `src/components/Afiches.astro`, `src/components/Local.astro` y `src/data/etapas.ts` |
+| El perfil comercial, que se imprime en PDF | `src/pages/perfil.astro`, `src/data/etapas.ts` y `src/data/proyectos.ts` |
 | Colores y letra | `src/styles/global.css` |
 
 El número de WhatsApp está en `contacto` dentro de `src/data/proyectos.ts` (link `wa.me` y el número para mostrar).
