@@ -1,14 +1,15 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { url } from './src/data/sitio.ts';
 
 export default defineConfig({
-  site: 'https://zullostack.vercel.app',
+  site: url,
   integrations: [sitemap()],
   // Las direcciones de la versión anterior siguen funcionando.
   redirects: {
     '/sobre-mi': '/perfil',
     '/contacto': '/#contacto',
-    '/casos': '/#trabajos',
-    '/casos/mateo-sanitarios': '/#trabajos',
+    '/casos': '/#casos',
+    '/casos/mateo-sanitarios': '/trabajos',
   },
 });

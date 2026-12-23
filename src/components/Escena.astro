@@ -2,22 +2,26 @@
 // "Un pedido de punta a punta": una escena fija mientras bajás. Una cámara sigue el scroll y se acerca a cada parte
 // (la web en el celular, el panel del local, la comanda y la caja, el agente de WhatsApp) y al final abre todo.
 // Los movimientos del panel salen del motor de la agencia: la comanda que cuelga del riel, el borde que late, el sello.
-// Sin JS se lee el relato corrido; con movimiento reducido la cámara salta sin animar.
-interface Props { pedir: string; afuera: Record<string, string> }
-const { pedir, afuera } = Astro.props;
-const carta = [
-  { nombre: 'Muzzarella', precio: '$ 9.800' },
-  { nombre: 'Fugazzeta', precio: '$ 11.600' },
-  { nombre: 'Napolitana', precio: '$ 11.200' },
-  { nombre: 'Empanadas x6', precio: '$ 9.000' },
-];
+// El movimiento está en src/scripts/escena.ts y los números en src/data/demo.ts.
+// Sin JS se lee el relato corrido. El dibujo va con aria-hidden; lo mismo, contado en texto, está en #escena-texto.
+import { carta, dia, pedidos, pesos, total } from '../data/demo';
+
+interface Props { pedir: string }
+const { pedir } = Astro.props;
 const PASOS = ['Web', 'Panel', 'Sistema', 'Agente', 'Todo'];
 const barras = [22, 30, 18, 46, 64, 88, 72, 54];
+const productos = Object.values(carta);
+const numero = (v: number) => v.toLocaleString('es-AR');
+const serie = (f: (d: (typeof dia)[number]) => number | string) => JSON.stringify(dia.map(f));
+const cuenta = JSON.stringify([
+  `Antes del pedido ${pedidos[0].n}`,
+  `${pesos(dia[0].vendido)} + ${pesos(total(0))} del ${pedidos[0].n}`,
+  `${pesos(dia[1].vendido)} + ${pesos(total(1))} del ${pedidos[1].n}`,
+]);
 ---
-<section class="escena" id="como" data-paso="0" aria-labelledby="t-escena">
+<section class="escena" id="como" data-paso="0" aria-labelledby="t-escena" aria-describedby="escena-texto">
   <div class="escena__fija">
     <div class="taller" aria-hidden="true">
-      <div class="luz"></div>
       <div class="mundo">
         <div class="plano"></div>
 
@@ -36,14 +40,14 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
               <div class="principal">
                 <div class="cabeza pz" style="--d:3">
                   <p class="cabeza__t">Pedidos</p>
-                  <p class="kpi"><small>Pedidos hoy</small><b><span class="k0">23</span><span class="k1">24</span><span class="k2">25</span></b></p>
-                  <p class="kpi"><small>Vendido</small><b data-vendido>$ 184.300</b></p>
+                  <p class="kpi"><small>Pedidos hoy</small><b data-serie={serie((d) => d.pedidos)} data-desde="2" data-demora="1000">{dia[0].pedidos}</b></p>
+                  <p class="kpi"><small>Vendido</small><b data-serie={serie((d) => d.vendido)} data-desde="3" data-plata>{pesos(dia[0].vendido)}</b></p>
                 </div>
                 <p class="aviso"><i></i><span class="aviso__a">Pedido nuevo #0127, por la web</span><span class="aviso__b">Pedido nuevo #0128, lo tomó el agente</span></p>
                 <div class="riel pz" style="--d:4">
                   <article class="comanda c128">
                     <p class="comanda__n">#0128<small>21:09</small></p>
-                    <p>1 Muzza grande</p><p>Belgrano 1250</p>
+                    <p>1 Muzzarella</p><p>Belgrano 1250</p>
                     <em class="tag tag--wa">Agente</em>
                   </article>
                   <article class="comanda c127">
@@ -59,9 +63,9 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
                 </div>
                 <div class="stock pz" style="--d:5">
                   <p class="stock__t">Carta y stock</p>
-                  <p><span>Muzzarella</span><b>$ 9.800</b><em>18</em></p>
-                  <p class="stock__poco"><span>Fugazzeta</span><b>$ 11.600</b><em><span class="s0">5</span><span class="s1">4</span></em><strong>Queda poco</strong></p>
-                  <p><span>Napolitana</span><b>$ 11.200</b><em>11</em></p>
+                  <p><span>{carta.muzza.nombre}</span><b>{pesos(carta.muzza.precio)}</b><em data-serie={serie((d) => d.stock('muzza'))} data-desde="2" data-demora="1400">{dia[0].stock('muzza')}</em></p>
+                  <p class="stock__poco"><span>{carta.fuga.nombre}</span><b>{pesos(carta.fuga.precio)}</b><em data-serie={serie((d) => d.stock('fuga'))} data-desde="2" data-demora="1400">{dia[0].stock('fuga')}</em><strong>Queda poco</strong></p>
+                  <p><span>{carta.napo.nombre}</span><b>{pesos(carta.napo.precio)}</b><em>{carta.napo.stock}</em></p>
                 </div>
               </div>
               <span class="dedo dedo--panel"></span>
@@ -75,17 +79,16 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
           <div class="ticket">
             <p class="ticket__t">COMANDA #0127</p>
             <p><span>21:04</span><span>RETIRA</span></p>
-            <p><span>1 Muzzarella</span><span>9.800</span></p>
-            <p><span>1 Fugazzeta</span><span>11.600</span></p>
-            <p class="ticket__total"><span>TOTAL</span><span>$ 21.400</span></p>
+            {pedidos[0].items.map((i) => <p><span>1 {carta[i].nombre}</span><span>{numero(carta[i].precio)}</span></p>)}
+            <p class="ticket__total"><span>TOTAL</span><span>{pesos(total(0))}</span></p>
             <p class="ticket__pago">Pagado con Mercado Pago</p>
           </div>
         </div>
         <div class="cierre pz" style="--d:7">
           <p class="cierre__t">Cierre de hoy<small>sábado</small></p>
-          <p class="cierre__grande"><small>Vendido</small><b data-cierre>$ 184.300</b></p>
+          <p class="cierre__grande"><small>Vendido</small><b data-serie={serie((d) => d.vendido)} data-desde="3" data-plata>{pesos(dia[0].vendido)}</b><small class="cierre__cuenta" data-serie={cuenta} data-desde="3" data-demora="700">{JSON.parse(cuenta)[0]}</small></p>
           <div class="cierre__filas">
-            <p><small>Ganancia</small><b>$ 84.300</b></p>
+            <p><small>Ganancia</small><b data-serie={serie((d) => d.ganancia)} data-desde="3" data-plata>{pesos(dia[0].ganancia)}</b></p>
             <p><small>Te deben</small><b class="rojo">$ 12.000</b></p>
           </div>
           <div class="barras">{barras.map((h, i) => <i style={`--h:${h}%;--i:${i}`}></i>)}</div>
@@ -100,24 +103,24 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
               <div class="web__portada pz" style="--d:9"><strong>Pedí sin llamar</strong><span>Delivery y retiro</span></div>
               <p class="web__cats pz" style="--d:10"><span class="on">Pizzas</span><span>Empanadas</span><span>Bebidas</span></p>
               <ul class="web__carta">
-                {carta.map((c, i) => (
+                {productos.map((c, i) => (
                   <li class:list={['pz', { elegido: i === 1 }]} style={`--d:${11 + i}`}>
                     <span class={`foto foto--${i + 1}`}></span>
                     <span class="web__nombre">{c.nombre}</span>
-                    <b>{c.precio}</b>
+                    <b>{pesos(c.precio)}</b>
                     <span class="mas">+</span>
                   </li>
                 ))}
               </ul>
-              <p class="web__pie"><span class="web__cant">2</span><span>Hacé tu pedido</span><b>$ 21.400</b></p>
+              <p class="web__pie"><span class="web__cant">2</span><span>Hacé tu pedido</span><b>{pesos(total(0))}</b></p>
               <div class="web__listo"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><strong>¡Pedido enviado!</strong><span>El #0127 ya está en el local</span></div>
               <span class="dedo dedo--cel"></span>
             </div>
             <div class="wa">
               <p class="wa__cabeza"><b>TN</b><span>Tu negocio<small>en línea</small></span></p>
               <ol class="wa__chat">
-                <li class="wa__cli" style="--t:.5s">Hola! Una muzza grande para las 21:30</li>
-                <li class="wa__bot" style="--t:1.6s">¡Hola! Te anoto 1 muzzarella grande, $ 16.000. ¿Retirás o te la llevamos?</li>
+                <li class="wa__cli" style="--t:.5s">Hola! Una muzza para las 21:30</li>
+                <li class="wa__bot" style="--t:1.6s">¡Hola! Te anoto 1 muzzarella, {pesos(total(1))}. ¿Retirás o te la llevamos?</li>
                 <li class="wa__cli wa__audio" style="--t:2.3s"><i></i><span><span></span></span>0:04</li>
                 <li class="wa__bot" style="--t:3.7s">Listo: Belgrano 1250, a las 21:30. Ya está en el local.</li>
               </ol>
@@ -134,10 +137,10 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
       <div class="relato__paso on" data-n="0">
         <p class="relato__ante">ZulloStack</p>
         <h1 class="relato__titulo" id="t-escena"><span>Que tu negocio venda más y te dé menos laburo.</span></h1>
-        <p class="relato__texto">Te armo la web, el panel, el sistema y el agente de WhatsApp. Bajá y mirá un pedido de punta a punta.</p>
+        <p class="relato__texto">Webs, paneles y sistemas a medida, con agentes de IA que los atienden y los cuidan. Bajá y seguí un pedido de punta a punta.</p>
         <div class="relato__botones">
-          <a class="boton" href={pedir} {...afuera}>Pedí tu presupuesto</a>
-          <a class="boton boton--linea" href="/trabajos">Ver lo que ya hice</a>
+          <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Contame tu caso</a>
+          <a class="boton boton--linea" href="/trabajos">Ver trabajos</a>
         </div>
       </div>
       <div class="relato__paso" data-n="1">
@@ -153,7 +156,7 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
       <div class="relato__paso" data-n="3">
         <p class="relato__n">03 Tu sistema</p>
         <h2 class="relato__titulo"><span>La caja se hace sola.</span></h2>
-        <p class="relato__texto">Sale la comanda impresa, se suma la venta y a la noche ves cuánto vendiste, cuánto ganaste y quién te debe. Sin cuaderno.</p>
+        <p class="relato__texto">Sale la comanda impresa, se suma la venta y a la noche ves cuánto vendiste, cuánto ganaste y quién te debe. La cuenta la hace el código, no la IA.</p>
       </div>
       <div class="relato__paso" data-n="4">
         <p class="relato__n">04 Un agente</p>
@@ -162,13 +165,20 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
       </div>
       <div class="relato__paso" data-n="5">
         <p class="relato__n">Todo junto</p>
-        <h2 class="relato__titulo"><span>Vos atendés. Lo demás anda solo.</span></h2>
-        <p class="relato__texto">Arrancás por lo que más te complica hoy y sumás el resto cuando quieras. Lo armo yo y te lo dejo andando.</p>
+        <h2 class="relato__titulo"><span>Vos atendés. Lo demás va solo.</span></h2>
+        <p class="relato__texto">Arrancás por lo que más te complica hoy y sumás el resto cuando quieras. ¿Y quién cuida que siga andando? Seguí bajando.</p>
         <div class="relato__botones">
-          <a class="boton" href={pedir} {...afuera}>Pedí tu presupuesto</a>
+          <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Pedí tu presupuesto</a>
         </div>
       </div>
     </div>
+
+    <ol class="oculto" id="escena-texto">
+      <li>En la web, un cliente pide una muzzarella y una fugazzeta. Total: {pesos(total(0))}.</li>
+      <li>El pedido {pedidos[0].n} aparece en el panel del local. Lo aceptan, pasa a cocina y el stock baja solo.</li>
+      <li>La comandera imprime el ticket. Lo vendido pasa de {pesos(dia[0].vendido)} a {pesos(dia[1].vendido)}: la diferencia son los {pesos(total(0))} de ese pedido.</li>
+      <li>Por WhatsApp, el agente toma el pedido {pedidos[1].n}: una muzzarella, {pesos(total(1))}. Entra al mismo panel y lo vendido queda en {pesos(dia[2].vendido)}.</li>
+    </ol>
 
     <ol class="progreso" aria-label="Pasos del recorrido">
       {PASOS.map((p, i) => <li><button type="button" data-ir={i + 1}><i></i>{p}</button></li>)}
@@ -177,98 +187,9 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
 </section>
 
 <script>
-  const esc = document.querySelector<HTMLElement>('.escena');
-  const vista = esc?.querySelector<HTMLElement>('.taller');
-  const mundo = esc?.querySelector<HTMLElement>('.mundo');
-  if (esc && vista && mundo) {
-    esc.classList.add('vivo');
-    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const N = 6;
-    const ESTIRA = 1.08; // el último paso queda quieto un rato antes de soltar la escena
-    // Qué encuadra la cámara en cada paso: [x, y, ancho, alto] dentro del dibujo de 1000 x 800.
-    const FOCOS = {
-      ancho: [[0, 30, 1000, 770], [722, 80, 290, 545], [6, 48, 726, 462], [16, 486, 720, 314], [330, 62, 670, 560], [0, 30, 1000, 770]],
-      angosto: [[0, 30, 1000, 770], [732, 86, 268, 528], [96, 104, 330, 300], [40, 526, 450, 274], [732, 86, 268, 528], [0, 30, 1000, 770]],
-    };
-    const relatos = [...esc.querySelectorAll<HTMLElement>('.relato__paso')];
-    let W = 0, H = 0, focos = FOCOS.ancho;
-    const cam = { x: 500, y: 415, s: 0 };
-    let meta = { x: 500, y: 415, s: 1 };
-    let actual = -1, corriendo = false, antes = 0;
-
-    const vendido = esc.querySelectorAll<HTMLElement>('[data-vendido], [data-cierre]');
-    const fijar = (v: number) => vendido.forEach((e) => (e.textContent = '$ ' + v.toLocaleString('es-AR')));
-    const contar = (desde: number, hasta: number) => {
-      if (quieto) return fijar(hasta);
-      const t0 = performance.now();
-      const paso = (t: number) => {
-        if (actual < 3) return;
-        const k = Math.min(1, (t - t0) / 1100);
-        fijar(Math.round(desde + (hasta - desde) * (1 - (1 - k) ** 3)));
-        if (k < 1) requestAnimationFrame(paso);
-      };
-      requestAnimationFrame(paso);
-    };
-    let reloj = 0;
-    const ponerPaso = (n: number) => {
-      if (n === actual) return;
-      for (let i = 1; i < N; i++) esc.classList.toggle('p' + i, n >= i);
-      esc.dataset.paso = String(n);
-      relatos.forEach((r, i) => r.classList.toggle('on', i === n));
-      if (n >= 3 && actual < 3) reloj = window.setTimeout(() => contar(184300, 205700), quieto ? 0 : 900);
-      if (n < 3) { clearTimeout(reloj); fijar(184300); }
-      actual = n;
-    };
-
-    const suave = (t: number) => t * t * (3 - 2 * t);
-    const calcular = () => {
-      const rec = esc.offsetHeight - innerHeight;
-      const prog = Math.min(1, Math.max(0, -esc.getBoundingClientRect().top / rec));
-      const p = Math.min(N - 1, prog * (N - 1) * ESTIRA);
-      const i = Math.min(N - 2, Math.floor(p));
-      // La primera mitad de cada tramo la cámara queda quieta; en la segunda viaja al paso siguiente.
-      const t = suave(Math.min(1, Math.max(0, (p - i - 0.45) / 0.55)));
-      const a = focos[i], b = focos[i + 1];
-      const r = a.map((v, k) => v + (b[k] - v) * t);
-      meta = { x: r[0] + r[2] / 2, y: r[1] + r[3] / 2, s: Math.min(W / r[2], H / r[3]) * 0.94 };
-      ponerPaso(Math.min(N - 1, Math.floor(p + 0.12)));
-    };
-
-    const cuadro = (t: number) => {
-      const dt = Math.min(64, t - antes || 16);
-      antes = t;
-      const k = quieto || cam.s === 0 ? 1 : 1 - Math.pow(0.0015, dt / 1000);
-      cam.x += (meta.x - cam.x) * k;
-      cam.y += (meta.y - cam.y) * k;
-      cam.s += (meta.s - cam.s) * k;
-      mundo.style.transform = `translate3d(${(W / 2 - cam.x * cam.s).toFixed(2)}px, ${(H / 2 - cam.y * cam.s).toFixed(2)}px, 0) scale(${cam.s.toFixed(4)})`;
-      const falta = Math.abs(meta.x - cam.x) + Math.abs(meta.y - cam.y) + Math.abs(meta.s - cam.s) * 400;
-      if (falta > 0.08) requestAnimationFrame(cuadro);
-      else corriendo = false;
-    };
-    const mover = () => {
-      calcular();
-      if (corriendo) return;
-      corriendo = true;
-      antes = performance.now();
-      requestAnimationFrame(cuadro);
-    };
-    const medir = () => {
-      W = vista.clientWidth;
-      H = vista.clientHeight;
-      focos = W < 560 ? FOCOS.angosto : FOCOS.ancho;
-      mover();
-    };
-    new ResizeObserver(medir).observe(vista);
-    addEventListener('scroll', mover, { passive: true });
-    medir();
-
-    esc.querySelectorAll<HTMLButtonElement>('[data-ir]').forEach((b) => b.addEventListener('click', () => {
-      const rec = esc.offsetHeight - innerHeight;
-      const n = Number(b.dataset.ir);
-      scrollTo({ top: esc.offsetTop + rec * ((n + 0.05) / ((N - 1) * ESTIRA)), behavior: quieto ? 'auto' : 'smooth' });
-    }));
-  }
+  import { iniciarEscena } from '../scripts/escena';
+  const escena = document.querySelector<HTMLElement>('.escena');
+  if (escena) iniciarEscena(escena);
 </script>
 
 <style>
@@ -289,14 +210,25 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
   /* ---------- Con JS: escena fija ---------- */
   .vivo { height: 640svh; }
   .vivo .escena__fija {
-    position: sticky; top: var(--alto-tope); height: calc(100svh - var(--alto-tope));
-    grid-template-rows: minmax(0, 1fr) auto auto; gap: 12px; padding-block: 8px 10px;
+    position: sticky; top: var(--alto-tope); height: calc(100svh - var(--alto-tope)); max-width: none;
+    grid-template-rows: minmax(0, 1fr) auto; align-items: end; gap: 12px; padding-block: 8px 10px; overflow: hidden;
   }
-  .vivo .taller { display: block; position: relative; overflow: hidden; min-height: 0; margin-inline: calc(var(--margen) * -1); contain: strict; }
-  .luz { position: absolute; inset: 0; background: radial-gradient(60% 55% at 50% 50%, rgb(255 85 51 / .09), transparent 70%); pointer-events: none; }
-  .mundo { position: absolute; left: 0; top: 0; width: 1000px; height: 800px; transform-origin: 0 0; will-change: transform; }
+  /* El dibujo ocupa toda la pantalla y se apaga donde va el texto */
+  .vivo .taller { display: block; position: absolute; inset: 0; overflow: hidden; }
+  .taller::before { content: ''; position: absolute; inset: 0; background: radial-gradient(50% 55% at 62% 45%, rgb(255 85 51 / .1), transparent 70%); }
+  .taller::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, transparent calc(var(--corte, 60%) - 70px), var(--fondo) calc(var(--corte, 60%) - 4px));
+  }
+  .mundo { position: absolute; left: 0; top: 0; width: 1000px; height: 800px; transform-origin: 0 0; transform-style: preserve-3d; }
+  .plano { transform: translateZ(-90px); }
+  .impresora, .rollo { transform: translateZ(26px); }
+  .cierre { transform: translateZ(46px); }
+  .cel { transform: translateZ(74px); }
+  .vuelo { transform: translateZ(110px); }
 
-  .vivo .relato { display: grid; }
+  .vivo .relato { display: grid; pointer-events: none; }
+  .vivo .relato__paso.on { pointer-events: auto; }
   .vivo .relato__paso { grid-area: 1 / 1; margin: 0; align-self: end; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
   .vivo .relato__titulo { overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
   .vivo .relato__titulo > span { translate: 0 105%; transition: translate .4s cubic-bezier(.4, 0, 1, 1); }
@@ -310,7 +242,7 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
   .vivo .relato__texto { margin-top: 10px; font-size: 16px; }
   .vivo .relato__botones { margin-top: 16px; }
 
-  .vivo .progreso { display: flex; gap: 6px; }
+  .vivo .progreso { position: relative; display: flex; gap: 6px; }
   .progreso li { flex: 1; }
   .progreso button {
     display: grid; gap: 7px; width: 100%; min-height: 44px; padding: 6px 0 0; border: 0; background: none; cursor: pointer;
@@ -354,9 +286,7 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
   .cabeza__t { margin-right: auto; font-weight: 800; font-size: 20px; font-stretch: 112%; letter-spacing: -.01em; }
   .kpi { position: relative; display: grid; justify-items: end; padding: 6px 12px; border-radius: 8px; background: var(--capa-2); }
   .kpi small { font-size: 10.5px; color: var(--texto-2); }
-  .kpi b { display: grid; justify-items: end; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .kpi b > span { grid-area: 1 / 1; transition: opacity .3s, translate .45s var(--clac); }
-  .k1, .k2 { opacity: 0; translate: 0 70%; }
+  .kpi b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
   .aviso {
     position: absolute; left: 16px; top: 12px; z-index: 3; display: grid; align-items: center; grid-template-columns: 10px auto; gap: 10px;
@@ -400,9 +330,7 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
   .stock__t { margin-bottom: 4px; font-weight: 800; font-size: 12.5px; }
   .stock p:not(.stock__t) { display: grid; grid-template-columns: 1fr 80px 30px 86px; align-items: center; gap: 8px; padding: 3px 4px; border-top: 1px solid var(--linea); color: var(--texto-2); }
   .stock b { font-weight: 600; font-variant-numeric: tabular-nums; }
-  .stock em { display: grid; justify-items: end; font-style: normal; font-weight: 800; color: var(--texto); font-variant-numeric: tabular-nums; }
-  .stock em > span { grid-area: 1 / 1; transition: opacity .3s, translate .4s var(--clac); }
-  .s1 { opacity: 0; translate: 0 70%; }
+  .stock em { text-align: right; font-style: normal; font-weight: 800; color: var(--texto); font-variant-numeric: tabular-nums; }
   .stock strong { justify-self: start; padding: 1px 6px; border-radius: 4px; background: rgb(242 181 51 / .16); color: #f2b533; font-size: 10.5px; opacity: 0; transition: opacity .4s; }
 
   /* Impresora, ticket y cierre */
@@ -424,7 +352,7 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
   .ticket__pago { font-size: 10.5px; }
   .cierre {
     position: absolute; left: 300px; top: 548px; width: 420px; height: 236px;
-    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr auto; gap: 8px 16px;
+    display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto auto 1fr auto; gap: 8px 16px;
     padding: 16px 18px; border-radius: 14px; background: #171614; box-shadow: 0 0 0 1px var(--linea-2), 0 30px 60px -30px #000; font-size: 12px;
   }
   .cierre__t { grid-column: 1 / -1; display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; }
@@ -432,7 +360,8 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
   .cierre__grande { display: grid; }
   .cierre__grande small, .cierre__filas small { color: var(--texto-2); font-size: 11px; }
   .cierre__grande b { font: 800 30px/1.05 var(--f); font-stretch: 116%; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .cierre__filas { display: grid; gap: 6px; }
+  .cierre__grande .cierre__cuenta { margin-top: 3px; font-size: 10.5px; color: var(--vivo); white-space: nowrap; }
+  .cierre__filas { display: grid; gap: 6px; align-content: start; }
   .cierre__filas p { display: flex; justify-content: space-between; align-items: baseline; }
   .cierre__filas b { font-size: 15px; font-variant-numeric: tabular-nums; }
   .rojo { color: #ff8a70; }
@@ -551,10 +480,6 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
   }
   .p2 .comanda__ok { opacity: 0; scale: .9; transition-delay: 3.3s; }
   .p2 .c127 .sello { opacity: .95; scale: 1; transition: opacity .1s 3.35s, scale .35s cubic-bezier(.3, 1.6, .5, 1) 3.35s; }
-  .p2 .k0 { opacity: 0; translate: 0 -70%; transition-delay: 1s; }
-  .p2 .k1 { opacity: 1; translate: 0 0; transition-delay: 1s; }
-  .p2 .s0 { opacity: 0; translate: 0 -70%; transition-delay: 1.4s; }
-  .p2 .s1 { opacity: 1; translate: 0 0; transition-delay: 1.4s; }
   .p2 .stock strong { opacity: 1; transition-delay: 1.6s; }
   .escena[data-paso="2"] .stock__poco { animation: llega-fila 1s ease-in-out 1.4s 2; }
   @keyframes llega-fila { 50% { background: rgb(242 181 51 / .14); } }
@@ -580,8 +505,6 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
   .p4 .c126 { --slot: 2; transition-delay: 3.9s; }
   .p4 .c125 { --slot: 3; transition-delay: 3.9s; }
   .p4 .c124 { --slot: 4; opacity: 0; transition-delay: 3.9s; }
-  .p4 .k1 { opacity: 0; translate: 0 -70%; transition-delay: 4.1s; }
-  .p4 .k2 { opacity: 1; translate: 0 0; transition-delay: 4.1s; }
 
   /* 5. Todo junto: una luz pasa por las cuatro partes */
   .monitor::after, .cierre::after, .cel::after, .impresora::before { content: ''; position: absolute; inset: -3px; border-radius: inherit; pointer-events: none; }
@@ -604,12 +527,10 @@ const barras = [22, 30, 18, 46, 64, 88, 72, 54];
 
   /* ---------- Compu ---------- */
   @media (min-width: 960px) {
-    .vivo .escena__fija { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: 1fr auto; column-gap: 40px; padding-block: 20px; }
-    .vivo .taller { grid-column: 2; grid-row: 1 / span 2; margin: 0; border-radius: 20px; background: rgb(255 255 255 / .012); box-shadow: inset 0 0 0 1px var(--linea); }
-    .vivo .relato { grid-column: 1; grid-row: 1; align-self: center; }
-    .vivo .relato__paso { align-self: center; }
-    .vivo .progreso { grid-column: 1; grid-row: 2; max-width: 440px; }
-    .vivo .relato__titulo { font-size: clamp(38px, 4.4vw, 60px); }
+    .vivo .escena__fija { grid-template-columns: min(38%, 480px); padding-inline: max(var(--margen), calc((100vw - var(--ancho)) / 2 + var(--margen))); padding-block: 20px 28px; }
+    .taller::after { background: linear-gradient(to right, var(--fondo) 34%, rgb(13 13 12 / .94) 42%, transparent 54%), linear-gradient(to top, var(--fondo), transparent 14%); }
+    .vivo .relato, .vivo .relato__paso { align-self: center; }
+    .vivo .relato__titulo { font-size: clamp(38px, 4.4vw, 62px); }
     .vivo .relato__texto { font-size: 18px; }
     .relato__botones .boton { flex: 0 0 auto; }
   }

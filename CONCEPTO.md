@@ -2,11 +2,19 @@
 
 ZulloStack arma las tres capas que un negocio necesita: **la web que ve el cliente, el panel que usa el dueño y el agente que contesta solo**. El nombre ya lo dice (stack: capas apiladas), y el sitio lo muestra:
 
-- **La pila de la portada:** tres capturas reales apiladas en perspectiva (web, panel, agente). Caen una sobre otra al cargar y se separan al bajar.
-- **Es una página de venta, no un álbum:** primero un caso con sus capas (OliPizza: web y panel en línea, el agente "para sumar"), después qué webs hicimos (con nombre y link), qué se maneja con un panel y qué hacen los agentes (por función, sin marca de cliente), y apps si hace falta. Índice fijo arriba para saltar.
+- **La escena de la portada:** un pedido de punta a punta (web, panel, comanda y caja, agente). Los números salen de `src/data/demo.ts`; el movimiento, de `src/scripts/escena.ts`.
+- **La firma:** los agentes arreglan y una persona firma. En la portada el visitante firma un arreglo real (`Operacion.astro`). Lo de papel color hueso es siempre lo que se imprime o se firma: tickets, acta y perfil.
+- **Los casos se prueban:** cada caso técnico trae su mecanismo con un botón (`Casos.astro`). Sin nombre de cliente.
+- **Los trabajos son una vitrina:** en compu, un teléfono fijo cambia de web y la recorre mientras bajás; en celular cada trabajo lleva su captura.
+- **El perfil es la propuesta en papel:** lo que se lee es lo que se imprime, en dos carillas.
 - **Hojas apiladas:** el borde de arriba de cada capa tiene tantas líneas como su número.
-- **Las webs se recorren solas:** cada captura es la página entera en un celular y baja mientras pasa por la pantalla.
-- **El contacto pregunta:** "¿Qué capa le falta a tu negocio?".
+
+## Qué se puede decir de los agentes
+
+- El control corre cada 3 días, no todo el tiempo. El de cada 30 minutos es solo de la pizzería.
+- El agente prepara el arreglo en una rama; no tiene permiso para publicar.
+- Cada producto lleva su estado: Disponible, Piloto o En desarrollo. Se cambian en `src/data/servicios.ts` y `src/data/operacion.ts`.
+- Dominio y correo propios: se completan en `src/data/sitio.ts`.
 
 ## Sistema
 

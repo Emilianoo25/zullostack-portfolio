@@ -1,119 +1,140 @@
 ---
+// La vitrina: a la izquierda los trabajos, a la derecha un teléfono fijo que cambia de web y la recorre mientras bajás.
+// En el celular, o sin JS, cada trabajo lleva su propia captura.
 import { getCollection } from 'astro:content';
 import sharp from 'sharp';
 import Base from '../layouts/Base.astro';
 import Tope from '../components/Tope.astro';
-import Obra from '../components/Obra.astro';
-import { contacto } from '../data/proyectos';
+import { escribir } from '../data/sitio';
 
-const proyectos = await Promise.all((await getCollection('proyectos')).map(async (e) => {
-  const d = e.data;
-  let foto;
-  if (d.foto) {
-    const { width = 620, height = 1342 } = await sharp(`public/obras/${d.foto}`).metadata();
-    foto = { src: `/obras/${d.foto}`, ancho: width, alto: height, ancha: width > height };
-  }
+const proyectos = await Promise.all((await getCollection('proyectos')).map(async ({ data: d, body }) => {
+  const { width, height } = d.foto ? await sharp(`public/obras/${d.foto}`).metadata() : {};
+  const partes = [d.tipo === 'app' ? 'App' : 'Web', ...d.incluye];
   return {
-    tipo: d.tipo,
-    fecha: d.fecha,
-    nombre: d.nombre,
-    texto: e.body?.trim() ?? '',
-    anio: d.fecha.slice(0, 4),
-    lugar: d.lugar,
-    estado: d.estado,
-    destacado: d.destacado,
-    capas: d.tipo === 'web' ? { panel: d.incluye.includes('panel'), agente: d.incluye.includes('agente') } : undefined,
-    foto,
-    links: d.url ? [{ texto: 'Ver la web', href: d.url }] : [],
+    ...d,
+    texto: body?.trim() ?? '',
+    partes: new Intl.ListFormat('es').format(partes),
+    datos: [d.lugar, d.fecha.slice(0, 4)].filter(Boolean).join(', '),
+    foto: d.foto && { src: `/obras/${d.foto}`, width, height },
   };
 }));
 
-// Primero el destacado, después lo que está en línea, y del más nuevo al más viejo.
+// Primero el destacado, después lo que está en línea, y del más nuevo al más viejo. Las apps, al final.
 type P = (typeof proyectos)[number];
-const vivo = (p: P) => Number(p.estado === 'En línea');
-const orden = (a: P, b: P) => Number(b.destacado) - Number(a.destacado) || vivo(b) - vivo(a) || b.fecha.localeCompare(a.fecha);
-const webs = proyectos.filter((p) => p.tipo === 'web').sort(orden);
-const apps = proyectos.filter((p) => p.tipo === 'app').sort(orden);
-const enLinea = webs.filter((p) => p.estado === 'En línea').length;
-const conPanel = webs.filter((p) => p.capas?.panel).length;
+const peso = (p: P) => Number(p.tipo === 'web') * 4 + Number(p.destacado) * 2 + Number(p.estado === 'En línea');
+proyectos.sort((a, b) => peso(b) - peso(a) || b.fecha.localeCompare(a.fecha));
+const enLinea = proyectos.filter((p) => p.tipo === 'web' && p.estado === 'En línea').length;
 
-const pedir = `${contacto.whatsapp}?text=${encodeURIComponent('Hola, vi tus trabajos y quiero una web para mi negocio.')}`;
+const pedir = escribir('Hola, vi tus trabajos y quiero consultarte por mi negocio.');
 ---
 <Base
-  title="ZulloStack, trabajos"
-  description="Webs y apps que hice para negocios de Buenos Aires. Las que están en línea las podés abrir y probar."
+  title="Trabajos de ZulloStack: webs, paneles y apps"
+  description={`${enLinea} webs en línea que podés abrir y probar, con sus paneles, y las apps. Qué hace cada una y con qué está hecha.`}
 >
   <Tope actual="/trabajos" />
 
   <main id="contenido">
-    <section class="cabeza columna" aria-labelledby="t-trabajos">
-      <p class="cabeza__ante">Trabajos</p>
-      <h1 class="cabeza__titulo" id="t-trabajos">Lo que ya está andando.</h1>
-      <p class="cabeza__texto">Webs y apps que hice para negocios de verdad. Las que dicen En línea las podés abrir y probar como si fueras un cliente.</p>
-      <dl class="datos">
-        <div><dt>webs en línea</dt><dd>{enLinea}</dd></div>
-        <div><dt>con su panel</dt><dd>{conPanel}</dd></div>
-        <div><dt>apps</dt><dd>{apps.length}</dd></div>
-      </dl>
-    </section>
+    <header class="cabeza columna">
+      <h1 class="cabeza__titulo">Abrilos. Tocá todo.</h1>
+      <p class="cabeza__texto">Hay {enLinea} webs en línea: entrá y pedí como si fueras un cliente, sin confirmar el pedido. Abajo de cada una dice con qué está hecha.</p>
+    </header>
 
-    <section class="bloque columna" aria-labelledby="t-webs">
-      <h2 class="bloque__titulo" id="t-webs"><span aria-hidden="true">01</span>Webs</h2>
-      <ul class="galeria">{webs.filter((p) => p.foto).map((p) => <Obra p={p} />)}</ul>
-      {webs.some((p) => !p.foto) && <ul class="lista">{webs.filter((p) => !p.foto).map((p) => <Obra p={p} />)}</ul>}
-    </section>
+    <div class="vitrina columna">
+      <ol class="vitrina__lista">
+        {proyectos.map((p) => (
+          <li class="obra">
+            {p.foto && <div class="obra__foto"><img {...p.foto} alt={`${p.nombre}, vista en el celular`} loading="lazy" decoding="async" /></div>}
+            <div class="obra__texto">
+              <p class="obra__partes">{p.partes}</p>
+              <h2 class="obra__nombre">{p.nombre}</h2>
+              <p class="obra__que">{p.texto}</p>
+              <p class="obra__con">{p.stack}</p>
+              <p class="obra__datos">
+                {p.estado && <span class:list={['estado', p.estado === 'En línea' ? 'estado--vivo' : 'estado--obra']}>{p.estado}</span>}
+                <span>{p.datos}</span>
+              </p>
+              {p.url && <a class="obra__link" href={p.url} target="_blank" rel="noopener noreferrer">Abrir {p.nombre}<span aria-hidden="true">↗</span><span class="oculto"> (en otra pestaña)</span></a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="telefono" aria-hidden="true"><div class="telefono__pantalla"></div></div>
+    </div>
 
-    {apps.length > 0 && (
-      <section class="bloque columna" aria-labelledby="t-apps">
-        <h2 class="bloque__titulo" id="t-apps"><span aria-hidden="true">02</span>Apps</h2>
-        <ul class="galeria">{apps.filter((p) => p.foto).map((p) => <Obra p={p} />)}</ul>
-        {apps.some((p) => !p.foto) && <ul class="lista">{apps.filter((p) => !p.foto).map((p) => <Obra p={p} />)}</ul>}
-      </section>
-    )}
-
-    <section class="cierre columna" aria-labelledby="t-cierre">
-      <h2 class="cierre__titulo" id="t-cierre">¿La próxima es la tuya?</h2>
-      <div class="cierre__botones">
-        <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Escribime por WhatsApp</a>
-        <a class="boton boton--linea" href="/">Mirá cómo trabaja todo junto</a>
+    <section class="aparte columna" aria-labelledby="t-aparte">
+      <h2 class="titulo" id="t-aparte">Lo que no se puede abrir.</h2>
+      <p>Los paneles y los sistemas tienen datos de cada negocio, así que no se muestran en público. En los casos técnicos cuento cómo funcionan por dentro, y si querés te muestro uno en una llamada.</p>
+      <div class="aparte__botones">
+        <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Pedime una demo</a>
+        <a class="boton boton--linea" href="/#casos">Mirá los casos técnicos</a>
       </div>
     </section>
   </main>
 
-  <footer class="pie columna">
-    <p>ZulloStack, Buenos Aires.</p>
-  </footer>
+  <footer class="pie columna"><p>ZulloStack, Buenos Aires.</p></footer>
 </Base>
 
+<script>
+  import { iniciarVitrina } from '../scripts/vitrina';
+  iniciarVitrina(document.querySelector<HTMLElement>('.vitrina')!);
+</script>
+
 <style>
-  .cabeza { display: grid; gap: 14px; padding-top: 40px; padding-bottom: 24px; }
-  .cabeza__ante { font: 700 14px/1 ui-monospace, Consolas, monospace; color: var(--acento); letter-spacing: .04em; }
-  .cabeza__titulo { font: 800 clamp(36px, 10vw, 96px)/.95 var(--f); font-stretch: 122%; letter-spacing: -.04em; text-wrap: balance; }
-  .cabeza__texto { max-width: 44ch; font-size: 18px; line-height: 1.45; color: var(--texto-2); }
-  .datos { display: flex; gap: 30px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--linea); }
-  .datos div { display: flex; flex-direction: column-reverse; gap: 6px; }
-  .datos dd { font: 800 30px/1 var(--f); font-stretch: 120%; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .datos dt { font-size: 13px; color: var(--texto-2); }
+  .cabeza { display: grid; gap: 16px; padding-top: 44px; padding-bottom: 20px; }
+  .cabeza__titulo { font: 800 clamp(44px, 12.4vw, 128px)/.9 var(--f); font-stretch: 122%; letter-spacing: -.045em; text-wrap: balance; }
+  .cabeza__texto { max-width: 46ch; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; color: var(--texto-2); }
 
-  .bloque { padding-top: 48px; }
-  .bloque__titulo { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--linea-2); font: 800 26px/1 var(--f); font-stretch: 118%; letter-spacing: -.02em; }
-  .bloque__titulo span { font: 700 14px/1 ui-monospace, Consolas, monospace; color: var(--acento); }
-  .galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 14px; }
-  .lista { border-top: 1px solid var(--linea); }
-  .galeria + .lista { margin-top: 34px; }
+  .telefono { display: none; }
+  .obra { display: grid; gap: 20px; padding-block: 36px; border-top: 1px solid var(--linea); }
+  .obra__foto { height: 420px; overflow: hidden; border-radius: 22px 22px 4px 4px; box-shadow: 0 0 0 1px var(--linea-2); }
+  .obra__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  /* La captura es la página entera: se recorre mientras pasa por la pantalla */
+  @supports (animation-timeline: view()) {
+    .obra__foto img { animation: recorrer linear both; animation-timeline: view(); animation-range: cover 25% cover 80%; }
+    @keyframes recorrer { to { object-position: 50% 32%; } }
+  }
+  .obra__texto { display: grid; gap: 8px; justify-items: start; }
+  .obra__partes { font-size: 16px; font-weight: 650; color: var(--acento); }
+  .obra__nombre { font: 800 clamp(34px, 9.4vw, 72px)/.95 var(--f); font-stretch: 119%; letter-spacing: -.04em; }
+  .obra__que { max-width: 42ch; font-size: 18px; line-height: 1.42; }
+  .obra__con { max-width: 48ch; font-size: 15px; line-height: 1.45; color: var(--texto-2); }
+  .obra__datos { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; color: var(--texto-2); }
+  .obra__link { display: inline-flex; align-items: center; gap: 7px; min-height: 48px; font-size: 17px; font-weight: 700; text-decoration: underline 2px var(--acento); text-underline-offset: 7px; }
+  .obra__link span[aria-hidden] { color: var(--acento); transition: translate .3s var(--salida); }
+  .obra__link:hover span[aria-hidden] { translate: 3px -3px; }
 
-  .cierre { display: grid; gap: 20px; padding-top: 96px; padding-bottom: 72px; }
-  .cierre__titulo { max-width: 14ch; font: 800 clamp(34px, 9vw, 76px)/.96 var(--f); font-stretch: 120%; letter-spacing: -.04em; text-wrap: balance; }
-  .cierre__botones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .aparte { display: grid; gap: 18px; padding-top: 110px; padding-bottom: 80px; }
+  .aparte p { max-width: 54ch; font-size: 18px; line-height: 1.5; color: var(--texto-2); }
+  .aparte__botones { display: flex; flex-wrap: wrap; gap: 10px; }
   .pie { padding-block: 22px 40px; border-top: 1px solid var(--linea); font-size: 14px; color: var(--texto-2); }
 
   @media (min-width: 720px) {
-    .galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 20px; }
-    .lista { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+    .obra { grid-template-columns: 260px minmax(0, 1fr); gap: 36px; align-items: center; }
   }
   @media (min-width: 960px) {
-    .cabeza { padding-top: 72px; }
-    .galeria { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .bloque { padding-top: 72px; }
+    .cabeza { padding-top: 88px; padding-bottom: 40px; }
+    .vitrina.vivo { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 72px; }
+    .vivo .obra { grid-template-columns: 1fr; align-content: center; min-height: 58svh; border-top: 0; }
+    .vivo .obra:first-child { min-height: 70svh; }
+    .vivo .obra:last-child { min-height: 78svh; }
+    .vivo .obra__foto { display: none; }
+    .vivo .obra__texto { gap: 12px; transition: opacity .4s; }
+    .vivo .obra:not(.on) .obra__texto { opacity: .62; }
+    .vivo .obra__nombre { transition: color .3s, font-stretch .6s var(--salida); }
+    .vivo .obra:not(.on) .obra__nombre { color: var(--texto-2); font-stretch: 100%; }
+
+    .vivo .telefono {
+      position: sticky; top: calc(var(--alto-tope) + (100svh - var(--alto-tope) - min(760px, 100svh - 110px)) / 2);
+      display: block; justify-self: end; height: min(760px, calc(100svh - 110px)); aspect-ratio: 9 / 19; max-width: 100%;
+      padding: 9px; border-radius: 46px; background: #050505; box-shadow: 0 0 0 1px var(--linea-2), 0 60px 90px -40px rgb(255 85 51 / .28);
+    }
+    .telefono__pantalla { position: relative; height: 100%; overflow: hidden; border-radius: 38px; background: var(--capa-2); }
+    .telefono__pantalla :global(img) {
+      position: absolute; inset: 0 0 auto; width: 100%; height: auto; max-width: none; z-index: 0;
+      clip-path: inset(100% 0 0 0); transition: clip-path 0s .7s;
+      transform: translateY(var(--y, 0));
+    }
+    /* La que entra sube como una hoja sobre la anterior */
+    .telefono__pantalla :global(img.on) { z-index: 1; clip-path: inset(0); transition: clip-path .7s var(--salida); }
   }
 </style>

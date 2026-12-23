@@ -1,4 +1,5 @@
-// Corta el build si el texto visible tiene guiones o puntos medios separando frases (CONCEPTO.md, prohibido 5).
+// Corta el build si el texto visible tiene guiones o puntos medios separando frases (CONCEPTO.md, prohibido 3),
+// o si quedó un [DATO A COMPLETAR].
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -14,7 +15,7 @@ const visible = (html) => html
   .replace(/<meta[^>]*>/g, ' ')
   .replace(/<[^>]+>/g, '\n');
 
-const prohibido = /\s(—|–|·|-)\s/;
+const prohibido = /\s(—|–|·|-)\s|DATO A COMPLETAR/;
 const fallas = archivos(carpeta).flatMap((f) => visible(readFileSync(f, 'utf8'))
   .split('\n')
   .filter((l) => prohibido.test(l))

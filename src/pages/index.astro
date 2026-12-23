@@ -2,7 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Tope from '../components/Tope.astro';
 import Escena from '../components/Escena.astro';
-import { contacto } from '../data/proyectos';
+import Operacion from '../components/Operacion.astro';
+import Casos from '../components/Casos.astro';
+import Estado from '../components/Estado.astro';
+import Copiar from '../components/Copiar.astro';
+import { contacto, escribir } from '../data/sitio';
 import { paneles, sistemas, agentes, garantias } from '../data/servicios';
 
 const INDICE = [
@@ -13,22 +17,23 @@ const INDICE = [
 ];
 
 const mail = `mailto:${contacto.email}?subject=${encodeURIComponent('Consulta desde la web de ZulloStack')}`;
-const pedir = `${contacto.whatsapp}?text=${encodeURIComponent('Hola, vi tu página y quiero consultarte por mi negocio.')}`;
-const afuera = { target: '_blank', rel: 'noopener noreferrer' };
+const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.');
 ---
 <Base
-  title="ZulloStack, tu web, tu panel, tu sistema y un agente"
-  description="Te armo la web para que te pidan, el panel para manejar tu negocio, el sistema para cobrar y ordenar, y un agente de WhatsApp que atiende por vos. Para negocios de Buenos Aires."
+  title="ZulloStack: webs, sistemas y agentes de IA"
+  description="Agencia técnica de Buenos Aires. Webs, paneles y sistemas a medida, con agentes de IA que los atienden y los mantienen. Cada cambio lo firma una persona."
 >
   <Tope />
 
   <main id="contenido">
-    <Escena pedir={pedir} afuera={afuera} />
+    <Escena pedir={pedir} />
+
+    <Operacion />
 
     <div class="capas">
       <header class="capas__intro columna">
-        <p class="antetitulo">Qué incluye cada parte</p>
-        <h2 class="titulo">Lo que viste, en detalle.</h2>
+        <p class="antetitulo">Lo que armo</p>
+        <h2 class="titulo">Cuatro partes. Elegís cuáles.</h2>
       </header>
       <nav class="indice" aria-label="Lo que hago">
         <ol class="indice__lista columna">
@@ -78,7 +83,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         </header>
         <div class="panel">
           <ol class="funciones">
-            {sistemas.map((f) => <li><h3>{f.titulo}</h3><p>{f.texto}</p></li>)}
+            {sistemas.map((f) => <li><h3>{f.titulo}{f.estado && <Fragment> <Estado estado={f.estado} /></Fragment>}</h3><p>{f.texto}</p></li>)}
           </ol>
           <figure class="panel__foto">
             <img src="/obras/carpeta.webp" width="1200" height="705" alt="Sistema con las listas de 39 proveedores en una sola búsqueda" loading="lazy" decoding="async" />
@@ -107,10 +112,9 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
             <ul class="agentes__lista">
               {agentes.map((a) => (
                 <li class="agente">
-                  <h3 class="agente__nombre">{a.nombre}</h3>
+                  <h3 class="agente__nombre">{a.nombre} <Estado estado={a.estado} /></h3>
                   <p class="agente__para">{a.para}</p>
                   <p class="agente__texto">{a.texto}</p>
-                  {a.estado && <p class="estado agente__estado">{a.estado}</p>}
                 </li>
               ))}
             </ul>
@@ -118,21 +122,24 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
               <h3 class="garantias__titulo">Los agentes de WhatsApp, además:</h3>
               <ul>{garantias.map((g) => <li>{g}</li>)}</ul>
             </div>
-            <p class="auto auto--alma"><strong>Alma, la app de chats, se contrata aparte.</strong> Tus chats de WhatsApp se ven en una app y contestás desde ahí: lo que escribís le llega al cliente por WhatsApp. El agente mira cómo respondés y va aprendiendo a hablar como vos.</p>
+            <p class="auto auto--alma"><strong>Alma, la app de chats, se contrata aparte.</strong> <Estado estado="En desarrollo" /> Tus chats de WhatsApp se ven en una app y contestás desde ahí: lo que escribís le llega al cliente por WhatsApp. El agente mira cómo respondés y va aprendiendo a hablar como vos.</p>
           </div>
         </div>
       </section>
 
     </div>
 
+    <Casos />
+
     <section class="dudas columna" aria-labelledby="t-dudas">
       <h2 class="titulo" id="t-dudas">Lo que me preguntan siempre.</h2>
       <dl class="dudas__lista">
         <div><dt>No sé nada de computadoras.</dt><dd>No hace falta. Te lo dejo andando, te enseño a usarlo desde tu celular y si te trabás me escribís.</dd></div>
         <div><dt>¿Tengo que comprar todo junto?</dt><dd>No. Arrancás por lo que más te complica hoy y sumás el resto cuando tu negocio lo pida.</dd></div>
-        <div><dt>¿Y si algo deja de andar?</dt><dd>Me entero antes que vos. Un revisor entra cada 3 días a las webs de mis clientes y me avisa si alguna falla.</dd></div>
+        <div><dt>¿Y si algo deja de andar?</dt><dd>Cada 3 días un control automático revisa las webs que cuido. Si encuentra una falla, un agente prepara el arreglo y yo lo reviso antes de publicarlo. Si la ves vos primero, me escribís.</dd></div>
         <div><dt>¿El agente puede decir cualquier cosa?</dt><dd>No. Contesta solo con lo que cargaste: carta, precios, horarios y zonas. La cuenta la hace el sistema con tus precios, no la IA.</dd></div>
-        <div><dt>¿Hablo con una empresa?</dt><dd>Hablás conmigo. Lo armo yo y me escribís directo a mi WhatsApp.</dd></div>
+        <div><dt>¿Quién está del otro lado?</dt><dd>Una persona. Los agentes hacen la parte repetitiva; hablar con vos, decidir y firmar lo hago yo, desde mi WhatsApp.</dd></div>
+        <div><dt>¿Qué cosas no le dejás a la IA?</dt><dd>Los precios, la caja, las claves y lo que se publica. Eso lo resuelve el código o lo decido yo.</dd></div>
       </dl>
     </section>
 
@@ -143,7 +150,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
         <li><strong>Tu web</strong><span>Para que te encuentren y te pidan desde el celular.</span></li>
         <li><strong>Web y panel</strong><span>Además manejás pedidos, precios y stock vos solo.</span></li>
         <li><strong>Web, panel y sistema</strong><span>Para negocios con mucho movimiento que quieren todo ordenado.</span></li>
-        <li><strong>Todo, con agente</strong><span>El agente atiende y gestiona. Si querés ver los chats, sumás Alma.</span></li>
+        <li><strong>Todo, con agente <Estado estado="Piloto" /></strong><span>El agente atiende y gestiona. Alma, para ver los chats, se suma cuando esté lista.</span></li>
       </ol>
       <p class="combos__nota">El precio depende de tu negocio. Escribime y te paso el presupuesto.</p>
     </section>
@@ -152,22 +159,21 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
       <h2 class="contacto__titulo" id="t-contacto">¿Qué le falta a tu negocio?</h2>
       <p class="contacto__texto">Contame qué vendés y cómo atendés hoy. Te digo por dónde arrancar y cuánto sale, sin compromiso.</p>
       <div class="contacto__botones">
-        <a class="boton" href={pedir} {...afuera}>Escribime por WhatsApp</a>
+        <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Escribime por WhatsApp</a>
         <a class="boton boton--linea" href={mail}>Mandame un mail</a>
+        <Copiar valor={contacto.email} texto="Copiá el mail" />
       </div>
-      <p class="contacto__tel">O agendame: <a href={pedir} {...afuera}>{contacto.telefono}</a></p>
+      <p class="contacto__tel">O agendame: <a href={pedir} target="_blank" rel="noopener noreferrer">{contacto.telefono}</a></p>
       <ul class="redes">
         <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
         <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="/perfil">Quién soy, en PDF</a></li>
+        <li><a href="/perfil">Cómo trabajo, para imprimir</a></li>
       </ul>
-      
     </section>
   </main>
 
   <footer class="pie columna">
     <p>ZulloStack, Buenos Aires.</p>
-    
   </footer>
 </Base>
 
@@ -199,7 +205,7 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
   .combos__intro, .combos__nota { max-width: 50ch; font-size: 17px; line-height: 1.45; color: var(--texto-2); }
   .combos__nota { color: var(--texto); font-weight: 600; }
   .combos__lista { display: grid; gap: 10px; counter-reset: combo; }
-  .combos__lista li { counter-increment: combo; display: grid; gap: 4px; padding: 16px 16px 16px 52px; position: relative; border-radius: 12px; background: var(--capa-2); box-shadow: 0 0 0 1px var(--linea); }
+  .combos__lista li { counter-increment: combo; display: grid; gap: 4px; align-content: start; padding: 16px 16px 16px 52px; position: relative; border-radius: 12px; background: var(--capa-2); box-shadow: 0 0 0 1px var(--linea); }
   .combos__lista li::before { content: counter(combo); position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; background: var(--acento); color: #160805; font: 800 13px/1 var(--f); }
   .combos__lista strong { font: 800 18px/1.2 var(--f); font-stretch: 112%; }
   .combos__lista span { font-size: 15px; line-height: 1.4; color: var(--texto-2); }
@@ -251,7 +257,6 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
   .agente__nombre { font: 700 20px/1.15 var(--f); font-stretch: 114%; letter-spacing: -.01em; }
   .agente__para { font-size: 13px; font-weight: 650; color: var(--acento); }
   .agente__texto { font-size: 15.5px; line-height: 1.45; color: var(--texto-2); max-width: 60ch; }
-  .agente__estado { font-size: 13px; color: var(--texto-2); }
   .garantias { padding: 18px; border-radius: 12px; background: var(--capa-1); box-shadow: inset 0 0 0 1px var(--linea); }
   .garantias__titulo { margin-bottom: 10px; font: 700 17px/1.25 var(--f); font-stretch: 110%; }
   .garantias li { position: relative; padding: 5px 0 5px 22px; font-size: 15px; line-height: 1.4; color: var(--texto-2); }
@@ -288,7 +293,6 @@ const afuera = { target: '_blank', rel: 'noopener noreferrer' };
     .agentes { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px 64px; }
   }
   .capas__intro { display: grid; gap: 10px; padding-top: 72px; padding-bottom: 28px; }
-  .antetitulo { font: 700 13px/1 ui-monospace, Consolas, monospace; color: var(--acento); letter-spacing: .06em; text-transform: uppercase; }
   .agentes__info { display: contents; }
   .dudas { display: grid; gap: 22px; padding-top: 96px; padding-bottom: 40px; }
   .dudas__lista { display: grid; border-top: 1px solid var(--linea-2); }

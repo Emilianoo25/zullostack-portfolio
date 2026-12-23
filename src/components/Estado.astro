@@ -1,0 +1,8 @@
+---
+// En qué punto está algo: siempre con palabra, nunca solo con color.
+import type { Estado } from '../data/operacion';
+interface Props { estado: Estado }
+const { estado } = Astro.props;
+const CLASE: Record<Estado, string> = { Disponible: 'estado--vivo', Piloto: 'estado--piloto', 'En desarrollo': 'estado--obra' };
+---
+<span class:list={['estado', 'estado--chapa', CLASE[estado]]}>{estado}</span>

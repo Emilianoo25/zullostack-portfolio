@@ -1,143 +1,202 @@
 ---
+// La propuesta en una hoja: el papel que se lee en pantalla es el mismo que sale por la impresora.
 import Base from '../layouts/Base.astro';
 import Tope from '../components/Tope.astro';
-import { trabajos, contacto } from '../data/proyectos';
+import Copiar from '../components/Copiar.astro';
+import { trabajos, herramientas } from '../data/proyectos';
+import { contacto, escribir, url } from '../data/sitio';
+
+const oferta = [
+  { que: 'Web', para: 'Te encuentran y te piden desde el celular, a la hora que sea.' },
+  { que: 'Panel', para: 'Pedidos, precios y stock en un solo lugar. Chau cuaderno.' },
+  { que: 'Sistema', para: 'Cobrás, presupuestás, llevás el fiado y sabés cuánto te deja cada producto.' },
+  { que: 'Agente', para: 'Contesta tu WhatsApp, entiende audios, toma el pedido y te lo deja para aprobar.' },
+];
+const camino = [
+  { que: 'Me contás cómo trabajás hoy.', como: 'Te digo por dónde conviene arrancar y cuánto sale. Si algo no te hace falta, también te lo digo.' },
+  { que: 'Lo ves andando antes de cerrarlo.', como: 'Lo probás con tus productos y tus precios, y lo corregimos ahí.' },
+  { que: 'Lo usás vos.', como: 'Te enseño desde tu celular. Cambiar un precio no depende de mí.' },
+  { que: 'Queda cuidado.', como: 'Cada 3 días corre un control. Si algo falla, un agente prepara el arreglo y yo decido si sale.' },
+];
+const pedir = escribir('Hola, leí tu propuesta y quiero contarte cómo trabajo hoy.');
 ---
 <Base
-  title="ZulloStack, qué hago y qué te vendo"
-  description="Te armo la web, el panel, el sistema y el agente de WhatsApp que tu negocio necesita para vender más y trabajar menos. Hablás conmigo, sin intermediarios."
+  title="Cómo trabaja ZulloStack: la propuesta en una hoja"
+  description="Qué armo, cómo trabajo, qué hacen los agentes de IA y qué decido yo. La propuesta completa en una hoja, lista para imprimir o guardar en PDF."
 >
   <Tope actual="/perfil" />
-  <main class="perfil" id="contenido">
-    <h1 class="perfil__titulo no-imprimir">Qué hago y qué te vendo</h1>
+  <main class="mostrador" id="contenido">
+    <article class="hoja">
+      <header class="hoja__tope">
+        <p class="hoja__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v4H3zM14 9h7L10 15H3zM3 17h18v4H3z" /></svg>ZulloStack</p>
+        <p>Buenos Aires<br />WhatsApp {contacto.telefono}</p>
+      </header>
 
-    <div class="perfil__cuerpo">
-      <aside class="ficha">
-        <h2 class="ficha__nombre">ZulloStack</h2>
-        <p class="ficha__rol">Tu web, tu panel, tu sistema y un agente que gestione todo. Buenos Aires.</p>
-        <ul class="ficha__datos">
-          <li><a href={contacto.whatsapp} rel="noopener noreferrer">WhatsApp {contacto.telefono}</a></li>
-          <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
-          <li><a href={contacto.github} rel="noopener noreferrer">GitHub</a></li>
-          <li><a href={contacto.instagram} rel="noopener noreferrer">Instagram</a></li>
-          <li class="no-imprimir"><a href="/trabajos">Ver mis trabajos</a></li>
-          <li class="solo-papel">zullostack.vercel.app</li>
+      <h1 class="hoja__titulo">Tu negocio no necesita más horas. Necesita menos vueltas.</h1>
+      <p class="hoja__bajada">Armo webs, paneles y sistemas a medida, con agentes de IA que atienden y mantienen. Vos hablás conmigo de principio a fin.</p>
+
+      <section>
+        <h2>Lo que armo</h2>
+        <dl class="oferta">{oferta.map((o) => <div><dt>{o.que}</dt><dd>{o.para}</dd></div>)}</dl>
+        <p class="hoja__nota">Se compra por partes. Arrancás por una y sumás el resto cuando lo pida el negocio.</p>
+      </section>
+
+      <section>
+        <h2>Cómo trabajo</h2>
+        <ol class="camino">{camino.map((c) => <li><strong>{c.que}</strong> {c.como}</li>)}</ol>
+      </section>
+
+      <section class="trato">
+        <h2>El trato con la IA</h2>
+        <div>
+          <h3>Los agentes</h3>
+          <p>Contestan con lo que cargaste, buscan fallas, encuentran la causa y preparan el arreglo con sus pruebas.</p>
+        </div>
+        <div>
+          <h3>El código</h3>
+          <p>Hace las cuentas. Precios, totales, stock y caja nunca los calcula una IA.</p>
+        </div>
+        <div>
+          <h3>Yo</h3>
+          <p>Leo y publico. Ningún agente tiene permiso para subir un cambio ni para tocar claves.</p>
+        </div>
+      </section>
+
+      <section class="salto">
+        <h2>Lo que ya hice</h2>
+        <ul class="hechos">
+          {trabajos.map((t) => <li><h3>{t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer">{t.nombre}</a> : t.nombre}</h3><p>{t.que}</p></li>)}
         </ul>
-        <button class="boton no-imprimir" type="button" id="imprimir">Guardar en PDF</button>
-      </aside>
+      </section>
 
-      <div class="hoja">
-        <section>
-          <p class="bajada">Hago programas a medida para negocios: lo que hoy te saca tiempo o te hace perder ventas, lo convierto en algo que anda solo. Hablás conmigo, sin intermediarios, y te lo dejo funcionando.</p>
-          <p class="cuerpo sigue">Cuando tu negocio vende más y te cuesta menos manejarlo, a los dos nos va bien. Por eso no te propongo nada que no necesites.</p>
-        </section>
+      <section>
+        <h2>Si sos técnico o tenés una agencia</h2>
+        <p class="hoja__cuerpo">Puedo sumarme a tu equipo por una parte del trabajo. Esto es lo que uso y dónde está puesto.</p>
+        <dl class="caja-h">{herramientas.map((h) => <div><dt>{h.que}</dt><dd>{h.donde}</dd></div>)}</dl>
+      </section>
 
-        <section>
-          <h2 class="subtitulo">Lo que vendo, y para qué te sirve</h2>
-          <ol class="inicios sigue">
-            <li><strong>Tu web.</strong> Para que te encuentren y te pidan solos, desde el celular, a la hora que sea.</li>
-            <li><strong>Tu panel.</strong> Para dejar el cuaderno: pedidos, precios y stock en un solo lugar, desde el celular o la compu.</li>
-            <li><strong>Tu sistema.</strong> Para cuando vendés mucho: cobrás, presupuestás, llevás el fiado y sabés cuánto ganás con cada producto.</li>
-            <li><strong>Un agente que gestione todo.</strong> Contesta tu WhatsApp, entiende audios, toma los pedidos y te pasa el chat solo cuando hace falta.</li>
-          </ol>
-        </section>
+      <footer class="hoja__pie">
+        <div>
+          <p class="hoja__cierre">Contame cómo vendés hoy.</p>
+          <p>WhatsApp <a href={pedir} target="_blank" rel="noopener noreferrer">{contacto.telefono}</a><br /><a href={`mailto:${contacto.email}`}>{contacto.email}</a><br /><a href={url}>{url.replace('https://', '')}</a></p>
+        </div>
+        <div class="firma" aria-hidden="true">
+          <svg viewBox="0 0 300 90"><path pathLength="100" d="M22 60c14-34 34-46 40-38s-24 42-14 46 30-36 40-34-8 28 2 30 20-24 30-22-6 20 4 22 26-40 40-40-16 38-4 40 30-22 44-24 44 4 76-10" /></svg>
+          <span>ZulloStack</span>
+        </div>
+      </footer>
+    </article>
 
-        <section>
-          <h2 class="subtitulo">Por qué conmigo</h2>
-          <p class="cuerpo sigue">Me contás cómo vendés hoy y te digo por dónde conviene empezar, sin cargarte con cosas de más. Lo armo yo, lo probás y no te lo doy por terminado hasta que anda. Después te enseño a usarlo, y si algo falla me escribís a mí.</p>
-          <p class="cuerpo sigue">Si tu negocio crece, lo vamos ampliando de a poco: arrancás por la web y sumás el panel, el sistema o el agente cuando los necesites.</p>
-        </section>
-
-        <section>
-          <h2 class="subtitulo">Lo que ya funciona</h2>
-          <ol class="trabajos sigue">
-            {trabajos.map((t) => (
-              <li>
-                <p class="trabajos__cuando">{t.cuando}</p>
-                <div>
-                  <h3>{t.url ? <a href={t.url} rel="noopener noreferrer">{t.nombre}</a> : t.nombre}</h3>
-                  <p>{t.que}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </div>
-    </div>
+    <aside class="acciones no-imprimir" aria-label="Contacto">
+      <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Contame tu caso</a>
+      <button class="boton boton--linea" type="button" id="imprimir">Guardar en PDF</button>
+      <Copiar valor={contacto.email} texto="Copiá el mail" />
+      <a class="acciones__link" href="/trabajos">Mirá los trabajos</a>
+    </aside>
   </main>
 </Base>
 
 <script>
   document.getElementById('imprimir')?.addEventListener('click', () => print());
+  // La firma se dibuja cuando llegás al pie de la hoja.
+  const firma = document.querySelector('.firma');
+  if (firma) {
+    firma.classList.add('espera');
+    new IntersectionObserver(([e], vigia) => {
+      if (!e.isIntersecting) return;
+      vigia.disconnect();
+      firma.classList.remove('espera');
+    }, { threshold: 0.6 }).observe(firma);
+  }
 </script>
 
 <style>
-  .perfil { max-width: 1080px; margin: 0 auto; padding: 16px var(--margen) 64px; }
-  .volver { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-  .perfil__titulo { margin-top: 18px; font-size: clamp(34px, 5vw, 52px); font-weight: 800; line-height: 1.05; letter-spacing: -.025em; }
-  .perfil__cuerpo { display: grid; gap: 36px; margin-top: 32px; }
+  .mostrador { display: grid; gap: 20px; justify-content: center; padding: 24px 10px 88px; }
+  .hoja { display: grid; gap: 44px; width: 100%; max-width: 860px; padding: 26px 20px 34px; background: var(--papel); color: var(--tinta); border-radius: 2px; box-shadow: 0 40px 80px -30px #000; }
+  .hoja > * { min-width: 0; }
+  .hoja__tope { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 14px; border-bottom: 2px solid var(--tinta); font-size: 14px; line-height: 1.4; }
+  .hoja__tope > :last-child { text-align: right; }
+  .hoja__marca { display: flex; align-items: center; gap: 8px; font: 800 19px/1 var(--f); font-stretch: 120%; }
+  .hoja__marca svg { width: 21px; fill: #d8391a; }
+  .hoja__titulo { font: 800 clamp(36px, 9.6vw, 78px)/.95 var(--f); font-stretch: 116%; letter-spacing: -.045em; text-wrap: balance; }
+  .hoja__bajada { margin-top: -20px; max-width: 40ch; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.35; }
+  .hoja h2 { margin-bottom: 12px; font: 800 24px/1.05 var(--f); font-stretch: 114%; letter-spacing: -.025em; }
+  .hoja h3 { font-size: 17px; font-weight: 750; }
+  .hoja p, .hoja dd, .hoja li { line-height: 1.45; }
+  .hoja__nota { margin-top: 14px; font-weight: 650; }
+  .hoja__cuerpo { max-width: 56ch; }
 
-  .ficha__nombre { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
-  .ficha__rol { margin-top: 8px; color: var(--texto-2); }
-  .ficha__datos { display: grid; margin: 14px 0 20px; overflow-wrap: anywhere; }
-  .ficha__datos a { display: inline-block; padding-block: 9px; }
-  .solo-papel { display: none; }
+  .oferta div { display: grid; gap: 2px 20px; padding: 12px 0; border-top: 1px solid rgb(27 22 18 / .22); }
+  .oferta dt { font: 800 26px/1.05 var(--f); font-stretch: 116%; letter-spacing: -.03em; }
+  .camino { display: grid; gap: 14px; counter-reset: c; }
+  .camino li { position: relative; padding-left: 40px; max-width: 62ch; counter-increment: c; }
+  .camino li::before { content: counter(c); position: absolute; left: 0; top: 1px; font: 800 30px/.9 var(--f); font-stretch: 120%; color: #c5330f; }
+  .trato { display: grid; gap: 14px; padding: 18px; background: #e6decd; }
+  .trato h2 { margin: 0; }
+  .hechos { display: grid; gap: 14px 32px; }
+  .hechos p { color: var(--tinta-2); font-size: 16px; }
+  .caja-h { margin-top: 14px; }
+  .caja-h div { display: grid; gap: 0 24px; padding: 9px 0; border-top: 1px solid rgb(27 22 18 / .22); font-size: 16px; }
+  .caja-h dt { font-weight: 700; }
+  .caja-h dd { color: var(--tinta-2); }
 
-  .hoja { display: grid; gap: clamp(44px, 5vw, 72px); min-width: 0; }
-  .bajada { max-width: 46rem; font-size: clamp(22px, 2.2vw, 31px); line-height: 1.26; font-weight: 500; letter-spacing: -.01em; }
-  .hoja .cuerpo a { color: var(--texto); }
+  .hoja__pie { display: grid; gap: 24px; padding-top: 22px; border-top: 2px solid var(--tinta); }
+  .hoja__pie p { overflow-wrap: anywhere; line-height: 1.75; }
+  .hoja__pie .hoja__cierre { font: 800 28px/1.05 var(--f); font-stretch: 114%; letter-spacing: -.03em; }
+  .firma { width: 230px; }
+  .firma svg { display: block; border-bottom: 1px solid var(--tinta); }
+  .firma path { fill: none; stroke: #1d3f8f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 101; transition: stroke-dashoffset 1.5s cubic-bezier(.5, 0, .3, 1); }
+  .firma.espera path { stroke-dashoffset: 100.5; }
+  .firma span { font-size: 14px; }
+  .hoja :focus-visible { outline-color: var(--tinta); }
 
-  .tabla { width: 100%; border-collapse: collapse; font-size: 16px; }
-  .tabla thead th { padding: 0 16px 8px 0; border-bottom: 1px solid var(--linea-2); font-size: 15px; font-weight: 500; text-align: left; color: var(--texto-2); }
-  .tabla tbody th { width: 46%; padding: 11px 16px 11px 0; font-weight: 600; text-align: left; vertical-align: top; }
-  .tabla tbody td { padding: 11px 0; vertical-align: top; color: var(--texto-2); }
-  .tabla tbody tr + tr > * { border-top: 1px solid var(--linea); }
+  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .acciones__link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; font-weight: 650; }
 
-  .trabajos li { display: grid; gap: 2px 28px; padding: 16px 0; border-top: 1px solid var(--linea); }
-  .trabajos li:first-child { border-top-color: var(--linea-2); }
-  .trabajos__cuando { color: var(--texto-2); font-size: 15px; }
-  .trabajos h3 { margin-bottom: 4px; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
-  .trabajos__con { margin-top: 4px; color: var(--texto-2); }
-  .inicios { display: grid; gap: 8px; color: var(--texto-2); }
-  .inicios strong { color: var(--texto); font-weight: 600; }
-
-  @media (min-width: 900px) {
-    .perfil__cuerpo { grid-template-columns: 300px minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); align-items: start; }
-    .ficha { position: sticky; top: 74px; }
-    .trabajos li { grid-template-columns: 170px minmax(0, 1fr); }
+  @media (min-width: 720px) {
+    .hoja { gap: 60px; padding: 48px 60px 56px; }
+    .hoja__bajada { margin-top: -30px; }
+    .oferta div { grid-template-columns: 190px minmax(0, 1fr); align-items: baseline; }
+    .trato { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 28px; margin-inline: -28px; padding: 28px; }
+    .trato h2 { grid-column: 1 / -1; }
+    .hechos { grid-template-columns: 1fr 1fr; }
+    .caja-h div { grid-template-columns: 1fr 1.2fr; }
+    .hoja__pie { grid-template-columns: 1fr auto; align-items: end; }
+  }
+  @media (min-width: 960px) {
+    .mostrador { grid-template-columns: minmax(0, 860px) 210px; gap: 44px; padding: 48px var(--margen) 120px; }
+    .acciones { position: sticky; top: calc(var(--alto-tope) + 40px); flex-direction: column; align-items: stretch; align-self: start; }
   }
 
   @media print {
-    @page { margin: 13mm 14mm; }
-    .perfil { padding: 0; font-size: 10pt; line-height: 1.32; color: #000; }
-    .perfil__cuerpo { display: block; margin: 0; }
-    .ficha { position: static; margin-bottom: 8pt; padding-bottom: 8pt; border-bottom: 1.5pt solid #000; }
-    .ficha__foto { display: none; }
-    .ficha__nombre { font: 700 26pt/1.05 var(--f-texto); letter-spacing: -.01em; word-spacing: normal; }
-    .ficha__rol { margin: 0; color: #000; }
-    .ficha__datos { display: flex; flex-wrap: wrap; gap: 0 14pt; margin: 3pt 0 0; }
-    .ficha__datos a { padding: 0; text-decoration: none; color: #000; }
-    .solo-papel { display: list-item; list-style: none; }
+    @page { margin: 12mm 14mm; }
     :global(.tope) { display: none; }
-    .hoja { display: block; }
-    .hoja section { margin-top: 11pt; }
-    .bajada { max-width: none; font-size: 11.5pt; line-height: 1.28; color: #000; }
-    .cuerpo { max-width: none; font-size: 10pt; color: #000; }
-    .hoja .cuerpo a { color: #000; }
-    .sigue { margin-top: 4pt; }
-    .subtitulo { font-size: 14pt; color: #000; break-after: avoid; }
-    .tabla { font-size: 9.5pt; }
-    .tabla thead th { color: #000; border-bottom-color: #000; }
-    .tabla tbody th, .tabla tbody td { padding: 2.5pt 8pt 2.5pt 0; color: #000; }
-    .tabla tbody tr + tr > * { border-top-color: #bbb; }
-    .trabajos li { grid-template-columns: 92pt minmax(0, 1fr); padding: 3.5pt 0; border-top-color: #bbb; break-inside: avoid; }
-    .trabajos li:first-child { border-top-color: #000; }
-    .trabajos__cuando, .trabajos__con { color: #000; font-size: 9pt; }
-    .trabajos__con { font-family: var(--f-texto); margin: 0; }
-    .trabajos h3 { margin: 0; font-size: 11.5pt; }
-    .trabajos h3 a { color: #000; text-decoration: none; }
-    .trabajos p { margin: 0; font-size: 9.5pt; color: #000; }
-    .inicios { gap: 1pt; color: #000; }
-    .inicios strong { color: #000; }
+    .mostrador { display: block; padding: 0; }
+    .hoja { display: block; max-width: none; padding: 0; background: none; color: #000; box-shadow: none; font-size: 10pt; }
+    .hoja > * + * { margin-top: 13pt; }
+    .hoja__tope { font-size: 9pt; padding-bottom: 6pt; }
+    .hoja__titulo { font-size: 32pt; }
+    .hoja__bajada { margin-top: 8pt; font-size: 13pt; }
+    .hoja h2 { margin-bottom: 5pt; font-size: 14pt; break-after: avoid; }
+    .hoja h3 { font-size: 10.5pt; }
+    .oferta div { grid-template-columns: 90pt 1fr; padding: 4pt 0; }
+    .oferta dt { font-size: 14pt; }
+    .camino { gap: 5pt; }
+    .camino li { padding-left: 24pt; }
+    .camino li::before { font-size: 17pt; }
+    .trato { grid-template-columns: repeat(3, 1fr); margin-inline: 0; padding: 10pt; background: #eee; print-color-adjust: exact; }
+    .salto { break-before: page; }
+    .hechos { grid-template-columns: 1fr 1fr; gap: 5pt 20pt; }
+    .hechos li { break-inside: avoid; }
+    .hechos p, .caja-h div { font-size: 9.5pt; }
+    .hechos p, .caja-h dd { color: #333; }
+    .hechos a { text-decoration: none; }
+    .caja-h div { grid-template-columns: 1fr 1.2fr; padding: 2pt 0; }
+    .hoja__pie { grid-template-columns: 1fr auto; padding-top: 8pt; break-inside: avoid; }
+    .hoja__pie .hoja__cierre { font-size: 15pt; }
+    .hoja__pie p { line-height: 1.5; }
+    .hoja__cuerpo, .hechos p { max-width: none; line-height: 1.32; }
+    .caja-h { margin-top: 5pt; }
+    .firma.espera path { stroke-dashoffset: 0; }
   }
 </style>

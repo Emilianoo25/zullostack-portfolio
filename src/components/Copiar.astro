@@ -1,0 +1,22 @@
+---
+// Botón que copia un dato de contacto y lo confirma ahí mismo.
+interface Props { valor: string; texto: string }
+const { valor, texto } = Astro.props;
+---
+<button class="boton boton--linea no-imprimir" type="button" data-copiar={valor}><span aria-live="polite">{texto}</span></button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((boton) => {
+    const cartel = boton.querySelector('span')!;
+    const texto = cartel.textContent;
+    let reloj = 0;
+    boton.addEventListener('click', async () => {
+      const valor = boton.dataset.copiar!;
+      // Sin permiso para copiar, se muestra el dato para copiarlo a mano.
+      const copiado = await navigator.clipboard.writeText(valor).then(() => true, () => false);
+      cartel.textContent = copiado ? 'Copiado' : valor;
+      clearTimeout(reloj);
+      if (copiado) reloj = window.setTimeout(() => (cartel.textContent = texto), 2200);
+    });
+  });
+</script>
