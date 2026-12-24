@@ -1,0 +1,28 @@
+---
+// Un número que se escribe o se mueve con − y +. Lo usan la cuenta y las pérdidas; el script está en scripts/numeros.ts.
+interface Props { id: string; texto: string; uno: string; valor: number; paso?: number; plata?: boolean; min?: number; max?: number }
+const { id, texto, uno, valor, paso = 1, plata, min = 0, max = 999999999 } = Astro.props;
+---
+<div class="numero"><div class="numero__fila">
+  <label for={id}>{texto}</label>
+  <div class="numero__caja">
+    <button type="button" data-mover={-paso} data-en={id} aria-label={`${texto}: sacar ${uno}`}><span aria-hidden="true">−</span></button>
+    <span class="numero__campo">{plata && <span aria-hidden="true">$</span>}<input id={id} type="text" inputmode="numeric" autocomplete="off" maxlength="11" data-min={min} data-max={max} value={valor.toLocaleString('es-AR')} /></span>
+    <button type="button" data-mover={paso} data-en={id} aria-label={`${texto}: sumar ${uno}`}><span aria-hidden="true">+</span></button>
+  </div>
+</div></div>
+
+<style>
+  .numero { container-type: inline-size; min-width: 0; }
+  .numero__fila { display: grid; grid-template-columns: var(--rotulo, 74px) minmax(0, 1fr); align-items: center; gap: 10px; }
+  .numero label { font-weight: 650; line-height: 1.25; }
+  .numero__caja { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; background: var(--capa-2); box-shadow: inset 0 0 0 1px var(--linea-2); border-radius: 6px; }
+  .numero button { min-height: 54px; padding: 0; border: 0; background: none; font: 700 26px/1 var(--f); cursor: pointer; touch-action: manipulation; }
+  .numero button:hover { background: var(--capa-3); }
+  .numero button:active { background: var(--texto); color: var(--fondo); }
+  .numero__campo { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; border-inline: 1px solid var(--linea-2); font: 800 23px/1 var(--f); font-stretch: 108%; }
+  .numero__campo:focus-within { outline: 3px solid var(--acento); outline-offset: -1px; }
+  .numero input { field-sizing: content; min-width: 2ch; max-width: 100%; height: 54px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-stretch: inherit; font-variant-numeric: tabular-nums; text-align: center; outline: 0; }
+  /* Angosto: el rótulo va arriba para que el monto entre entero */
+  @container (max-width: 330px) { .numero__fila { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+</style>

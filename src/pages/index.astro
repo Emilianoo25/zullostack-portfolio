@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Tope from '../components/Tope.astro';
 import Portada from '../components/Portada.astro';
 import Problemas from '../components/Problemas.astro';
+import Perdidas from '../components/Perdidas.astro';
 import Trabajo from '../components/Trabajo.astro';
 import Cuenta from '../components/Cuenta.astro';
 import Casos from '../components/Casos.astro';
@@ -21,6 +22,7 @@ const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.
   <main id="contenido">
     <Portada pedir={pedir} />
     <Problemas />
+    <Perdidas />
     <Trabajo titulo="Cómo hacer crecer tu negocio." />
     <Cuenta />
     <Casos />

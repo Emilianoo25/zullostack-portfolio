@@ -12,3 +12,7 @@ Los textos y precios están en `tex.mjs`. Los tiempos y la cámara, en `estado()
 # El local que crece
 
 `python local.py <etapa 1 a 4> 1300 36` dibuja cada etapa en `local-N.png` con fondo transparente. Necesita `archivo.ttf`: la letra Archivo del sitio pasada a TTF con peso 800 y ancho 112 (`fonttools`). Después se guardan como WebP en `public/local`.
+
+# El método y la caja
+
+`python metodo.py <caja|lupa|etiqueta|pilas|persianas|frascos> 780 30` dibuja cada imagen en `metodo-<nombre>.png` (la caja, a 1000). Usa las piezas de `local.py`. Se guardan como WebP en `public/metodo`.

@@ -1,0 +1,124 @@
+---
+// ¿Por dónde se te va la plata?: tres pérdidas de cualquier negocio, cada una con su cuenta por mes, y por cuál arrancar.
+// La idea (ponerle número a cada pérdida y atacar primero la más cara) sale del curso de IA Partner; textos, cuentas e imagen son propios.
+import Numero from './Numero.astro';
+import { contacto } from '../data/sitio';
+
+const perdidas = [
+  { id: 'enfria', corto: 'los pedidos que se enfrían', titulo: 'Te escribieron y contestaste tarde', arreglo: 'Tu web muestra el precio y arma el pedido, aunque estés atendiendo o durmiendo.',
+    campos: [
+      { id: 'p-mensajes', texto: 'Mensajes así por semana', uno: 'un mensaje', valor: 5, max: 9999 },
+      { id: 'p-compran', texto: 'De cada 10, cuántos te compran', uno: 'uno', valor: 3, max: 10 },
+      { id: 'p-gasta', texto: 'Cuánto gasta cada uno', uno: '$ 500', valor: 15000, paso: 500, plata: true },
+    ] },
+  { id: 'horas', corto: 'las horas de papeles', titulo: 'Horas pasando papeles y haciendo cuentas', arreglo: 'El sistema descuenta stock, suma la caja y calcula precios mientras vendés.',
+    campos: [
+      { id: 'p-horas', texto: 'Horas por semana', uno: 'una hora', valor: 6, max: 168 },
+      { id: 'p-hora', texto: 'Cuánto vale tu hora', uno: '$ 500', valor: 6000, paso: 500, plata: true },
+    ] },
+  { id: 'fiado', corto: 'el fiado sin cobrar', titulo: 'Fiado que quedó sin cobrar', arreglo: 'Le ponés un tope a cada cliente y le recordás la deuda por WhatsApp con un botón.',
+    campos: [
+      { id: 'p-fiado', texto: 'Cuánto te queda sin cobrar por mes', uno: '$ 1.000', valor: 40000, paso: 1000, plata: true },
+    ] },
+];
+---
+<section class="perdidas tono-papel no-imprimir" id="perdidas" aria-labelledby="t-perdidas" data-whatsapp={contacto.whatsapp}>
+  <div class="columna">
+    <div class="perdidas__arriba">
+      <div>
+        <h2 class="perdidas__titulo" id="t-perdidas">¿Por dónde se te va la plata?</h2>
+        <p class="perdidas__bajada">Todos los negocios pierden por algún lado y casi nunca se anota. Poné tus números y mirá cuánto es por mes.</p>
+      </div>
+      <img src="/metodo/caja.webp" width="1000" height="720" alt="Una caja de madera con billetes y monedas. Las monedas se escapan por un agujero en el frente." loading="lazy" decoding="async" />
+    </div>
+
+    <form class="perdidas__lista" data-perdidas>
+      {perdidas.map((p) => (
+        <div class="perdida" role="group" aria-labelledby={`t-${p.id}`} data-perdida={p.id} data-corto={p.corto} data-arreglo={p.arreglo}>
+          <h3 id={`t-${p.id}`}>{p.titulo}</h3>
+          <div class="perdidas__campos">{p.campos.map((c) => <Numero {...c} />)}</div>
+          <p class="perdidas__monto"><strong data-monto></strong> por mes</p>
+          <span class="perdidas__barra" aria-hidden="true"><span data-barra></span></span>
+        </div>
+      ))}
+    </form>
+
+    <div class="perdidas__fin" aria-live="polite">
+      <p class="perdidas__total">Se te van por mes<strong data-suma>$&nbsp;293.500</strong></p>
+      <div>
+        <h3 data-primero>Yo arrancaría por las horas de papeles.</h3>
+        <p data-arreglo-texto>{perdidas[1].arreglo}</p>
+        <a class="boton" data-mandar href={contacto.whatsapp} target="_blank" rel="noopener noreferrer">Mandame esta cuenta</a>
+      </div>
+    </div>
+    <p class="nota perdidas__nota">Los números que ves son de ejemplo. Un mes son 4,3 semanas. Es una cuenta rápida para saber qué mirar primero, no una promesa de ahorro.</p>
+  </div>
+</section>
+
+<script>
+  import { leer, numeros, plata } from '../scripts/numeros';
+
+  const caja = document.querySelector<HTMLElement>('#perdidas')!;
+  const poner = (q: string, t: string) => { caja.querySelector(q)!.textContent = t; };
+  const semanas = 52 / 12;
+  const redondo = (n: number) => Math.round(n / 100) * 100;
+
+  function sumar() {
+    const montos: Record<string, number> = {
+      enfria: redondo(leer('p-mensajes') * leer('p-compran') / 10 * leer('p-gasta') * semanas),
+      horas: redondo(leer('p-horas') * leer('p-hora') * semanas),
+      fiado: leer('p-fiado'),
+    };
+    const filas = [...caja.querySelectorAll<HTMLElement>('[data-perdida]')].map((el) => ({ el, monto: montos[el.dataset.perdida!] }));
+    const mayor = filas.reduce((a, b) => (b.monto > a.monto ? b : a));
+    const total = filas.reduce((s, f) => s + f.monto, 0);
+    for (const { el, monto } of filas) {
+      el.querySelector('[data-monto]')!.textContent = plata(monto);
+      el.querySelector<HTMLElement>('[data-barra]')!.style.transform = `scaleX(${mayor.monto ? monto / mayor.monto : 0})`;
+      el.classList.toggle('mayor', monto > 0 && el === mayor.el);
+    }
+    poner('[data-suma]', plata(total));
+    poner('[data-primero]', total ? `Yo arrancaría por ${mayor.el.dataset.corto}.` : 'Con estos números no se te escapa nada.');
+    poner('[data-arreglo-texto]', total ? mayor.el.dataset.arreglo! : 'Si es así, lo que sigue es que te conozca más gente.');
+    const texto = total
+      ? `Hola, hice la cuenta en tu página. Por mes se me van ${plata(total)}, sobre todo por ${mayor.el.dataset.corto}. ¿Cómo lo arreglamos?`
+      : 'Hola, hice la cuenta en tu página y quiero que me conozca más gente.';
+    caja.querySelector<HTMLAnchorElement>('[data-mandar]')!.href = `${caja.dataset.whatsapp}?text=${encodeURIComponent(texto)}`;
+  }
+  numeros(caja.querySelector('form')!, sumar);
+  sumar();
+</script>
+
+<style>
+  .perdidas { padding-block: 76px; overflow-x: clip; }
+  .perdidas__titulo { max-width: 11ch; font: 800 clamp(40px, 11vw, 112px)/.9 var(--f); font-stretch: 120%; letter-spacing: -.045em; text-wrap: balance; }
+  .perdidas__bajada { margin-top: 18px; max-width: 42ch; font-size: 19px; line-height: 1.4; }
+  .perdidas__arriba img { width: calc(100% + var(--margen)); max-width: none; margin-top: 14px; mask: linear-gradient(to top, transparent, #000 22%); }
+  .perdidas__lista { margin-top: 20px; }
+  .perdida { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px 0 26px; border-top: 2px solid var(--texto); min-width: 0; }
+  .perdida h3 { font: 800 25px/1.08 var(--f); font-stretch: 112%; letter-spacing: -.025em; text-wrap: balance; }
+  .perdidas__campos { --rotulo: minmax(0, 104px); display: grid; gap: 12px; }
+  .perdidas__monto { min-width: 0; overflow-wrap: anywhere; }
+  .perdidas__monto strong { font: 800 34px/1 var(--f); font-stretch: 112%; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+  .perdidas__barra { display: block; height: 18px; background: var(--capa-3); overflow: hidden; }
+  .perdidas__barra span { display: block; height: 100%; background: var(--texto); transform-origin: left; transition: transform .4s var(--salida); }
+  .mayor .perdidas__barra span { background: #ff5533; }
+  .perdidas__fin { display: grid; gap: 28px; padding: 26px 22px 28px; background: #ff5533; color: #160805; border-radius: 4px; }
+  .perdidas__total { font-weight: 650; }
+  .perdidas__total strong { display: block; margin-top: 6px; font: 800 clamp(38px, 11.4vw, 88px)/.95 var(--f); font-stretch: 112%; letter-spacing: -.05em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .perdidas__fin h3 { font: 800 25px/1.08 var(--f); font-stretch: 112%; letter-spacing: -.025em; text-wrap: balance; }
+  .perdidas__fin div p { margin: 8px 0 18px; max-width: 40ch; }
+  .perdidas__fin .boton, .perdidas__fin .boton:hover { background: #160805; color: #f4efe4; }
+  .perdidas__nota { margin-top: 14px; max-width: 70ch; }
+  @media (min-width: 900px) {
+    .perdidas { padding-block: 112px; }
+    .perdidas__arriba { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: 24px; }
+    /* llega hasta el borde de la pantalla: las monedas se van de la página */
+    .perdidas__arriba img { width: calc(100% + var(--margen) + max(0px, (100vw - var(--ancho)) / 2)); margin: 0; }
+    .perdidas__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 40px; }
+    .perdida { grid-template-rows: subgrid; grid-row: span 4; }
+    .perdidas__campos { align-content: start; }
+    .perdidas__campos :global(.numero__fila) { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .perdidas__fin { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; padding: 36px; }
+  }
+</style>

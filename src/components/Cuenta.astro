@@ -1,4 +1,5 @@
 ---
+import Numero from './Numero.astro';
 // La cuenta: personas por compras por gasto, hoy y con la meta que ponga cada uno. Todo se escribe o se toca de a uno.
 const filas = [
   { id: 'gente', texto: 'Personas que te compran por mes', uno: 'una persona', paso: 1, hoy: 100, meta: 110 },
@@ -6,7 +7,6 @@ const filas = [
   { id: 'gasto', texto: 'Cuánto gasta en cada compra', uno: '$ 500', paso: 500, hoy: 15000, meta: 16000, plata: true },
 ];
 const lados = [{ id: 'hoy', texto: 'Hoy' }, { id: 'meta', texto: 'Tu meta' }] as const;
-const miles = (n: number) => n.toLocaleString('es-AR');
 ---
 <section class="cuenta tono-papel no-imprimir" id="cuenta" aria-labelledby="t-cuenta">
   <div class="columna">
@@ -18,14 +18,7 @@ const miles = (n: number) => n.toLocaleString('es-AR');
         <fieldset>
           <legend>{f.texto}</legend>
           {lados.map((l) => (
-            <div class="numero">
-              <label for={`${f.id}-${l.id}`}>{l.texto}</label>
-              <div class="numero__caja">
-                <button type="button" data-mover={-f.paso} data-en={`${f.id}-${l.id}`} aria-label={`${l.texto}: sacar ${f.uno}`}><span aria-hidden="true">−</span></button>
-                <span class="numero__campo">{f.plata && <span aria-hidden="true">$</span>}<input id={`${f.id}-${l.id}`} type="text" inputmode="numeric" autocomplete="off" maxlength="11" value={miles(f[l.id])} /></span>
-                <button type="button" data-mover={f.paso} data-en={`${f.id}-${l.id}`} aria-label={`${l.texto}: sumar ${f.uno}`}><span aria-hidden="true">+</span></button>
-              </div>
-            </div>
+            <Numero id={`${f.id}-${l.id}`} texto={l.texto} uno={f.uno} valor={f[l.id]} paso={f.paso} plata={f.plata} min={1} />
           ))}
         </fieldset>
       ))}
@@ -41,35 +34,19 @@ const miles = (n: number) => n.toLocaleString('es-AR');
 </section>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('[data-cuenta]')!;
-  const campo = (id: string) => document.getElementById(id) as HTMLInputElement;
-  // Los puntos son de miles; si alguien escribe decimales (1,5 o 1.5) queda el entero.
-  const leer = (c: HTMLInputElement) => Number(c.value.replace(/,.*$|\.\d{1,2}$/, '').replace(/\D/g, ''));
-  const miles = (n: number) => n.toLocaleString('es-AR');
-  const total = (lado: string) => leer(campo(`gente-${lado}`)) * leer(campo(`veces-${lado}`)) * leer(campo(`gasto-${lado}`));
+  import { leer, numeros, plata } from '../scripts/numeros';
+
+  const total = (lado: string) => leer(`gente-${lado}`) * leer(`veces-${lado}`) * leer(`gasto-${lado}`);
 
   function sumar() {
     const hoy = total('hoy'), meta = total('meta'), dif = meta - hoy;
-    document.querySelector('[data-total=hoy]')!.textContent = `$ ${miles(hoy)}`;
-    document.querySelector('[data-total=meta]')!.textContent = `$ ${miles(meta)}`;
+    document.querySelector('[data-total=hoy]')!.textContent = plata(hoy);
+    document.querySelector('[data-total=meta]')!.textContent = plata(meta);
     document.querySelector('[data-dif]')!.textContent = dif > 0
-      ? `Son $\u00a0${miles(dif)} más por mes y $\u00a0${miles(dif * 12)} más en un año.`
+      ? `Son ${plata(dif)} más por mes y ${plata(dif * 12)} más en un año.`
       : dif < 0 ? 'Tu meta quedó por debajo de lo que vendés hoy.' : 'Subí alguno de los números de tu meta y mirá cuánto cambia.';
   }
-  form.addEventListener('submit', (e) => e.preventDefault());
-  form.addEventListener('input', sumar);
-  form.addEventListener('focusin', (e) => { if (e.target instanceof HTMLInputElement) e.target.select(); });
-  // Mientras escribís no se toca lo que ponés; al salir se acomodan los puntos y nunca queda en cero.
-  form.addEventListener('focusout', (e) => {
-    if (e.target instanceof HTMLInputElement) { e.target.value = miles(Math.max(1, leer(e.target))); sumar(); }
-  });
-  form.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-mover]');
-    if (!b) return;
-    const c = campo(b.dataset.en!);
-    c.value = miles(Math.min(999999999, Math.max(1, leer(c) + Number(b.dataset.mover))));
-    sumar();
-  });
+  numeros(document.querySelector('[data-cuenta]')!, sumar);
 </script>
 
 <style>
@@ -79,15 +56,6 @@ const miles = (n: number) => n.toLocaleString('es-AR');
   .cuenta__form { margin-top: 34px; }
   .cuenta fieldset { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 18px 0 22px; border: 0; border-top: 2px solid var(--texto); min-width: 0; }
   .cuenta legend { float: left; width: 100%; padding: 0; font: 800 23px/1.1 var(--f); font-stretch: 112%; letter-spacing: -.025em; }
-  .numero { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 10px; }
-  .numero label { font-weight: 650; }
-  .numero__caja { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; background: var(--capa-2); box-shadow: inset 0 0 0 1px var(--linea-2); border-radius: 6px; }
-  .numero button { min-height: 54px; padding: 0; border: 0; background: none; font: 700 26px/1 var(--f); cursor: pointer; touch-action: manipulation; }
-  .numero button:hover { background: var(--capa-3); }
-  .numero button:active { background: var(--texto); color: var(--fondo); }
-  .numero__campo { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; border-inline: 1px solid var(--linea-2); font: 800 23px/1 var(--f); font-stretch: 108%; }
-  .numero__campo:focus-within { outline: 3px solid var(--acento); outline-offset: -1px; }
-  .numero input { field-sizing: content; min-width: 2ch; max-width: 100%; height: 54px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-stretch: inherit; font-variant-numeric: tabular-nums; text-align: center; outline: 0; }
   .cuenta__total { display: grid; gap: 18px; padding-top: 22px; border-top: 2px solid var(--texto); }
   .cuenta__total strong { display: block; margin-top: 4px; font: 800 clamp(34px, 9.6vw, 72px)/1 var(--f); font-stretch: 112%; letter-spacing: -.05em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .cuenta__total .cuenta__dif { font-size: 20px; font-weight: 700; line-height: 1.35; }
