@@ -1,15 +1,17 @@
 ---
-// Lo que vendo: la página, el sistema y las dos juntas, cada una con su animación 3D (scripts/portada-3d/armados.py) y su precio.
-import { pagina, sistema, juntas, separadas } from '../data/ofertas';
+// Lo que vendo: la página, el sistema y el combo, cada una con su animación 3D (scripts/portada-3d/armados.py) y su precio.
+import { pagina, sistema, combo, separadas } from '../data/ofertas';
 import { escribir } from '../data/sitio';
+import Negocio from './Negocio.astro';
 import { plata } from '../scripts/numeros';
 
+// pedido: el mensaje con el negocio que elige en el cartelito. mensaje: el de siempre, si no hay JavaScript.
 const ofertas = [
-  { id: 'web', titulo: 'Tu página.', precio: pagina, frase: 'La hago a tu medida. Te piden desde el celular.', boton: 'Quiero mi página', mensaje: 'Hola, quiero mi página.',
+  { id: 'web', titulo: 'Tu página.', precio: pagina, frase: 'La hago a tu medida. Te piden desde el celular.', boton: 'Quiero mi página', mensaje: 'Hola, quiero mi página.', pedido: 'Hola, quiero mi página de {negocio}.',
     lado: [960, 960], ve: 'Una cinta métrica mide una página vacía. El toldo, el nombre, los productos y el botón de pedir saltan a su lugar.' },
-  { id: 'sistema', titulo: 'Tu sistema.', precio: sistema, frase: 'Ventas, caja, stock y fiado. Todo en tu celular.', boton: 'Quiero mi sistema', mensaje: 'Hola, quiero mi sistema.',
+  { id: 'sistema', titulo: 'Tu sistema.', precio: sistema, frase: 'Ventas, caja, stock y fiado. Todo en tu celular.', boton: 'Quiero mi sistema', mensaje: 'Hola, quiero mi sistema.', pedido: 'Hola, quiero mi sistema de {negocio}.',
     lado: [960, 960], ve: 'Una cinta métrica mide un tablero vacío. Las ventas, la caja, el stock y los pedidos saltan a su lugar y empiezan a moverse.' },
-  { id: 'juntos', titulo: 'Las dos juntas.', precio: juntas, antes: separadas, frase: 'Te dejo la página a mitad de precio.', boton: 'Quiero las dos', mensaje: 'Hola, quiero la página y el sistema juntos.',
+  { id: 'juntos', titulo: 'Combo página + sistema.', precio: combo, antes: separadas, frase: `Ahorrás ${plata(separadas - combo)}.`, boton: 'Quiero el combo', mensaje: 'Hola, quiero el combo de página y sistema.', pedido: 'Hola, quiero el combo: una página y un sistema para mi {negocio}.',
     lado: [1200, 900], ve: 'La página y el sistema se encastran. Entran tres pedidos por la página y el sistema suma la venta, la caja y descuenta el stock. Arriba cae un cartel que dice abierto.' },
 ];
 ---
@@ -23,7 +25,7 @@ const ofertas = [
           {o.antes && <s><span class="oculto">Por separado </span>{plata(o.antes)}</s>}
           <small>Desde</small> <strong>{plata(o.precio)}</strong>
         </p>
-        <a class="boton" href={escribir(o.mensaje)} target="_blank" rel="noopener noreferrer">{o.boton}</a>
+        <a class="boton" href={escribir(o.mensaje)} data-pedido={o.pedido} target="_blank" rel="noopener noreferrer">{o.boton}</a>
       </div>
       <div class="oferta__escena">
         <video width={o.lado[0]} height={o.lado[1]} muted playsinline preload="none" poster={`/ofertas/${o.id}-fin.webp`} data-inicio={`/ofertas/${o.id}-inicio.webp`} aria-label={o.ve}>
@@ -34,6 +36,7 @@ const ofertas = [
     </article>
   ))}
 </section>
+<Negocio />
 
 <script>
   import { controlar, quieto } from '../scripts/video';
@@ -76,7 +79,7 @@ const ofertas = [
     .oferta h2 { font-size: clamp(50px, 6.6vw, 104px); }
     .oferta--juntos { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 680px; }
     .oferta--juntos .oferta__texto { flex: 0 0 41%; padding: 64px 0 64px max(32px, calc((100vw - var(--ancho)) / 2 + 32px)); }
-    .oferta--juntos h2 { font-size: clamp(56px, 7.4vw, 124px); }
+    .oferta--juntos h2 { font-size: clamp(52px, 6.2vw, 104px); }
     .oferta--juntos .oferta__escena { flex: 1; margin: 0; }
     .oferta__precio strong { font-size: clamp(46px, 5vw, 76px); }
   }

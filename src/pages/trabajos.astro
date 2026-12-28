@@ -27,11 +27,15 @@ const pedir = escribir('Hola, vi tus trabajos y quiero consultarte por mi negoci
   title="Trabajos de ZulloStack: webs, paneles y sistemas"
   description="Webs y un sistema que podés abrir y probar. Qué hace cada uno y con qué está hecho."
 >
+  <div class="entrada no-imprimir" aria-hidden="true">
+    <div class="entrada__telon"></div>
+    {proyectos.slice(0, 4).map((p, i) => p.foto && <div class="entrada__carta" style={`--i:${i}`}><img {...p.foto} alt="" /></div>)}
+  </div>
   <Tope actual="/trabajos" />
 
   <main id="contenido">
     <header class="cabeza columna">
-      <h1 class="cabeza__titulo">Abrilos. Tocá todo.</h1>
+      <h1 class="cabeza__titulo">Acá, una demostración de cómo trabajo.</h1>
     </header>
 
     <div class="vitrina columna">
@@ -66,11 +70,50 @@ const pedir = escribir('Hola, vi tus trabajos y quiero consultarte por mi negoci
 <script>
   import { iniciarVitrina } from '../scripts/vitrina';
   iniciarVitrina(document.querySelector<HTMLElement>('.vitrina')!);
+
+  // La carta de adelante vuela hasta el lugar del primer trabajo. Sin esto, sube con las demás.
+  const entrada = document.querySelector<HTMLElement>('.entrada')!;
+  const carta = entrada.querySelector<HTMLElement>('.entrada__carta')!;
+  // Con la letra ya cargada, porque el título empuja lo de abajo.
+  document.fonts.ready.then(() => {
+  const destino = [...document.querySelectorAll('.telefono__pantalla, .obra__foto')].map((e) => e.getBoundingClientRect()).filter((r) => r.width).sort((a, b) => a.top - b.top)[0];
+  if (destino && scrollY < 10) {
+    const escala = destino.width / carta.offsetWidth;
+    carta.style.setProperty('--x', `${destino.left + destino.width / 2 - innerWidth / 2}px`);
+    carta.style.setProperty('--y', `${destino.top + (carta.offsetHeight * escala) / 2 - innerHeight / 2}px`);
+    carta.style.setProperty('--s', String(escala));
+    carta.style.setProperty('--corte', `${Math.max(0, 100 - (destino.height / escala / carta.offsetHeight) * 100)}%`);
+  }
+  });
 </script>
 
 <style>
+  /* La entrada: se reparten los trabajos, el telón sube y el primero va a su lugar. Dura 1,7 s y no traba nada. */
+  .entrada { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; animation: irse 0s 1.75s forwards; }
+  .entrada__telon { position: absolute; inset: 0; background: var(--fuerte); animation: telon .7s .95s cubic-bezier(.7, 0, .2, 1) forwards; }
+  .entrada__carta {
+    position: absolute; left: 50%; top: 50%; width: min(46vw, 250px, 34svh); aspect-ratio: 9 / 19; margin: 0; overflow: hidden; border-radius: 22px; background: var(--capa-2);
+    z-index: calc(9 - var(--i)); translate: -50% -50%;
+    animation: repartir .65s calc((3 - var(--i)) * .09s) cubic-bezier(.2, 1.2, .4, 1) backwards, guardar .5s calc(1s + var(--i) * .03s) cubic-bezier(.6, 0, .8, .4) forwards;
+    transform: translate(calc(var(--abre) * var(--giro)), calc(var(--giro) * var(--giro) * .06%)) rotate(calc(var(--giro) * .9deg));
+  }
+  .entrada__carta { --abre: min(1.75vw, 1.1rem); --giro: 0; }
+  .entrada__carta:nth-of-type(3) { --giro: -9; }
+  .entrada__carta:nth-of-type(4) { --giro: 9; }
+  .entrada__carta:nth-of-type(5) { --giro: 17; }
+  .entrada__carta:nth-of-type(2) { animation-name: repartir, volar; animation-duration: .65s, .7s; animation-delay: .27s, 1s; animation-timing-function: cubic-bezier(.2, 1.2, .4, 1), cubic-bezier(.65, 0, .15, 1); }
+  .entrada__carta img { width: 100%; height: auto; }
+  .cabeza__titulo { animation: subir .8s 1.15s var(--salida) backwards; }
+  @keyframes repartir { from { transform: translateY(110svh) rotate(14deg); } }
+  @keyframes guardar { to { transform: translate(calc(var(--abre) * var(--giro)), -120svh) rotate(calc(var(--giro) * 2deg)); } }
+  @keyframes volar { 90% { opacity: 1; } to { opacity: 0; clip-path: inset(0 0 var(--corte, 0%) 0); transform: translate(var(--x, 0px), var(--y, -120svh)) scale(var(--s, 1)); } }
+  @keyframes telon { to { transform: translateY(-101%); } }
+  @keyframes subir { from { opacity: 0; transform: translateY(60px); } }
+  @keyframes irse { to { visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .entrada { display: none; } }
+
   .cabeza { display: grid; gap: 16px; padding-top: 44px; padding-bottom: 20px; }
-  .cabeza__titulo { font: 800 clamp(44px, 12.4vw, 128px)/.9 var(--f); font-stretch: 122%; letter-spacing: -.045em; text-wrap: balance; }
+  .cabeza__titulo { font: 800 clamp(33px, 10.4vw, 104px)/.92 var(--f); font-stretch: 122%; letter-spacing: -.045em; text-wrap: balance; }
 
   .telefono { display: none; }
   .obra { display: grid; gap: 20px; padding-block: 36px; border-top: 1px solid var(--linea); }

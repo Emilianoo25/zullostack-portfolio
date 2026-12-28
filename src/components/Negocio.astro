@@ -1,0 +1,75 @@
+---
+// El cartelito que pregunta qué negocio tenés antes de abrir WhatsApp. Lo abren los botones con [data-pedido].
+import { contacto } from '../data/sitio';
+const rubros = ['Ferretería', 'Heladería', 'Pizzería', 'Kiosco', 'Almacén', 'Carnicería', 'Verdulería', 'Panadería', 'Peluquería', 'Barbería', 'Tienda de ropa', 'Taller'];
+---
+<dialog class="negocio" aria-labelledby="t-negocio" data-whatsapp={contacto.whatsapp}>
+  <div class="negocio__caja">
+    <h2 id="t-negocio">¿Qué negocio tenés?</h2>
+    <ul>{rubros.map((r) => <li><a target="_blank" rel="noopener noreferrer" data-rubro={r}>{r}</a></li>)}</ul>
+    <form novalidate>
+      <label for="negocio-otro">¿Es otro? Escribilo</label>
+      <div class="negocio__otro">
+        <input id="negocio-otro" type="text" maxlength="40" autocomplete="off" enterkeyhint="send" aria-describedby="negocio-falta" />
+        <a class="boton" target="_blank" rel="noopener noreferrer" data-otro>Mandar</a>
+      </div>
+      <p id="negocio-falta" role="status"></p>
+    </form>
+    <button class="negocio__cerrar" type="button">Cerrar</button>
+  </div>
+</dialog>
+
+<script>
+  import { armarPedido } from '../scripts/pedido';
+
+  const cartel = document.querySelector<HTMLDialogElement>('.negocio')!;
+  const campo = cartel.querySelector('input')!;
+  const otro = cartel.querySelector<HTMLAnchorElement>('[data-otro]')!;
+  const falta = cartel.querySelector('#negocio-falta')!;
+  let plantilla = '';
+  const enlace = (negocio: string) => `${cartel.dataset.whatsapp}?text=${encodeURIComponent(armarPedido(plantilla, negocio))}`;
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-pedido]').forEach((boton) => boton.addEventListener('click', (e) => {
+    e.preventDefault();
+    plantilla = boton.dataset.pedido!;
+    campo.value = falta.textContent = '';
+    cartel.querySelectorAll<HTMLAnchorElement>('[data-rubro]').forEach((a) => (a.href = enlace(a.dataset.rubro!)));
+    otro.href = '#';
+    cartel.showModal();
+  }));
+  campo.addEventListener('input', () => { otro.href = enlace(campo.value); falta.textContent = ''; });
+  cartel.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); otro.click(); });
+  cartel.addEventListener('click', (e) => {
+    const tocado = e.target as HTMLElement;
+    if (tocado === otro && !armarPedido(plantilla, campo.value)) {
+      e.preventDefault();
+      falta.textContent = 'Escribí qué negocio tenés.';
+      campo.focus();
+    } else if (tocado === cartel || tocado.closest('a, .negocio__cerrar')) cartel.close();
+  });
+</script>
+
+<style>
+  .negocio { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 14px; overflow: auto; overscroll-behavior: contain; background: #f4efe4; color: #160805; color-scheme: light; }
+  .negocio::backdrop { background: rgb(22 8 5 / .72); }
+  .negocio :focus-visible { outline-color: #160805; }
+  /* Cae y rebota, como el cartel de ABIERTO */
+  .negocio[open] { animation: caer .55s cubic-bezier(.3, 1.45, .5, 1); }
+  .negocio[open]::backdrop { animation: aparecer .25s; }
+  @keyframes caer { from { transform: translateY(-70vh) rotate(-3deg); } }
+  @keyframes aparecer { from { opacity: 0; } }
+  .negocio__caja { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 26px 20px 14px; }
+  .negocio h2 { font: 800 clamp(33px, 9vw, 54px)/.95 var(--f); font-stretch: 118%; letter-spacing: -.045em; text-wrap: balance; }
+  .negocio ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .negocio li a { display: flex; align-items: center; min-height: 48px; padding: 0 15px; border-radius: 6px; box-shadow: inset 0 0 0 2px #160805; font-size: 17px; font-weight: 700; text-decoration: none; transition: background-color .15s; }
+  .negocio li a:hover { background: #f7c948; }
+  .negocio li a:active { background: #160805; color: #f4efe4; }
+  .negocio label { font-weight: 700; }
+  .negocio__otro { display: flex; gap: 8px; margin-top: 6px; }
+  .negocio input { flex: 1; min-width: 0; height: 52px; padding: 0 14px; border: 2px solid #160805; border-radius: 6px; background: #fff; color: inherit; font: 600 18px/1 var(--f); }
+  .negocio .boton, .negocio .boton:hover { min-height: 52px; background: #160805; color: #f4efe4; }
+  .negocio form p { min-height: 24px; margin-top: 4px; font-size: 16px; font-weight: 650; color: #a32a0f; }
+  .negocio__cerrar { justify-self: start; min-height: 44px; margin-top: -16px; padding: 0; border: 0; background: none; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  @media (max-width: 859px) { :global(html:has(.negocio[open])) { overflow: hidden; } }
+  @media (min-width: 860px) { .negocio__caja { padding: 36px 36px 20px; } }
+</style>

@@ -18,7 +18,9 @@ ZulloStack ordena negocios que anotan todo en papel y después los hace crecer: 
 - Orden: portada, precios (`Ofertas.astro`), ¿Qué le falta a tu negocio?, trabajos (`Hechos.astro`), contacto. Nada más. Lo que necesita explicación va a `/perfil`.
 - Habla el que hace el trabajo: "Hago", "Te dejo", "Escribime". Una frase por idea. Si hay que explicarlo, sobra o va en una imagen.
 - Tres animaciones 3D, una por oferta: la página se arma a medida, el sistema se arma a medida, y juntos se encastran y abren el local. Arrancan solas una vez, cuando se ven.
-- Los precios están solo en `src/data/ofertas.ts`. Siempre con "Desde". Juntas: sistema más la página a mitad de precio.
+- Los precios están solo en `src/data/ofertas.ts`. Siempre con "Desde". Las dos cosas juntas son el **combo** (pedido suyo, 28/12/2026).
+- Los tres botones preguntan qué negocio tenés (`Negocio.astro`) y el mensaje de WhatsApp llega con el rubro.
+- Al entrar a `/trabajos` se reparten las capturas como cartas y la primera va a su lugar. Dura 1,7 s.
 
 ## Qué se puede decir
 
