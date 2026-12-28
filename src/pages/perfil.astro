@@ -3,6 +3,9 @@
 import Base from '../layouts/Base.astro';
 import Tope from '../components/Tope.astro';
 import Copiar from '../components/Copiar.astro';
+import Perdidas from '../components/Perdidas.astro';
+import Casos from '../components/Casos.astro';
+import Afiches from '../components/Afiches.astro';
 import Cuenta from '../components/Cuenta.astro';
 import Trabajo from '../components/Trabajo.astro';
 import { etapas } from '../data/etapas';
@@ -21,7 +24,7 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
       <div class="ancho">
         <h1>Cómo hacer crecer tu negocio.</h1>
         <div class="arriba__texto">
-          <p>Soy ZulloStack. Armo el sistema de tu negocio y me ocupo de la parte comercial: que te encuentren, te compren y vuelvan. Hablás conmigo de principio a fin.</p>
+          <p>Soy ZulloStack. Hago tu página y tu sistema, y me ocupo de que te encuentren, te compren y vuelvan.</p>
           <div class="botones no-imprimir">
             <a class="boton" href={pedir} target="_blank" rel="noopener noreferrer">Contame tu caso</a>
             <button class="boton boton--linea" type="button" id="imprimir">Guardar en PDF</button>
@@ -39,21 +42,24 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
             <dl>
               <div><dt>Lo que pasa hoy</dt><dd>{e.hoy}</dd></div>
               <div><dt>Lo que hago</dt><dd>{e.hago}</dd></div>
-              <div><dt>Lo que miramos</dt><dd>{e.miramos}</dd></div>
             </dl>
           </div>
         </div>
       </section>
     ))}
 
+    <Perdidas />
     <Cuenta />
 
     <Trabajo titulo="Cómo trabajo" />
 
+    <div class="no-imprimir"><Casos /></div>
+    <Afiches />
+
     <section class="hechos salto" aria-labelledby="t-hechos">
       <div class="ancho">
         <h2 class="grande" id="t-hechos">Lo que ya hice</h2>
-        <p class="hechos__nota">Webs y sistemas que hice. El plan de crecimiento es un servicio nuevo y lo arranco con pocos negocios.</p>
+        <p class="hechos__nota">El plan de crecimiento es nuevo y lo arranco con pocos negocios.</p>
         <ul>
           {trabajos.map((t) => (
             <li>
@@ -62,9 +68,9 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
             </li>
           ))}
         </ul>
-        <details class="tecnico" open>
+        <details class="tecnico">
           <summary>Si sos técnico o tenés una agencia</summary>
-          <p>Puedo sumarme a tu equipo por una parte del trabajo. Esto es lo que uso y dónde está puesto.</p>
+          <p>Me sumo a tu equipo por una parte del trabajo. Uso esto:</p>
           <dl>{herramientas.map((h) => <div><dt>{h.que}</dt><dd>{h.donde}</dd></div>)}</dl>
         </details>
       </div>
@@ -85,6 +91,7 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
 
 <script>
   document.getElementById('imprimir')?.addEventListener('click', () => print());
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));
 </script>
 
 <style>
@@ -115,7 +122,7 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
   .hechos ul { margin-top: 28px; border-top: 1px solid var(--linea-2); }
   .hechos li { display: grid; gap: 4px 32px; padding: 16px 0; border-bottom: 1px solid var(--linea-2); }
   .hechos h3 { font: 800 clamp(27px, 7vw, 44px)/1 var(--f); font-stretch: 116%; letter-spacing: -.04em; }
-  .hechos h3 a { display: inline-block; padding-block: 8px; text-decoration-thickness: 2px; }
+  .hechos h3 a { display: inline-block; padding-block: 9px; text-decoration-thickness: 2px; }
   .hechos li p { max-width: 54ch; line-height: 1.42; }
   .tecnico { margin-top: 44px; }
   .tecnico summary { font: 800 24px/1.1 var(--f); font-stretch: 112%; letter-spacing: -.025em; cursor: pointer; }
@@ -152,7 +159,7 @@ const pedir = escribir('Hola, leí tu perfil y quiero hacer crecer mi negocio.')
     .etapa dl { margin-top: 4pt; }
     .etapa dl div { grid-template-columns: 90pt 1fr; padding: 3pt 0; border-top: .5pt solid #999; }
     .etapa dd, .hechos li p, .hechos__nota, .tecnico > p { max-width: none; font-size: 9.5pt; line-height: 1.32; }
-    .salto { margin-top: 13pt; }
+    .salto { break-before: page; }
     .hechos__nota { margin-top: 3pt; }
     .hechos ul { margin-top: 7pt; }
     .hechos li { grid-template-columns: 130pt 1fr; padding: 4pt 0; }

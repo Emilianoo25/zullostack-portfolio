@@ -5,11 +5,11 @@ const { pedir } = Astro.props;
 ---
 <section class="portada" id="como">
   <div class="portada__texto">
-    <h1>Que tu negocio venda más y te dé menos laburo.</h1>
-    <p class="portada__bajada">Paso tu libreta a un sistema hecho para vos. Después trabajamos en que te conozca más gente y te vuelva a comprar.</p>
+    <h1>Hago tu página y tu sistema.</h1>
+    <p class="portada__bajada">Soy ZulloStack. Hablás conmigo y lo hago yo.</p>
     <div class="portada__botones">
-      <a class="boton portada__principal" href={pedir} target="_blank" rel="noopener noreferrer">Contame tu caso</a>
-      <a class="boton boton--linea" href="#problemas">Mirá qué le falta</a>
+      <a class="boton portada__principal" href={pedir} target="_blank" rel="noopener noreferrer">Escribime</a>
+      <a class="boton boton--linea" href="#precios">Mirá los precios</a>
     </div>
   </div>
   <div class="portada__escena">
@@ -21,12 +21,12 @@ const { pedir } = Astro.props;
 </section>
 
 <script>
+  import { controlar, quieto } from '../scripts/video';
+
   const video = document.querySelector<HTMLVideoElement>('[data-video]')!;
   const control = document.querySelector<HTMLButtonElement>('[data-control]')!;
-  const nombrar = () => { control.hidden = false; control.textContent = video.ended ? 'Repetir' : video.paused ? 'Seguí' : 'Pausá'; };
-  for (const e of ['play', 'pause', 'ended']) video.addEventListener(e, nombrar);
-  control.addEventListener('click', () => { if (video.paused) void video.play(); else video.pause(); });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const nombrar = controlar(video, control);
+  if (quieto()) {
     // Sin movimiento: se muestra directo el final, con el sistema en la compu.
     video.poster = '/portada/sistema.webp';
   } else video.play().catch(nombrar);

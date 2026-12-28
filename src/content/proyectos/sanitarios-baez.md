@@ -10,4 +10,4 @@ repo: "sanitarios-baez"
 foto: "sanitarios-baez-cel.webp"
 ---
 
-Tienda con carrito y un asesor que recomienda productos según lo que buscás.
+Le decís qué buscás y te recomienda.

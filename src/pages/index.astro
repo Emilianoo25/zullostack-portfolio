@@ -2,31 +2,25 @@
 import Base from '../layouts/Base.astro';
 import Tope from '../components/Tope.astro';
 import Portada from '../components/Portada.astro';
+import Ofertas from '../components/Ofertas.astro';
+import Hechos from '../components/Hechos.astro';
 import Problemas from '../components/Problemas.astro';
-import Perdidas from '../components/Perdidas.astro';
-import Trabajo from '../components/Trabajo.astro';
-import Cuenta from '../components/Cuenta.astro';
-import Casos from '../components/Casos.astro';
-import Afiches from '../components/Afiches.astro';
 import Calle from '../components/Calle.astro';
 import { escribir } from '../data/sitio';
 
 const pedir = escribir('Hola, vi tu página y quiero consultarte por mi negocio.');
 ---
 <Base
-  title="ZulloStack: hago crecer negocios con sistema propio"
-  description="Paso tu libreta a un sistema hecho para vos y te ayudo a conseguir más clientes: Google, redes y gente que vuelve a comprar. Buenos Aires, Argentina."
+  title="ZulloStack: hago tu página y tu sistema"
+  description="Hago páginas y sistemas a medida para negocios. Con precio a la vista. Buenos Aires, Argentina."
 >
   <Tope />
 
   <main id="contenido">
     <Portada pedir={pedir} />
+    <Ofertas />
     <Problemas />
-    <Perdidas />
-    <Trabajo titulo="Cómo hacer crecer tu negocio." />
-    <Cuenta />
-    <Casos />
-    <Afiches />
+    <Hechos />
   </main>
 
   <Calle />

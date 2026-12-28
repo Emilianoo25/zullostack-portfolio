@@ -16,3 +16,15 @@ Los textos y precios están en `tex.mjs`. Los tiempos y la cámara, en `estado()
 # El método y la caja
 
 `python metodo.py <caja|lupa|etiqueta|pilas|persianas|frascos> 780 30` dibuja cada imagen en `metodo-<nombre>.png` (la caja, a 1000). Usa las piezas de `local.py`. Se guardan como WebP en `public/metodo`.
+
+# Las tres ofertas
+
+`ANCHO=960 M=32 python armados.py <web|sistema|juntos> r 0 999` dibuja los cuadros en `armado-<nombre>/` (`juntos` va con `ANCHO=1200`). Si se corta, al repetirlo sigue donde quedó. `python armados.py web q 2.4 5.3` dibuja momentos sueltos. Usa las piezas de `local.py` y la placa de video (EEVEE): menos de dos segundos por cuadro.
+
+Después, por cada una:
+
+```
+ffmpeg -framerate 24 -i armado-web/%04d.png -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -crf 21 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart public/ofertas/web.mp4
+```
+
+El primer cuadro se guarda como `web-inicio.webp` y el último como `web-fin.webp`.

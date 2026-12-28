@@ -11,4 +11,4 @@ destacado: true
 incluye: [panel]
 ---
 
-Catálogo de 371 productos con panel para el dueño.
+371 productos. El dueño cambia los precios solo.

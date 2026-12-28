@@ -11,4 +11,4 @@ destacado: false
 incluye: [panel]
 ---
 
-Carta para pedir desde el celular, con el panel del local atrás.
+Pedís desde el celular y le llega al local.
